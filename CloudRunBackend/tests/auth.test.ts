@@ -175,6 +175,11 @@ describe('session cap on access tokens', () => {
     expect(await verifySession(`Bearer ${token}`)).toEqual({ valid: true, userId: 'teacher-1' });
   });
 
+  test('verifySession rejects an access token with a non-number auth_time', async () => {
+    const token = await sign({ token_type: 'access', auth_time: 'soon' }, { lifetime: 7 * DAY });
+    expect((await verifySession(`Bearer ${token}`)).valid).toBe(false);
+  });
+
   test('verifySession still accepts a typed access token without auth_time', async () => {
     const token = await sign({ token_type: 'access' }, { lifetime: 7 * DAY });
     expect(await verifySession(`Bearer ${token}`)).toEqual({ valid: true, userId: 'teacher-1' });

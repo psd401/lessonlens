@@ -237,9 +237,13 @@ export async function verifySession(
       return { valid: false, error: 'Invalid or expired token' };
     }
     // Access tokens issued before auth_time was added have none; they expire
-    // within ACCESS_TOKEN_TTL_SECONDS of that deploy.
+    // within ACCESS_TOKEN_TTL_SECONDS of that deploy. A present auth_time
+    // must be a number within the session cap.
     const authTime = payload.auth_time;
-    if (typeof authTime === 'number' && Math.floor(Date.now() / 1000) >= sessionEnd(authTime)) {
+    if (
+      authTime !== undefined &&
+      (typeof authTime !== 'number' || Math.floor(Date.now() / 1000) >= sessionEnd(authTime))
+    ) {
       return { valid: false, error: 'Invalid or expired token' };
     }
     return { valid: true, userId: payload.sub };
