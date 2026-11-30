@@ -1,0 +1,202 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:85bcfbd90bb3a36c3939fe45c03e8f2c6a756ae3f48f14994c0dc6e354cd0c99",
+  "claims": [
+    {
+      "id": "claim_a6ab07ae3ded428aab3a4b0d7ec59eec",
+      "statement": "The SwiftData store is opened at Application Support/com.peninsula.lessonlens/LessonLens.store (with -shm and -wal companions), and the legacy SwiftData default file default.store sits in the Application Support root; storeURL and legacyStoreURL resolve these paths.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift",
+          "version": "repo-file-v1:sha256:bb17c3388fa8a05649c45348374cfdadc9a1e8c1095df523e66e6e9ece23d070"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/PersistentStoreTests.swift#L48-L51",
+          "version": "repo-lines-v1:sha256:c445ec58b229766ee8d657a2b12a5a5fc8eee4e56d95d991037705993651ea8d:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTNjODU5NGZmMTQ5NTk0MzM1MDc3ZTk0ZDA4YmMxODJhZTFiOTljYTMwYmJhYmVmMWVkNGE2Njc1YjA2NDFlMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQ5M2RiODY1YWJkZDI4ZTllMjc5NDI2NDBjZTg3ODAyYjVkNzE3MWMxNzc1ZjRiNDIxNmNlODE4ZDY1NWMxNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWNhOGM1MzBjZWMwZDIwOTQ1NDJiMTVlOGNlOTM4MGY5ZTQ0N2M2NDg5ZmZmYWU3MGI0ZjU0N2Q4NTk4YmU1NCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f0b8d736f134327b8c0d74641644775",
+      "statement": "PersistentStore.openContainer moves default.store into LessonLens.store only when LessonLens.store does not yet exist and the legacy file's SQLite metadata lists both Recording and Transcript entities; another app's default.store is left byte-for-byte unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift",
+          "version": "repo-file-v1:sha256:bb17c3388fa8a05649c45348374cfdadc9a1e8c1095df523e66e6e9ece23d070"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/PersistentStoreTests.swift#L75-L90",
+          "version": "repo-lines-v1:sha256:391fb2efe3ed9beebf7f5af251a2b6914c3eded7d78c28922480497bc33f4d3e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkMzViMjc4MGVlMmY3NTFiZjE3YThiZjM1MzViMTg5OTgyZjliZDI0ZTU4YTQzMDNmMjZkNDAxOWI2NWE5YWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQwMjc0MWFlODVjNjZlNTEwNTVkOTQ5NWI2YjFmZDlkNWRlYTI0Njk0MmIxNGZlZWUwODY2MmM5NDA1ODJkZjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c64240cb493043b794fe11b30581d55e",
+      "statement": "If moving the legacy store fails, moveFiles moves already-moved files back; the app then works from default.store for that launch if it still opens, creating no empty store at the new path so the move is retried on the next launch.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift",
+          "version": "repo-file-v1:sha256:bb17c3388fa8a05649c45348374cfdadc9a1e8c1095df523e66e6e9ece23d070"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/PersistentStoreTests.swift#L106-L117",
+          "version": "repo-lines-v1:sha256:32ec80286be7d040626b6c777dfadb58286799f4bbeae66023ffbeac6a729891:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxYTg1ZTM2OTEzMTQ4ZThjYWRjZTE5NzJmMzI3OTI4YjVjM2E4ZTMyZjhjMmI4ZjI1ZmY4OWNjZTMxMmRiZTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2NWQ3ZDQwZTQ3NDlkN2UyYzkwY2M1MzE2ZWYyMmQwMTIzZTI2YTliMzQ0ZWE1NmE5ZGM5NTQxZDkwOGZmZGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1ZmJmNWM2YjE4NjhkZjE0N2Q1MjViMDhmZmYxZGQ0NDlmMzRlMGZiMmIzNDFhY2U3YjNhYTFiYzcyNmFmZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e47b9b96c1c64b81bc3552584b0f4de0",
+      "statement": "When LessonLens.store cannot be opened, PersistentStore.setAside renames the store files to LessonLens-backup-yyyyMMdd-HHmmss.store in the same folder and opens an empty store; recovery never deletes teacher data, and if the rename or the empty-store open throws, openContainer throws and LessonLensApp.sharedModelContainer calls fatalError rather than run on a temporary store.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift",
+          "version": "repo-file-v1:sha256:bb17c3388fa8a05649c45348374cfdadc9a1e8c1095df523e66e6e9ece23d070"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/PersistentStoreTests.swift#L144-L175",
+          "version": "repo-lines-v1:sha256:8860327edbf562adfd8627bbf3c1027aa6423a11b59500f42487fbddbc3b4be5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjOGI2OWVjMWJkNTExMDcwOWFiMjRmMGIzYmYxN2U5NjlhMDQ0ZThmMWI1MGEwM2FiMjAxMDk2ZDhkMDQyMjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0ZDhjOGJjNzY3MTUzZTJlYzVjOTVmNWE2MjkxM2JkZTVhNTQ4NDJhNzFjYzc1NWI4ZTkxYmE4Mjk0YTcxOGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_841fc167887547ff80a508f1a88620f2",
+      "statement": "Storage notices are returned by openContainer as a StorageError, stored in the static PersistentStore.launchIssue, and shown once per launch through AppState.handleError when the main window appears; storeSetAside, legacyStoreUnreadable and legacyStoreUnverified are the storage cases, and the legacy notices are only decided when no earlier issue was raised.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/AppState.swift#L256-L282",
+          "version": "repo-lines-v1:sha256:b433ef3b2c5d41c894568dd239029f0e8ae02c8174f68f613e380e01a0ae91af:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNjQxYTBlZDdhZmMyZmM4OTQ2ZjY2ODI3MjFiYjhhMzUzOWFkZmJhZTI0YjdiOTJjMjIxMTNkOGFkZjA5MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkYTIxZjY2ZmJhOWJiMDIzYTM1ZDU1ZWNjNmZlZWE1OTRhODAzZTA0OTE0Njc0OGEyMmFjN2ZjMmY5OTlkMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlOWRjNmI1YTc2YmQwZDlmZGZjOTAwMmVhMGZiZWUxOWZhMTg1OWE2NTMyMTk3MDIwZGNhZTI0ODBlNjg3NjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyMTRkMzY5NGNmMDBmNzhkZDdjZDYyMjI2NGUzODE2YWQzN2I4ZTgyMjg2YmNiZGViYWIyODNiYTFiYTkyNDMifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift",
+          "version": "repo-file-v1:sha256:bb17c3388fa8a05649c45348374cfdadc9a1e8c1095df523e66e6e9ece23d070"
+        }
+      ]
+    },
+    {
+      "id": "claim_2b1656be508e441493f53da61b7d6f93",
+      "statement": "A LessonLens default.store that is still present after launch raises legacyStoreUnreadable on every launch, while an unreadable default.store raises legacyStoreUnverified on every launch only when the Recordings folder is non-empty, because an unreadable file alone may belong to another app.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift",
+          "version": "repo-file-v1:sha256:bb17c3388fa8a05649c45348374cfdadc9a1e8c1095df523e66e6e9ece23d070"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/PersistentStoreTests.swift#L130-L143",
+          "version": "repo-lines-v1:sha256:cc4ce3944c824354fa306ef72d0afbd2521a2a25485abaa82f360b0eac6fd7c5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEyMmRjODFiNjM3YWNiMWQ3ODk3NTgwYzc0ODk5N2EyZTQ0OWRlZTFkZjMyMmJkOTEyNGE3NWU1YTFiMjBkZTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQxZjgwZmQ2MTA1YjcxYzRlMDQ4ZmFiNjgyMWM0YzEyYTk5ODRlNmExM2Y3ZjcwZjA1ZTNiMGVjNWViZmY0YmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiZmI1YjIxZGNkZTU3MTkyMzEzMDdlYjYxMzdlNmQ5NzBiZWUyMjczNjgwMjdjN2FmNDVjNzYxZDE3NmI5YWMifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/PersistentStoreTests.swift#L92-L105",
+          "version": "repo-lines-v1:sha256:99e55fd77790d6dc8c41ca380b08a4cc05f32e0c16a99059c41bab52d7ab9546:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhMTJjMjBjMWI5NmJiNDk2ZTQ3Yzg1NjU1MGE0OWMzMGU4Y2NlNzk0YWZhNjA1ODc3NTBmZWM4ODA3MmRkNDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZjExNThhZWM2NGVmNTYyODlhZWY3NGJkNzMwNjI3ZTI0MmUzYzFjNzViNDE5ZjA5OGJjZGQyNDAzMmY5MzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVjOGQxYzFjZjA0MjdiZDQ1MzkyNGI1NTFkNmVhMGU4ZGNlZjllMDY1ZDI4MDc1ZTNjMDNjYzA2Yjg4ZTkzZTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_509195bc51534672862d97dfeea27643",
+      "statement": "Through v1.2.0 the app's database was the generic default.store; builds that include the move relocate it to com.peninsula.lessonlens/LessonLens.store, and v1.2.0 and earlier cannot see sessions moved into the new location, so reinstalling them shows an empty library while the data remains in the new location. This is a release-risk invariant: the code has no reverse migration that copies the store back to default.store.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift",
+          "version": "repo-file-v1:sha256:bb17c3388fa8a05649c45348374cfdadc9a1e8c1095df523e66e6e9ece23d070"
+        },
+        {
+          "resource": "repo://RELEASING.md",
+          "version": "repo-file-v1:sha256:efd67222a585cda99ea199c5bc377d5b72467f62b867875eccc098649442d184"
+        }
+      ]
+    },
+    {
+      "id": "claim_f239f55164a046b98196bdc3eaf0a6bf",
+      "statement": "The Release configuration uses LessonLens-Release.entitlements containing only com.apple.security.device.audio-input and no app-sandbox key, so the shipped app is deliberately unsandboxed and keeps teacher data in the shared Application Support folder; the sandboxed LessonLens.entitlements file is assigned to the other build configuration.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj",
+          "version": "repo-file-v1:sha256:1cdef056b2e945fda35601f8f1dce32e3383bfb767f2dcdd53021d82dec280d5"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Resources/LessonLens-Release.entitlements",
+          "version": "repo-file-v1:sha256:ef96a3f09d6e573b31cb45570907b6a877734ed7955bfbd5c9c162e0654e1564"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Resources/LessonLens.entitlements",
+          "version": "repo-file-v1:sha256:a17207022cc3c61b4115c15315585fabc614434a63a5732572baea5c194fa6a1"
+        },
+        {
+          "resource": "repo://RELEASING.md",
+          "version": "repo-file-v1:sha256:efd67222a585cda99ea199c5bc377d5b72467f62b867875eccc098649442d184"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ed5e08495a949a980601151bd26eab7",
+      "statement": "An unsigned Debug build (CODE_SIGNING_ALLOWED=NO) runs unsandboxed and resolves the same real Application Support folder as the installed release app, so local runs must set CFFIXED_USER_HOME=/tmp/ll-home to avoid opening the installed app's store.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift",
+          "version": "repo-file-v1:sha256:bb17c3388fa8a05649c45348374cfdadc9a1e8c1095df523e66e6e9ece23d070"
+        },
+        {
+          "resource": "repo://RELEASING.md",
+          "version": "repo-file-v1:sha256:efd67222a585cda99ea199c5bc377d5b72467f62b867875eccc098649442d184"
+        }
+      ]
+    },
+    {
+      "id": "claim_74ae4b30ea744c06b9e1a4d2f0113309",
+      "statement": "Under XCTest, LessonLensApp.sharedModelContainer uses an in-memory ModelContainer instead of PersistentStore, so unit tests never open the teacher's real store; PersistentStoreTests use temporary directories.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift",
+          "version": "repo-file-v1:sha256:bb17c3388fa8a05649c45348374cfdadc9a1e8c1095df523e66e6e9ece23d070"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/PersistentStoreTests.swift#L26-L37",
+          "version": "repo-lines-v1:sha256:269e64608001dfb63968a464c31d82bbdf34e04ac000a74e5b855a3175fcba21:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxOTkzZjYxMmQ4Y2JiOGVlZDU3NDgxN2QzZDhmYjU3OWI3MDgxZDJhYjNmOWRlZjFlZjcxYmY0ZTlmYzFkMDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjNDMyZWFlNmE1NjdhYWRkMjczM2NhNzU3NzllM2FiYzMzOTZkYWVjN2IyZDE3MDhlMjVjYWFhYTdiZGI2Y2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkNjExMmRkMWU4ZjYzNzNkMzNkYjFhZjZkMjMzNzBjMzZiOTQzOWY5Yzc4NThjMTRiYWNhYTk2ZjIzMGRhYjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_badc2563e4484891ad4460263b71e679",
+      "statement": "SettingsView calls PersistentStore.hasOtherStore before unused-media cleanup, and hasOtherStore returns true when a LessonLens-backup-*.store exists, when default.store is a LessonLens store or unreadable, or when the Application Support folder cannot be listed, so cleanup does not delete recordings that a backup or legacy store still references.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift",
+          "version": "repo-file-v1:sha256:bb17c3388fa8a05649c45348374cfdadc9a1e8c1095df523e66e6e9ece23d070"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Settings/SettingsView.swift#L144-L152",
+          "version": "repo-lines-v1:sha256:cbc866af1cfda3e87c1d2b58db67b73c803eb2d94eba1561f73d1b349f77281d:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2VkZjc3OWJkOWUwNTA0MjNkOTliNzhkM2RjMjFlNzZkNWQ0NmJlYjE5NzAwNzM5OGJhN2I0NjZhNmZiZGZmOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWExODQ5NDg0YTMyZjY1NTE2MjQ0ZjI3YWY1MWE3MmZlZDU0MjliN2M2N2RjMmMxNWE1YjY0MmIyMjU0OTM2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDUxYjI0YjBkNjQ2MTRhODVjMjYyYTlhMjRmMTYxNDIzMTYwZDk2YzQzNDQ3ZGUwYmQwY2VlMzZmNGVjYTQwZiJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/MediaCleanupTests.swift#L207-L230",
+          "version": "repo-lines-v1:sha256:d4a6de522f4383533901710a03228905ea9cb40075445aba42e7b17e82015fbf:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ1MDQyYmYxZjIxYmVhNjJiZmI4MmQ2YThmMDhlZmZmOGQ3NjMxODNhN2ZiNzgwMDdmZTQwNGFhZjA0NTI1N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjViMzI1YTE0NjBlYWJkYTJmZjZhMTk5Y2Q1N2E0MTgzMThiYmM3NzZlOGYxNzM3OWM3MzEwMWQxOTdlZGFmZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5706b624a7434680b3e6b78a6b28a8f0",
+      "statement": "The Terms text states that local data is kept within the application's sandboxed storage, which does not match the unsandboxed Release build, so the copy needs review with the Terms owners.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Legal/TermsAndPrivacyView.swift#L140-L146",
+          "version": "repo-lines-v1:sha256:686ccb4ff24ef096f10a83cbd2d8d3df4a1dd4333418eb18bb2067fa9e99f035:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGM2NDc5Y2MyMzA0NDBmZDQxZTgyMjQyMTg2Nzk2OTg1NTlkMjg5M2JkNjdiNDM4MGFmYWI4MTFiMzhhNTVhYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQ1ZmQ2ZjkzMDc3NmE1YjhhNmU3NWVkOWYxYjVjNTIxYTVhMWU4MmQzOTNhYWE5MDU1MGM3MDBlMDE4MTlmMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQwZjFhODFkMjQ5ZjNjZjBjNzBiYjU0MTEwNTgxM2U3NjE4M2M0ZDM2NjdkNTU2NDlmODY1MjQ1MzNkYjNmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDFiNTE1MzJkYzU4ZDVlOGNmN2M3NTEwYmNlYTM5MTdmNWU4YTk5YmIzNDA0ZGI4N2Q1ZWFmOWY3MDk1ZWYyNiJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Resources/LessonLens-Release.entitlements",
+          "version": "repo-file-v1:sha256:ef96a3f09d6e573b31cb45570907b6a877734ed7955bfbd5c9c162e0654e1564"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:10:20.767Z"
+  }
+}

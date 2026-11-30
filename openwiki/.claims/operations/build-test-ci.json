@@ -1,0 +1,276 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:98ba8306a71335ece069d723ef390fc3e7809cc8c1ab34debfa5aeb9dd801291",
+  "claims": [
+    {
+      "id": "claim_4dd7f2b68a844fa0b004ad471dde75ae",
+      "statement": "Backend build, test and local-run commands are defined as bun scripts in CloudRunBackend/package.json (dev runs bun run --watch src/index.ts, start runs src/index.ts, build bundles src/index.ts with bun build to dist for the bun target, test runs bun test), and the backend is operated only with bun, never npm or npx.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        },
+        {
+          "resource": "repo://CloudRunBackend/package.json",
+          "version": "repo-file-v1:sha256:54f3615bc89423d0fa936e6d96843d5157cd905451de1b397e02dec202b20218"
+        }
+      ]
+    },
+    {
+      "id": "claim_34e5228582294fffa59eb366e0519e76",
+      "statement": "The backend 'build' script is a bundle check (bun build of src/index.ts), not a separate type-check step, so passing it does not prove type correctness.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/package.json",
+          "version": "repo-file-v1:sha256:54f3615bc89423d0fa936e6d96843d5157cd905451de1b397e02dec202b20218"
+        }
+      ]
+    },
+    {
+      "id": "claim_0cb1586eaf1c402bb712b9105574844f",
+      "statement": "The repository's CloudRunBackend checkout has no bun.lock, so the documented 'bun install --frozen-lockfile' step cannot be verified from this checkout and fails or is unverifiable until the lockfile is committed; Dependabot's npm ecosystem is configured to read bun.lock.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml",
+          "version": "repo-file-v1:sha256:db0e6fead89d7bf758932e685c535a5b45fc842ced7cbf202b60363d1833c913"
+        },
+        {
+          "resource": "repo://CloudRunBackend/.gitignore",
+          "version": "repo-file-v1:sha256:1cb369bd2ffdab02bf5558475d3463659cf067bd7b1b393466b807579c8f3f4a"
+        },
+        {
+          "resource": "repo://CloudRunBackend/package.json",
+          "version": "repo-file-v1:sha256:54f3615bc89423d0fa936e6d96843d5157cd905451de1b397e02dec202b20218"
+        }
+      ]
+    },
+    {
+      "id": "claim_28ffb482b194411f82c2063e5d24d13f",
+      "statement": "Backend route and server tests import ./test-env before importing the server, because src/index.ts reads environment variables at import time and bun test shares one module registry across test files; test-env.ts only fills in unset values (a CI JWT_SECRET of at least 32 characters, GOOGLE_CLIENT_ID, VIDEO_BUCKET, and a high VIDEO_RATE_LIMIT_PER_HOUR of 1000 for the shared in-memory limiter).",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/tests/auth.test.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:c608c3c61c69963dc1028104eab2a6045a98fe4b8192b66d04ffba00e248736b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ5MTFiYzc5YTYyZmRhOWYwYTAzZTczYTY5YmMwMDkwZDFlNDc1MmJjMTk5ODZkNjgxYWNlZjgxODliZjYxOTYifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/index.test.ts#L1-L12",
+          "version": "repo-lines-v1:sha256:904eb436b9a4cd1910c03ba4a1da4087d68a2865451223c24e7edf91c4a3ed28:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5MDY1ZTBlNDk0MDdjNWUzMGNmNzU2ZTEzZTMxYjdkMWUzYjQ0ZGE1ZmFkOWJiMjNhNzU0MjY3NjNlMjU3NzAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5MThhMjg1YzI2NDlkZDc3MTcwZTQwNjBhNGYwM2I0NjBlYTQxMWJjZmY1MTgyMmI3YjI1MjJhYTY3NjE5NTMifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/test-env.ts",
+          "version": "repo-file-v1:sha256:3ee1559c9ef3579f90eb5b91bc35f732005bad992877f8cfc016c98e26923752"
+        }
+      ]
+    },
+    {
+      "id": "claim_d292a5c5b51e4036af6cc8e42628b7db",
+      "statement": "Backend startup refuses to run with a JWT_SECRET shorter than 32 characters, a MAX_SESSION_DAYS that is not a whole number of days of at least 1, or an empty GOOGLE_CLIENT_ID; the startup-validation test checks the missing-client-ID case by spawning the entrypoint in a subprocess and expecting a non-zero exit.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts#L52-L75",
+          "version": "repo-lines-v1:sha256:6424fc5f1ce1a4077c55e4dd254ed3d4e4d5dcbb000c23793963539e47d79544:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5ZDY1OTg1MTAxM2RjNWQ5M2Y2OTg5MjhiZmUwOGMwNDA3NDNjZjVlM2MyYzExNjQ1YzVmNGRjMGRmYTQzZTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwM2YzOTk2ZWYzYzdlZDA4NTUyYzdlYWNmMzQ3Zjk4NjM2ZWZhMzhmYmRhZDA0NTRjMThkMGJlZDFjYmNlOTAifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/index.test.ts#L83-L92",
+          "version": "repo-lines-v1:sha256:a7167f710863f56a422371cc33bb559dbdb0bb2f21ee9e7314f5d133dcaa2d29:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkNzQwZGJlYTA4OTZjZDBkMGE5NjRkNGE2ZGRmNjhmM2Y5MWIxODdjMDM4M2JjYmQ2ZTVhNGU1MDY0ZTVhZjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_81a226a2bcd340129a5c3cf5821cf84b",
+      "statement": "Backend route tests replace globalThis.fetch with fakes for metadata, Cloud Storage, Vertex or Gemini calls and restore the real fetch afterwards; the video route fake throws on unexpected URLs.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/tests/gemini-logging.test.ts#L15-L45",
+          "version": "repo-lines-v1:sha256:1bfa99d5f7a80cbab1209064beb17788ec5c767554e1e71d7c215ac2bbba0a3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM2ODA4M2U3MGI3YmY4YTY2OGE3MDUxNWE4Y2Q3YWIwNTkxZjkzMDFlMmI0NjM4MGNkZTQ5NmQ3N2FhYmMyMTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0ZWQyMjU5MTYzN2M2ZjE3ZWZlZDA0M2Y4MDNkZTY1NWM5ZTU2ODdkZTQzNWQxZWQ2MDg1YzQ5ZDBlOTZhMjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkN2NlY2RiOGQ4ZDhmZDdhYTY1MTU0ZjIyNDJjZjE1NTgzZjBiNjdmZDhlNjgyNTE4ZGY3YTg0ZGNkNmRiYmMifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/video-routes.test.ts#L1-L20",
+          "version": "repo-lines-v1:sha256:51b50b630d67bcd8fd5b1d33c322ad87f0036bbbff84d0225ca1277fb26d13a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQwMWMzMjIwZmUxNmQ3YzVjZTg4MTM0MGQwM2FiYjE0YzM5OTMxMDFjMjNiNzViMDk3ZWIzNWVkY2Q4ZmJhMzcifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/video-routes.test.ts#L70-L80",
+          "version": "repo-lines-v1:sha256:41dd8b5abaf8d3e3066cf5afe6b79f72a93016696073df411ae9fb8e8e9d874a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYTJhMjliOGU4ZjFlZjU0NjRjOGEzZmU3ZWMyNzNkYjRjOTY0MDYxMDg2MGRjYTA3MWNiOGM4NGI0ODE2YzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiMDgxMWI4MzViMmU2YzhkNGJkZDk5Mjc5M2VlMmY5YWZiZWVhMDRjZGJiODY4ZmQ2ZjdkN2I4ZGVjMjBmZTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2NTA3Y2ViZDBiN2QwMmE1Y2VhMDEzNzJmZDM3NzRkZGQ4ZjRhODgzYTU3ZDVhYTcxZmJiMTFkMDk3NGYyYmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3edbfff70614477eb1f9e203b3515266",
+      "statement": "The input-limit tests send real requests through the server with a signed session token and assert 400 or 413 responses for oversized fields and bodies while the Gemini call counter stays at zero, so rejected input never reaches Gemini.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/tests/input-limits.test.ts#L20-L80",
+          "version": "repo-lines-v1:sha256:c384552ac157c58010dcf75a070ee343192b7b95bb09473840b55df23e7fe176:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVkYTU1NDc4YmQwYjljZTIyYmI1MWVkMzA3ZDYzZWI1OWZlZmZmZWFjOGM2NTQ3MmYzMGZhNDk4OGNjZWM4NjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmYmVjMjk3Y2VkYjEzNDVhZmZkNGViNzAzZTk4ZTE0ZjAwNjNlZTM0YzkwNTUzYTgyMjQ5YjdkMzgyZGJkN2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0ZjdjMjEwOTdmMjFmZjZmMDFlOWY2ODMwOGZlOTg2OWVmODZhZDhkZDQxMWUwNWI0ZDEyZTA3MGY2YWQyYzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c5756acb5a049ad967cd96d651d4435",
+      "statement": "The prompt-wording test imports the prompt builders from shared/prompts directly with no fake fetch, so it can be run alone after prompt template edits to check the coaching-not-evaluation wording.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/tests/prompt-wording.test.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:ea7ae68c416dd78e5a3112f7ab7d3e48e7405587e6a8b71b9199821ab0e82f71:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2ZDNhODI2OTkwZWI5ODljOWQ3NGYzMWQzYjlkNzQ5ZWVkNDA0NTU0MTQ2OGVlODEwMDdkYTEwNWU4MTQzYjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwMmI1YjA3Y2QzYmU5M2Q4Zjk1NjE2OTlhMDRiNDBiNWJmY2Y2YTM1OTYwNGRkOTVkZjllZjBkZjgyMWQwMTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d55b75c813d443358e069e494a2be4a8",
+      "statement": "The macOS app is verified by an xcodebuild build with CODE_SIGNING_ALLOWED=NO followed by a launch of the Debug app to check for dyld errors; the same command with 'test' runs the unit tests.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/xcshareddata/xcschemes/LessonLens.xcscheme",
+          "version": "repo-file-v1:sha256:6278bbbdf0b1aa6605588eb4ede0ca966ead6aa5c7d6c48002782b72ad7b4d6a"
+        }
+      ]
+    },
+    {
+      "id": "claim_36e497bcad9f410384566deafc8e8983",
+      "statement": "The LessonLensTests unit-test bundle is app-hosted: its TEST_HOST and BUNDLE_LOADER point at the LessonLens app binary, and the shared LessonLens scheme's test action includes it with skipped set to NO.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L900-L935",
+          "version": "repo-lines-v1:sha256:caead6dbd2053be9da32c6591a8dc3730af61c541fb5ebf7bc525b41658e9674:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MGI4OGEwNWQ1YjUzODQ3NjAyMjliZTYwNTcyZmU2MmIxYzI5Y2RjNTdlZGI1ZTY5NTFkYWE0ZmQ0NmM4MDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNTFhODdlZDQwN2NkMThjMDZhYTc3ZGJlMmIwZWVhYmE5YTQxNGE5NGI3YmJkMTJkNDNiZDQ4MWFmZWY2NDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNiOGY5YjJjMTNjMThkZDZlYjMyNjI0Yjc5YjczZDkwZDRjZmZjMTBiOTIwNjc3NGFjM2U2MTAyMmQzYWU2NzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkYmUxMjNjYmNmOTY1MjkzMjM1NWJjZmIyNTU0MjZiYjM1NGEyZGYzYTFiZWYxOTNkMjY0NzNlY2QwMDU5MjUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/xcshareddata/xcschemes/LessonLens.xcscheme",
+          "version": "repo-file-v1:sha256:6278bbbdf0b1aa6605588eb4ede0ca966ead6aa5c7d6c48002782b72ad7b4d6a"
+        }
+      ]
+    },
+    {
+      "id": "claim_1867df4f9fed46e2b4ac0d12c346b901",
+      "statement": "The Swift macOS app is not part of CI: the backend CI gate runs on ubuntu-latest and the workflow carries a TODO that the app needs a macOS runner with Xcode, so app changes require a local macOS build and test run.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci-jobs.yml#L1-L20",
+          "version": "repo-lines-v1:sha256:402c750b70480b1ce5f7933a556273119870f735a26623e663a2381694a6c8b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmYTQ2YWNhMzU3ZDc2MzI5NTQwNTE2MGQyMWJmMzAyZjI4NTI0OTExZDQ2YjFkZGMzNjhhOGMxYWVhNGY3MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNzU3NzA2Njk4NDYwYzc3ZjIxZGI0Y2YxZGMyOGJjMDExOWQwYWY2ZmU5NTBmMjlkMzQ3ZGVlYThmZTY5YTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1MzMxNjJjM2JiMWQ1OTgyNDRiZTIzZWI2MzMwODk0Zjg4Mzk1NGRkYWQ5NjY2ODU2M2Y5YjkyNjM5NGI0ZWEifQ"
+        },
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        }
+      ]
+    },
+    {
+      "id": "claim_e78b63fc17d94616a6e0684891d19d51",
+      "statement": "CI runs only on pull_request: psd-ci.yml has a single job that calls the local reusable workflow psd-ci-jobs.yml, so pushes to main do not trigger the backend gate.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L16",
+          "version": "repo-lines-v1:sha256:9fdad356ab262617582f36dbc8921059ff2b2934ee747b4cb17e5eb9e34bc995:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhYzE3NDczMjJiYTJiNDU3OWQ4YTQwMDExY2Q1MmY3ZjA3NTY4OTBhZjFhMzQ2M2ViYTA2OTlhNDBjYTRiMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_907cf323e3184c2384c66e5ccbe00590",
+      "statement": "The backend CI gate is the org reusable workflow reusable-psd-ci.yml, pinned to commit 406c3d2a3881c95086e2b92981b95992e78344d8 (v1.21.0) and run with working-directory CloudRunBackend; it is the only service job in psd-ci-jobs.yml.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci-jobs.yml#L1-L20",
+          "version": "repo-lines-v1:sha256:402c750b70480b1ce5f7933a556273119870f735a26623e663a2381694a6c8b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmYTQ2YWNhMzU3ZDc2MzI5NTQwNTE2MGQyMWJmMzAyZjI4NTI0OTExZDQ2YjFkZGMzNjhhOGMxYWVhNGY3MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNzU3NzA2Njk4NDYwYzc3ZjIxZGI0Y2YxZGMyOGJjMDExOWQwYWY2ZmU5NTBmMjlkMzQ3ZGVlYThmZTY5YTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1MzMxNjJjM2JiMWQ1OTgyNDRiZTIzZWI2MzMwODk0Zjg4Mzk1NGRkYWQ5NjY2ODU2M2Y5YjkyNjM5NGI0ZWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d49161bc5221451e849ea2450a172d68",
+      "statement": "The combined job named psd-ci runs with if: always() after the service jobs, prints their results, and fails unless every needed result is success; because the caller job is also named psd-ci, the required check context is psd-ci / psd-ci, so renaming either job changes the required check.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci-jobs.yml#L20-L42",
+          "version": "repo-lines-v1:sha256:cfd428b063edef8e7d8f1523cc9d7a3562d152882a2ecc6f19c88d3ffac87611:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNlNzU3NzA2Njk4NDYwYzc3ZjIxZGI0Y2YxZGMyOGJjMDExOWQwYWY2ZmU5NTBmMjlkMzQ3ZGVlYThmZTY5YTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MTMzM2RmNjZkNTk1YzYyMjM3NDEyZTdkMTYwN2I1Y2ZiMDExNDdmMGYzYTlkYjdiN2FjNGU3MjljNDNkMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdjM2QxZGNkNjU1NmExZjk5OGIxYjM3MTZiM2JhODhhZDMyMzVhNjI4NDEzNDkyOTNkM2RjY2IxZWVlOTM3YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L16",
+          "version": "repo-lines-v1:sha256:9fdad356ab262617582f36dbc8921059ff2b2934ee747b4cb17e5eb9e34bc995:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhhYzE3NDczMjJiYTJiNDU3OWQ4YTQwMDExY2Q1MmY3ZjA3NTY4OTBhZjFhMzQ2M2ViYTA2OTlhNDBjYTRiMWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7dcbf1e8c6cf487dafe0e997d79c3c7f",
+      "statement": "The security-scan, claude-review and claude-review-dependabot jobs call org reusable workflows pinned to commit 406c3d2a (v1.21.0); security-scan selects its runner from the PSD_LINUX_RUNNER variable with default github, and the Dependabot path reports the claude-review check name via a no-op reusable workflow.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/claude-review.yml",
+          "version": "repo-file-v1:sha256:64f5f470df8761b5a53285c4b83480a2e5b18d26fe2d7f1d604637d77825e1a2"
+        },
+        {
+          "resource": "repo://.github/workflows/security-scan.yml",
+          "version": "repo-file-v1:sha256:adfe90cfad0b3c68a2a06974d0736ca4155ffa9b794442a329a2d43f21a378b0"
+        }
+      ]
+    },
+    {
+      "id": "claim_a12efafc11fc4973bb09beff4c9726c3",
+      "statement": "openwiki-update.yml runs on manual dispatch, pushes to main and a weekly cron, calls reusable-openwiki.yml pinned to bf041d7e (v1.22.4), and shares an openwiki concurrency group with cancel-in-progress so superseded runs are cancelled.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/openwiki-update.yml",
+          "version": "repo-file-v1:sha256:ead005f785f486af6270d7e8d76df26c987a05f9a4c37130d3b310f7b778c432"
+        }
+      ]
+    },
+    {
+      "id": "claim_f72b4e0c857c4c688d34a3fd468a2c75",
+      "statement": "Dependabot auto-merge is restricted to Dependabot PRs that the reusable workflow allows (patch updates to dev dependencies, or patch and minor updates of shared PSD401 workflows); all other PRs need a person.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/dependabot-auto-merge.yml",
+          "version": "repo-file-v1:sha256:eecc38129b177e531623db82cb2afd3478f7841fcfd75574c26e7a8acdd8cbf1"
+        }
+      ]
+    },
+    {
+      "id": "claim_566bdc1d2da94677b627646c9706b87d",
+      "statement": "Dependabot keeps GitHub Actions and the backend npm ecosystem (which reads bun.lock) updated weekly, with minor and patch backend updates grouped into one update group.",
+      "evidence": [
+        {
+          "resource": "repo://.github/dependabot.yml",
+          "version": "repo-file-v1:sha256:db0e6fead89d7bf758932e685c535a5b45fc842ced7cbf202b60363d1833c913"
+        }
+      ]
+    },
+    {
+      "id": "claim_6353dea778524f5e94e1afa36c7ab7d1",
+      "statement": "The Vertex AI usage report's bun tests (scripts/vertex-usage-report/report.test.ts) are not run by any CI workflow; they run only when invoked locally with bun test scripts/vertex-usage-report.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci-jobs.yml",
+          "version": "repo-file-v1:sha256:e16b22f11e3d5acaebc0014a2eb939e07dd110250b38cac1e986c78752b34554"
+        },
+        {
+          "resource": "repo://scripts/vertex-usage-report/report.test.ts#L1-L5",
+          "version": "repo-lines-v1:sha256:ba5ed74ff6c8fdd13f5cbf0c533c96440191ac7d6e99f7878bba135f86789f67:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJlZTk4NzJmM2MxZmNmZjM5NTUyZDk3ZDM2YjNkZjBhMmI5Y2RhY2VmMDE1ZGI3MmIyZTM5Yjg1MjM0N2Y2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTkzODcyNzhmNTk3MjJjMDgzMzdiMTY5Mzg1ZDhlOWExZDhkM2U5MGFjOGUzNmQzMmMwOGE5YzQ5YzBkNDA3NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTc3ZjI1OWY0N2E5Zjc2YWQ1Y2I5YmVkMjE0ZmIyMGNhZWM0Y2RkMDgxMDZiNDRmNDMzN2ExMjA0ZTlmNTFhNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_44819f8398014241bc316ec6772b5068",
+      "statement": "Project guardrails forbid weakening CI: tests must not be removed or skipped, gates must not be loosened, allow-no-tests must not be added to the backend job, and the backend must use bun only with frozen lockfiles.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        }
+      ]
+    },
+    {
+      "id": "claim_478b26dc869f491a9ea1eab9777e276e",
+      "statement": "The WhisperKit and swift-collections pin rule: the Package.resolved lockfile is committed, and dependency re-resolution requires a clean build and launch test because swift-collections 1.7.0 crashed launch on macOS 26.7 / Xcode 27.0 while 1.3.0 works.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:10:20.767Z"
+  }
+}

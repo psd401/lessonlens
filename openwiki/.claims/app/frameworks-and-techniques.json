@@ -1,0 +1,258 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:79c2c37238d94bfe0ce65d3748568325f65e3a5c07775ecb6b1b91e0958bc3b7",
+  "claims": [
+    {
+      "id": "claim_b53b8777ab3049b6b5f3bf3036ce7842",
+      "statement": "The macOS app is built with SwiftUI: the entry point is an App with a WindowGroup for the main window and a Settings scene on macOS, and screens such as the reflection wizard are SwiftUI views.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift",
+          "version": "repo-file-v1:sha256:bb17c3388fa8a05649c45348374cfdadc9a1e8c1095df523e66e6e9ece23d070"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Reflection/ReflectionFlowView.swift",
+          "version": "repo-file-v1:sha256:8b54a9e9353a9ec8fa788df940bd54f4cd591c292d72e4fdea7d7af6e2440816"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6ccaf6704e341f8809c375925212b41",
+      "statement": "Session data is persisted with SwiftData: LessonLensApp registers nine @Model types (Recording, Transcript, Analysis, TechniqueEvaluation, Technique, UserSettings, Reflection, ChatSession, ChatMessage) in its schema, and app-hosted unit tests use an in-memory ModelContainer when XCTestConfigurationFilePath is set so they never open the real store.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift",
+          "version": "repo-file-v1:sha256:bb17c3388fa8a05649c45348374cfdadc9a1e8c1095df523e66e6e9ece23d070"
+        }
+      ]
+    },
+    {
+      "id": "claim_37720152e040493fad083d2f2214bf17",
+      "statement": "Lists and nested values on SwiftData models (for example Reflection self-ratings and focus ids, Analysis strengths and next steps, TechniqueEvaluation evidence and suggestions) are stored as JSON Data columns exposed through computed accessors that decode with try? and return empty arrays on failure.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Analysis.swift",
+          "version": "repo-file-v1:sha256:ffa5f40345330f9dc0d6c1af49a9059b1789b12cb4eda506838a6dc83baa7e7d"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Reflection.swift",
+          "version": "repo-file-v1:sha256:8d7404acdc0a88acd0d87bcb286a0404c0cacf556ff9aa6c50d3f5374d419114"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/TechniqueEvaluation.swift",
+          "version": "repo-file-v1:sha256:fda88881a95fc9f3108369f0efa531ce73c0090a5fb1c4fe2c14aba1580e3560"
+        }
+      ]
+    },
+    {
+      "id": "claim_2e12e6e60256480293c3ec962da97289",
+      "statement": "WhisperKit is the on-device speech-to-text dependency: the Xcode project declares it as a remote Swift package (XCRemoteSwiftPackageReference for argmaxinc/WhisperKit, upToNextMajorVersion from 0.9.0) and links its WhisperKit product into the app target. The legacy LessonLens/Package.swift also names WhisperKit but is not used by the Xcode build.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L967-L985",
+          "version": "repo-lines-v1:sha256:c995ab4211c910cf936c48d53e88c3f851bfdb26ad833a1a9c16d1504cb467a9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYjYyMTViMTg3MjU3MDM2ODVmMTEwZGU0ZTVmYjBjY2IzMjJhMWVlMzZjY2ExZmJlOWJkMmNhYjY2Mjc1YTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjM2EyMDc3NGQ1YzJiYjRjNzkwYzE4ODkwYTljNDk0Y2NiNTEwZmM4ZThjMDllYzc0NTE5YmMxNjRmYzc4NGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM2OGU1OGZkNTZhYTRjZmRlYjMzNDgxNzBhN2ZiODRlNzVjN2Y1MTU0MDg1MzE5ODRlMmM4MGM4ZTA3YjcyZjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxNjllYzVmMTc5OGEzY2Q1MzAwOTI2YWJlZDA2NjJmZGNmNWIwNjNmMTExZDk0MDk0ZWY2Y2E4NTEzNzAwMTQifQ"
+        },
+        {
+          "resource": "repo://LessonLens/Package.swift",
+          "version": "repo-file-v1:sha256:622926c55a3090e31c56efd9378ea0887f8fc4958c3f49b25f592b55a5a3a80b"
+        }
+      ]
+    },
+    {
+      "id": "claim_8632f9fb79b342b49c89770c93270758",
+      "statement": "The Swift package lockfile LessonLens/LessonLens.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved is committed (the root .gitignore ignores Package.resolved except that path), and OpenWiki excludes it from wiki reading scope via .openwikiignore.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L21-L22",
+          "version": "repo-lines-v1:sha256:12c48ca81b601d4b4621bc248fc3870f2db7215b2969e8888e5620011f88d86a:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY5ZWFmY2ZlMWNlOTg3OTI3ZDhlNDM2NzlmNjliZGE1ODA5Njk3ZWIwMTQ3MDhmNDg0OTBlMTBkMGI0OTA0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODkwNzNhZTdlYThiYzczZjA3OTlkNmI0OWU2N2EyNzMyZTdhYzRjYzE4NGJhYzFkYWIwODk2ZDhlODMyNGM4ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjRjMzNiNGZmNWRhMWVlNmJhYWY1MjdjYmNjNDNjMDQ2ZDY5OTZlYTQyNjE2MzZjN2Q1MDhhNzVjMDM1ODE5NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzA4MWUxNzYzMDFlODZkNWRjYTczNzMzZTYwOWZiNmUzNzQ4ZWU0ZTQ2MWNjMmNkZmUyMWQwYjQ0NzAzMTM4NyJ9"
+        },
+        {
+          "resource": "repo://.openwikiignore#L24-L24",
+          "version": "repo-lines-v1:sha256:507f5d71ac89314bb8eebd9284fba972aaa1e8d013386677c25b49c9f57cc837:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTA3ZjVkNzFhYzg5MzE0YmI4ZWViZDkyODRmYmE5NzJhYWExZThkMDEzMzg2Njc3YzI1YjQ5YzlmNTdjYzgzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTA3ZjVkNzFhYzg5MzE0YmI4ZWViZDkyODRmYmE5NzJhYWExZThkMDEzMzg2Njc3YzI1YjQ5YzlmNTdjYzgzNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGRlOGY2MzEzZTA2ZWE5MzQwNTgwYTk0OTU2YWMzNTZlZDUxYWFmNjAyOGNkZTFlMTlkYWRmOTQwMDg2YjJmNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        }
+      ]
+    },
+    {
+      "id": "claim_019b8ac117914be7b2b86b976b5e39fe",
+      "statement": "swift-collections must not be re-resolved casually: version 1.7.0 crashed the app at launch on macOS 26.7 with Xcode 27.0 (dyld Symbol not found _swift_initBorrow) while 1.3.0 works, so dependency updates require a clean build and a launch test and Xcode's Update to Latest Package Versions must not be used.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        }
+      ]
+    },
+    {
+      "id": "claim_ab9ea1695ff54d89928d75defee3f189",
+      "statement": "Transcription runs fully on device: TranscriptionService is a MainActor ObservableObject that loads the WhisperKit model named by AppConfiguration (openai_whisper-large-v3 by default) and decodes recorded audio in English with voice-activity-detection chunking and word timestamps; the DEV_USE_BUNDLED_MODEL=1 environment variable switches development builds to a bundled openai_whisper-base model.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/ServiceContainer.swift",
+          "version": "repo-file-v1:sha256:e0a3d3b2b6cf9bdbebaf53caea4a4769da2bfd471b56dd20074dcc40d983de5e"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Transcription/TranscriptionService.swift",
+          "version": "repo-file-v1:sha256:f152b5960bab12ac27c1a45bde25f96e74ea7e32e930dde062ddba553418142a"
+        }
+      ]
+    },
+    {
+      "id": "claim_0fb4ae19dfb54611b9e30c9f8413d628",
+      "statement": "The WhisperKit model is held through an IdleUnloader: TranscriptionService.transcribe calls begin() before work and end() in a defer, the model remains loaded for a 5-minute idle delay after the last use, concurrent uses share one load, and a failed load ends its own use so the next call retries.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Transcription/TranscriptionService.swift",
+          "version": "repo-file-v1:sha256:f152b5960bab12ac27c1a45bde25f96e74ea7e32e930dde062ddba553418142a"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/IdleUnloaderTests.swift",
+          "version": "repo-file-v1:sha256:10a6efa11c4f8ce436ab880793ff667899b646f243e5619108f089836e972a1e"
+        }
+      ]
+    },
+    {
+      "id": "claim_c74f351ccd76434392b65f247d790463",
+      "statement": "Pauses are derived from transcript segment gaps of at least 3.0 seconds (pauseThreshold); backfillMissingPauses recomputes pauses for saved transcripts that lack them and LessonLensApp.init runs this on every launch.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift",
+          "version": "repo-file-v1:sha256:bb17c3388fa8a05649c45348374cfdadc9a1e8c1095df523e66e6e9ece23d070"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Transcription/TranscriptionService.swift",
+          "version": "repo-file-v1:sha256:f152b5960bab12ac27c1a45bde25f96e74ea7e32e930dde062ddba553418142a"
+        }
+      ]
+    },
+    {
+      "id": "claim_bbd6a10dacf84d6491076887489d43f7",
+      "statement": "Each bundled teaching framework is a case of the TeachingFramework String enum (seven cases, raw value stored in Analysis.frameworkId), and FrameworkRegistry.techniques(for:) is the single switch that maps a framework to its technique list built by that framework's createTechniques().",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/TeachingFramework.swift",
+          "version": "repo-file-v1:sha256:ac9f64e2451d3e86f9f97649763723c983d71f5a35e9cc92e2f0e883dc36f066"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Techniques/FrameworkRegistry.swift",
+          "version": "repo-file-v1:sha256:50290949d28a0d658aba1e92ed90a4b481611703c19a60fb4e77615d38769c6d"
+        }
+      ]
+    },
+    {
+      "id": "claim_49bb0fe14d2e42d6b3eab81579c21ea5",
+      "statement": "Technique.id is the join key for techniques across the system: it links prompt technique definitions, backend replies, TechniqueEvaluation.techniqueId, Reflection self-ratings and focus ids, so renaming an id orphans stored reflections and evaluations.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Reflection.swift",
+          "version": "repo-file-v1:sha256:8d7404acdc0a88acd0d87bcb286a0404c0cacf556ff9aa6c50d3f5374d419114"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Technique.swift",
+          "version": "repo-file-v1:sha256:5c48facedd3d15fff0104ed7e15901c622956c5d7692e14bba090e31c5ece54c"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/TechniqueEvaluation.swift",
+          "version": "repo-file-v1:sha256:fda88881a95fc9f3108369f0efa531ce73c0090a5fb1c4fe2c14aba1580e3560"
+        }
+      ]
+    },
+    {
+      "id": "claim_1bae5fa6969b4d1d9154028fb19632dc",
+      "statement": "Technique ratings use the five-level RatingLevel scale (1 Emerging, 2 Developing, 3 Established, 4 Refining, 5 Extending) that measures how fully a technique was carried out when it came up, not how often; unobserved techniques have no rating. The scale must match RATING_SCALE in shared/prompts/templates/components.ts.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/TechniqueEvaluation.swift",
+          "version": "repo-file-v1:sha256:fda88881a95fc9f3108369f0efa531ce73c0090a5fb1c4fe2c14aba1580e3560"
+        },
+        {
+          "resource": "repo://shared/prompts/templates/components.ts",
+          "version": "repo-file-v1:sha256:5a14992f65e98afe1680fb6c8d15527a7d6c613af2cd2dea62a1bbf9f27acc04"
+        }
+      ]
+    },
+    {
+      "id": "claim_e1e859046c344e93a7ccf38dabedfac9",
+      "statement": "The reflection wizard is a five-step flow (what went well, what to change, self-rating per technique, focus techniques, review) that builds its self-rating rows from every TechniqueEvaluation of the analysis, including unobserved techniques, each starting at rating 3, and allows at most two focus techniques because toggleFocusTechnique refuses a third selection.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Reflection/ReflectionFlowView.swift",
+          "version": "repo-file-v1:sha256:8b54a9e9353a9ec8fa788df940bd54f4cd591c292d72e4fdea7d7af6e2440816"
+        }
+      ]
+    },
+    {
+      "id": "claim_b9fb159d88b841b6bdb7ff734f851aba",
+      "statement": "Skipping the reflection saves a Reflection with isComplete false and wasSkipped true linked to the recording; submitting saves the answers and self-ratings and links them to the recording. Once a reflection exists, RecordingDetailView stops showing the wizard, and only a completed, non-skipped reflection is shown in the self vs AI comparison.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift",
+          "version": "repo-file-v1:sha256:6b3d7c259620d5058421c9de4d8a6fc480d0db6532a784cf678b3e801889fac3"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Reflection/ReflectionFlowView.swift",
+          "version": "repo-file-v1:sha256:8b54a9e9353a9ec8fa788df940bd54f4cd591c292d72e4fdea7d7af6e2440816"
+        }
+      ]
+    },
+    {
+      "id": "claim_3bad47e7314f4d8ebb5bcffe41145cb7",
+      "statement": "ReflectionComparisonView places each technique's self-rating beside its AI rating with a delta, shows the AI column as a placeholder when there is no AI rating, and is shown only when the analysis included ratings.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Reflection/ReflectionComparisonView.swift",
+          "version": "repo-file-v1:sha256:60872f279efa0cd701bebbd04377495866681955b5381cbbc6a31f72b1330aaa"
+        }
+      ]
+    },
+    {
+      "id": "claim_f6179d9c8b444a498c3357e2706e6995",
+      "statement": "The reflection reaches the coaching chat only as a summary: ChatService.buildReflectionSummary returns nil unless the reflection is complete and not skipped, otherwise it summarizes what went well, what to change and focus techniques, and the /chat route places that summary into the coaching prompt.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts",
+          "version": "repo-file-v1:sha256:85bc494177b176a69d4a4f3c01d31156c018a68a23bd8667845e4b601295310f"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/ChatService.swift",
+          "version": "repo-file-v1:sha256:f9e9895195b93bdbac3e446c301b9f9e968cc8e3f9d3b4e6369b073246cef3aa"
+        },
+        {
+          "resource": "repo://shared/prompts/templates/chat.ts",
+          "version": "repo-file-v1:sha256:a91e8a1dd0b61adad15690a494dc0d0279fff5416c113cd4236d39eb3c775818"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae9765b2e0f2408bb084a9e23472663d",
+      "statement": "The backend analysis route rejects requests with more than 20 techniques, transcripts over 100,000 characters or more than 100 pauses with HTTP 400, so the app's enabled technique list must stay within that cap.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
+          "version": "repo-file-v1:sha256:af0133b8e8cd641a527117ed4848dcd2debb58665fd6cc063a8a38bc3368a717"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa69c79ce554490db7ce378584d5a661",
+      "statement": "PDF report export is rendered with SwiftUI ImageRenderer and Core Graphics inside ExportService rather than a third-party PDF library.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Export/ExportService.swift",
+          "version": "repo-file-v1:sha256:2680ab7b9ae83e784ef157cac3ab7d31ca5e2c989057acdd7fcc8ccb3edde034"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:10:20.767Z"
+  }
+}

@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:d6805abb41d9c595ba44685448339bacea2abb875dc62a9a3cdbe14c64f401bd",
+  "claims": [
+    {
+      "id": "claim_e2fc570693954d0d994ef931d863a49d",
+      "statement": "The root Dockerfile copies shared/ into the image at /app/shared (WORKDIR /app, COPY shared/ ./shared/) while the backend is placed at /app/CloudRunBackend, so the backend's relative ../../../shared imports resolve inside the container; the Dockerfile comment states this dependency.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile#L1-L25",
+          "version": "repo-lines-v1:sha256:9c311b8c2f81d49ea97e640df2225f7efb2209e727427eb275c55e1a8845d43b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2ODgwNDljZGJmNDcwNGE3MTIzYjQ0NTdmZDEyYWFiZjcxNTNlMjllZTI2ODM5Mzk2ZDZlNzQ2NzdlYjA3NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MzVkNTU3MmMxNWNiM2FjOTExOWRkMzliMTIwZDJkYTMyNTg3YmEzMGY1NWU4MmE4NmY1OTM0MWU2NTY4ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cfb6c8b1288c448da5555e2c22fff056",
+      "statement": "Backend code imports the shared prompt module by relative path: the routes analyze.ts, analyze-video.ts and chat.ts use ../../../shared/prompts from CloudRunBackend/src/routes, while input-limits.ts and the tests use ../../shared/prompts. Changing these paths without moving the shared/ copy breaks resolution, so the import paths must not change on their own.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/input-limits.ts#L24-L24",
+          "version": "repo-lines-v1:sha256:b38d7c195250d29c67bbbc73eb9f7d5895f09bdb6e8cb2fd61c0c4585579c1bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM4ZDdjMTk1MjUwZDI5YzY3YmJiYzczZWI5ZjdkNTg5NWYwOWJkYjZlOGNiMmZkNjFjMGM0NTg1NTc5YzFiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM4ZDdjMTk1MjUwZDI5YzY3YmJiYzczZWI5ZjdkNTg5NWYwOWJkYjZlOGNiMmZkNjFjMGM0NTg1NTc5YzFiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFmYWQxNDc3ZGJmOTA2NTU2OWJhNGZiMjM3ZDllMWNhZTFlMjQ1OWI4NmM1ZWQ4YjQxYzkwM2M4OWVhNmJlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTNmMmU0NDk3OTZjNDAwNDk1M2IwZWYzY2NhYzJlNTQzOGFmMjE0ZDEwYTExNjA2NjliZjA0YzhhMTkxM2Y3YSJ9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L7-L7",
+          "version": "repo-lines-v1:sha256:f3ea082636876d0798056c6e9858624018ae42b5cb6976c5c9f047655ece67f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNlYTA4MjYzNjg3NmQwNzk4MDU2YzZlOTg1ODYyNDAxOGFlNDJiNWNiNjk3NmM1YzlmMDQ3NjU1ZWNlNjdmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNlYTA4MjYzNjg3NmQwNzk4MDU2YzZlOTg1ODYyNDAxOGFlNDJiNWNiNjk3NmM1YzlmMDQ3NjU1ZWNlNjdmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjdjMDFmNTE5OGRhM2RmNzE3YmYxOWQxOGJiMTE2OTE2NTU1NGRhMmRjY2EyYWUwZjUwNmQwZDliNGUzOWNhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjk4YTQxODM2NGJhMDkxY2VmMzYzM2NlZjkxNGMyOWFiMDRhZjM3NjYxM2M1NWFiZDc1ZTAxYTEzODQ0ZjViMiJ9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts#L6-L6",
+          "version": "repo-lines-v1:sha256:0eeba528bd8292a250bedf6977762f24988a10524407b4bb8324e7d79b5afb50:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVlYmE1MjhiZDgyOTJhMjUwYmVkZjY5Nzc3NjJmMjQ5ODhhMTA1MjQ0MDdiNGJiODMyNGU3ZDc5YjVhZmI1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVlYmE1MjhiZDgyOTJhMjUwYmVkZjY5Nzc3NjJmMjQ5ODhhMTA1MjQ0MDdiNGJiODMyNGU3ZDc5YjVhZmI1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Q0MWZkNGM1MjEzMGI3MTYyNGRhNTlmNGRkOWVlOGM0Y2JmNGVkNThhMzM3YzVjZjJhZGUwZjhjODU1YWMyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjA2ODBjOWU0ZmE4NDVhZmFhZWRhM2RmMzAzYjIwYmVhZjBjZjc1YzUyMGVhZjZlOWIwYmE1MWVkNGVlZGVjNCJ9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts#L6-L6",
+          "version": "repo-lines-v1:sha256:b31b2039de4d9227644c34d3356e106b5630796707b96975354be6a89af9ef89:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjMxYjIwMzlkZTRkOTIyNzY0NGMzNGQzMzU2ZTEwNmI1NjMwNzk2NzA3Yjk2OTc1MzU0YmU2YTg5YWY5ZWY4OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjMxYjIwMzlkZTRkOTIyNzY0NGMzNGQzMzU2ZTEwNmI1NjMwNzk2NzA3Yjk2OTc1MzU0YmU2YTg5YWY5ZWY4OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjk1YzhjNWZlYTk0ODMxNjQ0Yzk5YTRlNjlkNTU2ZWJhMjRjNTAyZjkwYmQ3YjRhYzA2NzFjMGNkYjg3OTgxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTNlZjY5MjU1NmJlN2E2NGQwZDRkNjM1NGY4MmFkOGEwNDQwYTQ3ZDZkYjM3ZDdkMzU5MTI3MzY0NTdjZDg0YyJ9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/prompt-wording.test.ts#L11-L11",
+          "version": "repo-lines-v1:sha256:ecb1a781cc0429e6bd750afb784304e6aba538e8fdef1f9ed375edf1035e0878:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWNiMWE3ODFjYzA0MjllNmJkNzUwYWZiNzg0MzA0ZTZhYmE1MzhlOGZkZWYxZjllZDM3NWVkZjEwMzVlMDg3OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWNiMWE3ODFjYzA0MjllNmJkNzUwYWZiNzg0MzA0ZTZhYmE1MzhlOGZkZWYxZjllZDM3NWVkZjEwMzVlMDg3OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTQyY2U5MzJkNDBlNWE1ZWU5YjljMTNhOTU3MTUzYzRhMjdmOWMzZjVjMjA5MzRkMjc2YzZiNDdlZmMyZmUxMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Y1MDZlNjAxNTIxZGNlYzY1OGQ3YjM0ZDhkMTBjNDM5NzE5ZTFlYjUxNDNhOTUxMGRmZjc2OGQyYTBjYTM3NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_991effe00bdf4494b8924e034d597d16",
+      "statement": "shared/prompts/index.ts is the public surface: it re-exports the prompt types and the three builders buildAnalysisPrompt, buildVideoAnalysisPrompt and buildChatPrompt, so a builder or type added elsewhere in the module is not reachable by the routes until it is exported there.",
+      "evidence": [
+        {
+          "resource": "repo://shared/prompts/index.ts#L1-L21",
+          "version": "repo-lines-v1:sha256:d3fad16daf007e37232e37be1a012f903fe8d41a8580fcfbc2e237ee52415168:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzYTYwY2MxNDY3YmNmNjZmMGVkYTY3NGFhNTk5ZmUxODFhOTZmMWIxMTM2MmUyM2Q2NjRhOGMwMWNmNGM3YWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e9b1dcf7bef4b95a5b3edc21bf92c6e",
+      "statement": "processTemplate substitutes {{var}} placeholders in a single pass using a function replacer, so substituted values are inserted literally (replacement patterns such as $& are not expanded) and values containing {{otherKey}} are not expanded again.",
+      "evidence": [
+        {
+          "resource": "repo://shared/prompts/builder.ts#L39-L41",
+          "version": "repo-lines-v1:sha256:a89f93addb4d4ca7ffdbda047628ff54f8504cd1f3ed216e16ef73811fbca12b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmEzZTY3NTQ1NThiZWUzZmFhMmFmZWM0OTM2MWZhMTAzMmRkOTI5NzdmOGE3ODU4YzMwZWQ0NTE1M2Y4NTZlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTM5ZjE0NDJmMjIyMzA3Y2FmZTcxZDk2OTAzOGRkYTIxMjliZDc2Yjk5NTg3MGZjNzRhODQzZGE0OWQ2ZTdkOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTNmMTM0NGRiNmIzOGRjN2E1ZDZjOGY2ZWZjMjY5YzU5MjVjOTMwZmViZjJjNTZmM2NiODM5YjZiZjViOGUzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDk0ZmMwYzE3M2QxZWMzZmM1MDFkN2RmYTkyODU1MDFjNTI3Y2ZiNDcxMjU4M2RhM2NjMzYxODA1NjZiNGJlMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6ac3d3ddceb4c5fa3da37ba1beafd56",
+      "statement": "insideTag escapes any closing tag of the named data section inside user content (for example </transcript> becomes &lt;/transcript>) before the content is placed in a template; it is applied to the transcript, pause details, chat transcript, analysis summary, technique evaluations summary and the teacher reflection, so user content cannot end its own data section early.",
+      "evidence": [
+        {
+          "resource": "repo://shared/prompts/builder.ts#L106-L140",
+          "version": "repo-lines-v1:sha256:8c06a1507282bf8e7bab113710e3c0360a8246efc5c0a143c933488fe1008832:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiYTNhNTA4MmEwYzYzMWY5ODlkM2VhZjk2MTc5ZGUzYmViZGIxMDdjNTZkMDJhYjcxZTUxZGQ2YzY3OTFhMTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1ZWU0NGI5MTcxODk1YWYzNjdjZmRlYjgxZjc1YzBiMjA0OTJiYWVmMmI0Y2ZlNWFkOGIwZjJmM2JkNTU0MDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUwZGY4Yzg5MWU3MTE2YTUwZTA5ZTM0M2IwZTk2N2NlMjllNGFkOTY4ZTFlYTJlZDc5NGYzNGQ5MWU2MTYyZDIifQ"
+        },
+        {
+          "resource": "repo://shared/prompts/builder.ts#L168-L207",
+          "version": "repo-lines-v1:sha256:e786bb8d6d80993390c79a3b92e20cc3b6ae60425eb38f971a32d73a95bf5176:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4YzJlM2Y5YjY4ZDRlMjZhMTU4OThhMjVlMmQ3MjFlNjAxN2Q3OTUxZWU0NDZhMjYxZTA3MDI2NmU1MzRlMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjODk4MjNjZTM3NzVlYWU3NzA4NWU0YTRhMGRjNzFhZjUzZTExMTJjZTkxYjg0NTkzY2VhMjkyYjI2NDIyNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://shared/prompts/builder.ts#L51-L53",
+          "version": "repo-lines-v1:sha256:0f1033a7de025f59f65384f06fff224e79be16a0530b70f983e588c45ebd29a1:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFmMmI4NTc0NDRlMzE0Y2E3N2I3ZTg2YTczMzU2ZDUxYmEzNGNjOWI0NDMzM2U2ZjFlYmYxYWE5OTgwYjg5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2QwZmYyNTlmNjBjNzhmOGE3MThmOGZiNWNlYzcxZjg0YWQ5MmMwY2VmNzQ3YzkyMjMwNTQ0YmEwZTQzYWEzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDYxYmFkYTRiNmNjYjRmZTQ5MjA4ZWFmNDAxZTcxNjlmMTExNDJiZTRkY2EzMTU0YWFiM2IyYzZkMmRiZWRiMiJ9"
+        },
+        {
+          "resource": "repo://shared/prompts/builder.ts#L89-L104",
+          "version": "repo-lines-v1:sha256:60eb47ac6ec614d7c2e63d1dc7e7b060a6050e4feea1a0da3f5002d4a0488cf7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZjYjBmNDkzNWVmMTA5YjA2YjBiYjRkOGM1NzA4ZGU0ZDY1MTA3Yjk4Njk5ZmU0M2VkMWQxOWI5NWY5MWVjNDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMGM5ZjA3Mjk2OTNjZjk5M2RjNmFkZWRkNjRmYTllM2MwZGEzZTg2YTgyMDQxNTc4M2NhOWJmZTdmNGJlMWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUwYmFhNjZkZGE2MjIyY2JiNzJjMGNhODRiYWVlZGQ1OGY0YWZiNmJjZTA1NTJhZjI4OTA3MzQ0MTgxYTIxZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExODc1NjJkYzZjNWJmYjFjNDdhODVmMjc4MDQ3OTQzYTBlOTEwYTQ4ODA3Zjk5MzNhMGY2NGQ4ZjdmYTY3M2EifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_183d347a573e4308b59702d8b287209a",
+      "statement": "Technique fields (name, description, look-fors and exemplar phrases) are inlined into the prompt without escaping by design, because the backend caps their size in input-limits and a server-side allowlist would need to change with every app framework update.",
+      "evidence": [
+        {
+          "resource": "repo://shared/prompts/builder.ts#L65-L80",
+          "version": "repo-lines-v1:sha256:77c4124e829a966d5fdf8d33a3e5dde8edf119825024dc6f3d1e3234e51fb989:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiZTc2MGY3MzE2YzkxZDA1NmNkM2E2NmI5ODQxYmVlNzAxMTg3OWEyZTZhOGE3Yjg4OWI2MjdmOWRmZmRlYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMzNkYWE1ODQwZDk1ZGM5Y2Q3YjJlYjE1YzZhM2Q3OGNlMGFkOGFhZGIzM2FjZjUwNmE3ODEzOWM2YTQwZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU1NGZjN2UwZGI2M2FjOTY5MmY3N2EzNmQ4MmEzYjQxNmJlOWIzNDdhODUzMzRhYmM5N2QzMjc5M2UzNGI2NWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjZjQxYzZiMjA5NDg4YTUwZmE3MjE2MzVhYmFkMjUwYjA2MWYzNWM5YTYxYWMzNWY4YzkxNmIxMmFiZDk3ZjEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3087a487a2e84c779326fc162239c66d",
+      "statement": "The analysis prompt includes the pause-data section only when pauseData is provided and a technique with id 'wait-time' is among the selected techniques; otherwise pause data is not added to the analysis prompt.",
+      "evidence": [
+        {
+          "resource": "repo://shared/prompts/builder.ts#L115-L117",
+          "version": "repo-lines-v1:sha256:04249a1dc5139565c8ddcacf5f928d9979defedea09ad6b537745f9b1312ff04:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTZmZWZmYTM4MWYxNzgzMDJhYTBlZDU0MzBlMTgwY2I0N2Y0ZmZkMjg1YTk3OWQ1NzIxODQzNzZiMmEwNjNmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzZkNjU4NTRmOTBhZDlmODE3NDk0ZmMwZTRmMzY4OTUwOWM2ZDJhZTMwZmI2NzRkYzQyN2ZkYzEwODk3M2RiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDFlZDg3Yjc1M2NlMjZiNTNkZDYyYzgwYmJkMTU0NTliOGFkZGVmNjEyMzY2N2JkYmQ0NGZhNDY5MDFiY2IxNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_abca45f74192454aa04d8879457a64ae",
+      "statement": "In the shipped app no technique definition has the id 'wait-time'; the identifier appears only in the Swift Technique model comment and in unit-test fixtures, so the wait-time pause section is not added to analysis prompts in the shipped build.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Technique.swift#L8-L8",
+          "version": "repo-lines-v1:sha256:48d59b2d844776c4d9f604927aac2db6b1d4d6df8e9d7a48a95b591c706062eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDhkNTliMmQ4NDQ3NzZjNGQ5ZjYwNDkyN2FhYzJkYjZiMWQ0ZDZkZjhlOWQ3YTQ4YTk1YjU5MWM3MDYwNjJlYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDhkNTliMmQ4NDQ3NzZjNGQ5ZjYwNDkyN2FhYzJkYjZiMWQ0ZDZkZjhlOWQ3YTQ4YTk1YjU5MWM3MDYwNjJlYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTNkMzhiNzZiZjRiYTU4YWQ5MmEzZTZiMjYxOTE2ZWY3MDM0ZjNhOGI3OGYwZDZjOTM1MGYyMTMzZTlhMTYwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjA4Yjk3YTY4ODc2NmY4OGZiNTZhODBlYzBhY2Y3N2MzMTlhMzk1ZGM5MDM0YTQ3ODRlMzFkZTg4NDg2M2Q4ZSJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/VideoAnalysisServiceTests.swift#L8-L8",
+          "version": "repo-lines-v1:sha256:1cce97610b9de89804bd0f469bf45021ddf8c4aa665573c661d7140d0a0424ce:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNjZTk3NjEwYjlkZTg5ODA0YmQwZjQ2OWJmNDUwMjFkZGY4YzRhYTY2NTU3M2M2NjFkNzE0MGQwYTA0MjRjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWNjZTk3NjEwYjlkZTg5ODA0YmQwZjQ2OWJmNDUwMjFkZGY4YzRhYTY2NTU3M2M2NjFkNzE0MGQwYTA0MjRjZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWRiNTJkMTdiYWNkMDQ5ZDBhYzYzNzVkNTVmMzgzOTNjNTRjZjZjODE4YWRhNTRmYzdkYzQxZjBiOTFkNDE2MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjM5NTMxZDE2N2Y1OWY0MGFkMTQ1OWIwN2JkZTczMzg3YzE3ZGNiNTEyZWVmNmU3NTRjZDE2MmMwZWNmMWY0ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_19a881f8a23c41dba8bca031387962ac",
+      "statement": "The model is asked to return camelCase keys (techniqueId, wasObserved, overallSummary); the analyze routes accept the JSON directly or inside a ```json fence, parse it, and re-key the response to snake_case fields for the app.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L188-L196",
+          "version": "repo-lines-v1:sha256:61d4c40140b097f7a739b184b106bda042b4f1314bbccc34cf00677fc1e3e5e7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTg4NTQ0NmJjNGNiZGY2NGIzNDI2NDBlNjEwYmJkYjg4ODY3YTIzMWMzNDQxZmJjODljNGIwMWFiOTM3NmViZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU4MDQ5YjMxYTkxNzE4NDViOTY1NjIzMGNiNjE3NzRhNjFjZjQwYTVhNWY3MTJlZDUwZmNhOTI4MDgzODk0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWZiOTFiYzZkZmM3YjVjZmEzNTkyODQ1NmYyNmQyYmM5OTJlZjQ4ODhhNDNhMDZlMjBlMjUwM2ZlODdhYTVhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDZhZmExMjZiNzNkNmIwMmI3NTUyNzYwMmEzN2VkMWRhOGQ3NzE4MmJkZTUwNmU2NTFlYzUyOTVlMTFkNDEzNyJ9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts#L134-L141",
+          "version": "repo-lines-v1:sha256:818dcf54f925de222c93d450ff7489ff026c0d5c63cfbd2e78e2eea3d8c5df3f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk0ZDc0NTY3YmJjMWE5YzE1ODIwMzhmMTUwYjE2MzNmMDFkMGYzMjg4MzgzYzRiZTM1M2M2ODMzZjA4MzQ5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBmYTUzMTdmM2JmYWY4OTM4YmFlZDBlNWM0ODlhZWFhY2Q1ZGZkZGU0NzAwYjg4ZDkxZWJiMmEzOGQyOWZmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWIyM2ZiODQ0MjVhMTNlM2JmZWFlMmE2YmFlYjRmNDI3ZTY2NWNlYzU5NjBlY2EyNTYwYzJhNWRkNjI2ZWNkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTNhMTZhMTVlYzhhZGMyZGI1MzllYWMxYzgzMjAwZGMyNWEzNzEwNmRlY2QwYjI3N2ZkZmUzYjJlZGUyZjIwZSJ9"
+        },
+        {
+          "resource": "repo://shared/prompts/templates/components.ts#L15-L34",
+          "version": "repo-lines-v1:sha256:d5c607edc3c2143ab718c42d01afc716a6747de3f3d75fca420136611e1f94f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYzM5MjRlYzM4YTEwNjBjNDZlNTA5YWI3NWQ5OGJjOTRlZjQ1NDFkZWI1NzU5NGRlNjllYmU0ODZjMDI5OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZDI5NTI1MzZmYzYwMDBhZDkxNTY2YmQ5NTNmMjViYzk1OTYxMGU4MTFhNTI5YTliZWY4YjRmMDdjMWM4Y2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3MDE4ZTlkMDQ0YTI4MWVlODZlMGMzYWI1OTE2MzNkNGFhOTUyYWY5MDBkMTA0NzdhOWJkMzA2MDVlODY3YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwZDNjZDA0M2ZkZjMzZTQyZmE0M2U1ODdjNTBhMDBhNmI2OTY1Y2M1MWZhNTY2YjA5MDhlZWQwYjJiMWJlNWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e36345ce7d8e4805ad76b2857288ac54",
+      "statement": "The guidelines require the model to use the exact technique ID as techniqueId, because the app matches technique evaluations to techniques by that identifier.",
+      "evidence": [
+        {
+          "resource": "repo://shared/prompts/templates/components.ts#L56-L66",
+          "version": "repo-lines-v1:sha256:c5555fc73da1632b2d628f12fb0644dd346d805dd0a95e6464df4b9f29491de4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmOTc1MTRlNTk3NDU3ZTFiMWFmMTZkZDkxMTc1NGViNTkxMjc0MmYyN2YxZDQxMGRjNWZmYTUwNDFmNDE0MjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MmFiYTY0MGFlYzY0NGRkM2EzN2UwMGZkNjcxN2EwN2E2YmM1MGRmMTg2ZmM2ZDI4ZjZjYzY2YWUyM2FhZDUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU0ZDljZTEwZDJiZjYyNWRhZDUyYTM0NTZiMDgyNGViOTQ2MmNlYzFkYjliNTA3ZmI2MDYyYzY5OTIwNGFmYTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0NzYzYWVlN2I4NDUyMDg0Y2M1YmZjZDYxMjE1MzY0NTdjZWZmNzViOTQ2ODNjNDEzZTM3NzcyNzdiOWIzNWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b40b838ae8ec4a358427bb67234e9e3c",
+      "statement": "The chat prompt builder maps assistant messages to Gemini's model role, appends the app-supplied reflection summary inside a teacher_reflection data tag, and leaves the exported CHAT_REFLECTION_SECTION template unused.",
+      "evidence": [
+        {
+          "resource": "repo://shared/prompts/builder.ts#L168-L207",
+          "version": "repo-lines-v1:sha256:e786bb8d6d80993390c79a3b92e20cc3b6ae60425eb38f971a32d73a95bf5176:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4YzJlM2Y5YjY4ZDRlMjZhMTU4OThhMjVlMmQ3MjFlNjAxN2Q3OTUxZWU0NDZhMjYxZTA3MDI2NmU1MzRlMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjODk4MjNjZTM3NzVlYWU3NzA4NWU0YTRhMGRjNzFhZjUzZTExMTJjZTkxYjg0NTkzY2VhMjkyYjI2NDIyNWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://shared/prompts/templates/chat.ts#L45-L54",
+          "version": "repo-lines-v1:sha256:9298b4543d4c52434bb970de52028e7cfc2c503edff10f38cd656150c6d42053:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMzlhZWVhNDc3N2NiMzY0NzZlYmQ5ZDQ0ZDVkYmRhODdiY2E1ODlkOGE3ZTY0YzM3NGY2ZTdlYzY0MTMwMzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNmVkMDU3MDI1ZWYyMjIyYWY4ODIzMGI2MzVmZTg3ZjlmOTI4MmM1N2MzOWY3ZWI4NjM1YjE5MjE4ZjQxYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYxZThmMTI0YjVhMmUzY2Y4ZmQ0ODFmZGVjYTA1NWI1ZGJiYWE2YzQyNzExOWNmYzUyMmIzY2IyN2VhN2RmMzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e3d27b2a38e84cdf9e89af2e6068a7c0",
+      "statement": "The rating scale rates how fully a technique was carried out when it came up, not how often it came up, and uses coaching labels Emerging, Developing, Established, Refining and Extending rather than evaluation-system labels.",
+      "evidence": [
+        {
+          "resource": "repo://shared/prompts/templates/components.ts#L5-L13",
+          "version": "repo-lines-v1:sha256:51ba99459f6a2ce2e2c7dfb5963853ef6424cacd08b42cf7734c9de5298e6908:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTIxZmEzOTE1ODUyZDEwMGUxNjViZmM3YzFhMzAwYzljYmI4MDNmNmEyYWFiYjIyZWZmNTdlOTQyZDdkYThlNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGFkMjk1MjUzNmZjNjAwMGFkOTE1NjZiZDk1M2YyNWJjOTU5NjEwZTgxMWE1MjlhOWJlZjhiNGYwN2MxYzhjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWY0NDA5ZTNkYTVmMjdjZDE3NjUzYjJkZGE5YzY4NDI5ZDBhMzMzNDEzNzllNGZjZWEyNDk1NWQxZjg4NDlkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2EyODhjNzY0OWE3Nzg1NWY1MzU4MjBkMmI3YjgzZTFlYzE2ZThiMjFlM2FhNGJkN2M0YmVkNTQxNzViYmI5NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3ea1254d1e3d4273a3c0512b5c3d23d2",
+      "statement": "Coaching-not-evaluation wording is enforced on rendered prompts by tests/prompt-wording.test.ts, which fails if the analysis, video or chat prompt contains evaluate-the-teacher or evaluation-framed phrases and requires the describe-how-the-teacher-used-techniques phrasing, the Techniques to Look For heading, and the chat sentence naming analyzed techniques.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/tests/prompt-wording.test.ts#L1-L74",
+          "version": "repo-lines-v1:sha256:0bfb7a0adfa3d717fb39827c36a9af7344e6f0cbf43b886c63fbc16735ac98a4:eyJzZWxlY3RlZExpbmVDb3VudCI6NzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6f47c571bdbf44a28ea5da3d6c8c3ceb",
+      "statement": "tests/prompt-builder.test.ts pins the escaping behaviour: user content reaches the prompt byte-for-byte inside its data tag, closing tags inside content are escaped, nested closing-tag fragments cannot reassemble, deeply nested input is processed in linear time, and reflections are wrapped in teacher_reflection.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/tests/prompt-builder.test.ts#L1-L109",
+          "version": "repo-lines-v1:sha256:8ec29aea444993b3a6d6f7dddb64c1ef8b8fe51915d842c3d45a5c2801cccda3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYWYyMmNmMDczMjU5MmMyNDcxNDFjYmU2MWVmYTExMDEyNjEyZjVhMzEyMmI5YWY5YmJhZjUyZjU3MjRkMTk0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:10:20.767Z"
+  }
+}

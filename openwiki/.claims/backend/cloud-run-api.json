@@ -1,0 +1,262 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:7d39d8bfc222f128a9425a26da820fd8928c3bf9ef91dd51cb7ef3722edcdf4d",
+  "claims": [
+    {
+      "id": "claim_7979694740c541a183a71f1f5042c5b7",
+      "statement": "The Cloud Run backend stores no user data: it keeps no database or persistent session store, sessions are self-contained signed JWTs, and its only in-process state is the rate-limit Map.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts",
+          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+        }
+      ]
+    },
+    {
+      "id": "claim_60cc4c9471fd4d6e82cf594d62cf4365",
+      "statement": "Session tokens are HS256 JWTs signed with JWT_SECRET in two types: an access token (7-day lifetime, token_type 'access', carries the user object) and a refresh token (30-day lifetime, token_type 'refresh', carries auth_time), both with sub set to the Google subject.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts",
+          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce23ef11fb9b4cbc80001088596709b1",
+      "statement": "verifySession accepts only access-typed tokens with a non-empty sub, so refresh tokens are rejected on every protected route that calls it.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
+          "version": "repo-file-v1:sha256:af0133b8e8cd641a527117ed4848dcd2debb58665fd6cc063a8a38bc3368a717"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts",
+          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/auth.test.ts",
+          "version": "repo-file-v1:sha256:5068caa259671ec41f297b38ba32625ee00a92ed9e97615e0bd929a0096b2ff9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c88a37f50fb7423db29e357bc96a532d",
+      "statement": "Untyped tokens are accepted as access tokens only when their lifetime (exp minus iat) is 7 days or less, a fallback for tokens issued before token_type existed; untyped refresh tokens with a 30-day lifetime are rejected.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts",
+          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/auth.test.ts",
+          "version": "repo-file-v1:sha256:5068caa259671ec41f297b38ba32625ee00a92ed9e97615e0bd929a0096b2ff9"
+        }
+      ]
+    },
+    {
+      "id": "claim_12d2ac2312204f208739f23d5d81b636",
+      "statement": "/auth/validate verifies the Google ID token against Google's JWKS with issuer accounts.google.com and audience GOOGLE_CLIENT_ID, then requires hd and the email domain to equal ALLOWED_DOMAIN and email_verified to be true, returning 403 on domain or verification failure.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts",
+          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+        }
+      ]
+    },
+    {
+      "id": "claim_aae710edd0104fadab3979fc7819b2de",
+      "statement": "/auth/refresh requires a typed refresh token with sub and a numeric auth_time, refuses with 401 once now minus auth_time exceeds MAX_SESSION_DAYS, carries auth_time forward unchanged, performs no domain recheck or database lookup, keeps no denylist, and returns no user field.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts",
+          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f82ab40a09041a9b320d569540c5b11",
+      "statement": "Startup in src/index.ts throws, so the process does not start, unless JWT_SECRET is at least 32 characters, MAX_SESSION_DAYS is a whole number of at least 1, and GOOGLE_CLIENT_ID is set; the source comments give the reasons for each check.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb4f11e479ed422e8630e16f80a2f640",
+      "statement": "Startup validation is covered by subprocess tests only for the GOOGLE_CLIENT_ID and MAX_SESSION_DAYS refusals; no test checks the JWT_SECRET length refusal directly, and tests/test-env.ts substitutes a 32-plus-character test secret when the environment value is shorter.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/tests/auth.test.ts",
+          "version": "repo-file-v1:sha256:5068caa259671ec41f297b38ba32625ee00a92ed9e97615e0bd929a0096b2ff9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/index.test.ts",
+          "version": "repo-file-v1:sha256:a3cdd959701a4e51b06d5020434607e3f446b14f4ea67be0df5156e027829a86"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/test-env.ts",
+          "version": "repo-file-v1:sha256:3ee1559c9ef3579f90eb5b91bc35f732005bad992877f8cfc016c98e26923752"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9b990bf393b4823af32d2917a12f51c",
+      "statement": "The rate limiter is an intentional in-process Map with a fixed one-hour window keyed by feature and user. Its counter increments only when a request is allowed, state resets on restart, and it is not shared across instances; the source comment records this as courtesy throttling with Memorystore as the scaling path.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d81e8604c514a8385dd0fac3ee6a107",
+      "statement": "Per-user hourly rate limits default to 20 for text analysis, 5 for video and 50 for chat, and are configurable through RATE_LIMIT_PER_HOUR, VIDEO_RATE_LIMIT_PER_HOUR and CHAT_RATE_LIMIT_PER_HOUR.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+        }
+      ]
+    },
+    {
+      "id": "claim_05d33f4a8ff84e63bb6c46ca6519a4a3",
+      "statement": "The GET rate-limit endpoints report quota state through getRateLimitStatus without consuming quota, and clients should use them rather than response headers.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
+          "version": "repo-file-v1:sha256:af0133b8e8cd641a527117ed4848dcd2debb58665fd6cc063a8a38bc3368a717"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts",
+          "version": "repo-file-v1:sha256:85bc494177b176a69d4a4f3c01d31156c018a68a23bd8667845e4b601295310f"
+        }
+      ]
+    },
+    {
+      "id": "claim_406de0a4f929492382a4ff91866b2b4d",
+      "statement": "The CloudRunBackend README claims X-RateLimit-Limit, X-RateLimit-Remaining and X-RateLimit-Reset response headers, but no file under CloudRunBackend/src sets them.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/README.md#L88-L90",
+          "version": "repo-lines-v1:sha256:de2c1232bea528b58ca21db796006544becdbfe42e6b910c575005f12c40e70e:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQyYjlhMTViYWE5OTUxYzcyMGYzYjIyNmE3ZTY1OTE5MWEwMjM1ZTU0MjQ4YTNhYTY1MGI3NGNlNjk2NjY2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGU4NmM1YTRiMTVmOTRlNDZiOWY5NTg3NGRjYzI3NjQ4MWI1MDhjMjY4YTgwNzZiODg5ZmRhOTRiMGMwNzA5NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2ExMDEzZTViODM2ZWEzNTYyNTQ1YzU1NjYxNGQzNzUwZDVkNzUzNzQ1Nzk2NGRhNzA4MWZmNWI3NjRjNWU1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjAyNGY1NDhjZGZmMGMxMzcxZmQxNzJhZGRiMWRlMjgzOTIzM2RiNDBjZjYxYzZlZTRlMDMzNjZiOWNmMjNjMiJ9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+        }
+      ]
+    },
+    {
+      "id": "claim_6d258ad499fc4942b51887826de45c6f",
+      "statement": "The Gemini client calls only Vertex AI, authenticated as the Cloud Run runtime service account; the Gemini Developer API (AI Studio, API-key) path was removed in #57 and must not be reintroduced.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/gemini-client.ts",
+          "version": "repo-file-v1:sha256:37124fca41d4bd6845555b4a2c09c8ecc6dbcc255efe2be7f2c22ae1a1b91321"
+        }
+      ]
+    },
+    {
+      "id": "claim_5977151ed7ef4152863b6b47735b60b0",
+      "statement": "vertexHost maps global to aiplatform.googleapis.com, us and eu to aiplatform.<loc>.rep.googleapis.com to keep processing in that jurisdiction, and any other location to <loc>-aiplatform.googleapis.com.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/gemini-client.ts",
+          "version": "repo-file-v1:sha256:37124fca41d4bd6845555b4a2c09c8ecc6dbcc255efe2be7f2c22ae1a1b91321"
+        }
+      ]
+    },
+    {
+      "id": "claim_7537be8c16864516a1799cb1a86016db",
+      "statement": "createMetadataAuth obtains the project ID and service-account access token from the Cloud Run metadata server, caches the token, refreshes it 60 seconds before expiry, and keeps no project identifier in source.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/gcp-auth.ts",
+          "version": "repo-file-v1:sha256:a33924fba176dc64444411e1eb2357c3837eeab13e34f53723ccf54587e48f2a"
+        }
+      ]
+    },
+    {
+      "id": "claim_d1bc85df5c59488d9847eef68b37d302",
+      "statement": "Authentication is a per-route verifySession call rather than shared middleware: the analyze, analyze-video, chat and upload routes each invoke it, and the only app-wide body guard is a 2 MiB bodyLimit on /analyze/* and /chat/* that returns 413.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts",
+          "version": "repo-file-v1:sha256:54f076632a964f0a8e210011e67f7057e15cf8f5433719f51dbad149b9cd8a00"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
+          "version": "repo-file-v1:sha256:af0133b8e8cd641a527117ed4848dcd2debb58665fd6cc063a8a38bc3368a717"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts",
+          "version": "repo-file-v1:sha256:85bc494177b176a69d4a4f3c01d31156c018a68a23bd8667845e4b601295310f"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/upload.ts",
+          "version": "repo-file-v1:sha256:fa751e3e2a55a4501143764f38ef94455e9d0a588369d935b702fdeef23409da"
+        }
+      ]
+    },
+    {
+      "id": "claim_f08dd9caf9494c66901fa9a6bbe7542b",
+      "statement": "Gemini failures return 502 with only an error label and the upstream HTTP status, and the logs for bad Gemini replies record only status and reason enums, lengths and counts, never the message or body text, because those can echo transcript content.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/gemini-error.ts",
+          "version": "repo-file-v1:sha256:da9dcd39b91dfe5520e5ea6a31a12d06bdb0fd27d20e43a2a7a1f63805f471b6"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
+          "version": "repo-file-v1:sha256:af0133b8e8cd641a527117ed4848dcd2debb58665fd6cc063a8a38bc3368a717"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/gemini-logging.test.ts",
+          "version": "repo-file-v1:sha256:caad9c1df8265a215a290933d44b4cbbbd71ae84b42f4c1367aa5afd40bcfa8d"
+        }
+      ]
+    },
+    {
+      "id": "claim_63ffd58d2b3d45ad9ac0a06e27d4bfe0",
+      "statement": "Text analysis calls Gemini at temperature 0.4 with 8192 output tokens and JSON response MIME type, while chat calls it at temperature 0.7 with 2048 output tokens and places the system prompt in systemInstruction.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
+          "version": "repo-file-v1:sha256:af0133b8e8cd641a527117ed4848dcd2debb58665fd6cc063a8a38bc3368a717"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts",
+          "version": "repo-file-v1:sha256:85bc494177b176a69d4a4f3c01d31156c018a68a23bd8667845e4b601295310f"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:10:20.767Z"
+  }
+}
