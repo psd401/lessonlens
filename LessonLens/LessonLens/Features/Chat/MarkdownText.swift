@@ -1,7 +1,7 @@
 import SwiftUI
 
 /// A block of lightweight Markdown, parsed line by line.
-/// Inline syntax (bold, italics, code, links) stays in `text` and is rendered by `AttributedString`.
+/// Inline syntax (bold, italics, code) stays in `text` and is rendered by `AttributedString`; links render as plain text.
 enum MarkdownBlock: Equatable {
     case paragraph(String)
     case heading(String)
@@ -64,12 +64,21 @@ enum MarkdownParser {
     }
 
     /// Parses inline Markdown; falls back to the literal text if parsing fails.
+    ///
+    /// Link targets are removed, so `[text](url)` and `<url>` show as plain text.
+    /// This text comes from the model, which writes it from a lesson transcript
+    /// anyone in the room can speak into. A clickable link would open any URL
+    /// scheme with one click and could hide its real target behind friendly text.
     static func inline(_ text: String) -> AttributedString {
         let options = AttributedString.MarkdownParsingOptions(
             interpretedSyntax: .inlineOnlyPreservingWhitespace,
             failurePolicy: .returnPartiallyParsedIfPossible
         )
-        return (try? AttributedString(markdown: text, options: options)) ?? AttributedString(text)
+        var attributed = (try? AttributedString(markdown: text, options: options)) ?? AttributedString(text)
+        for run in attributed.runs where run.link != nil {
+            attributed[run.range].link = nil
+        }
+        return attributed
     }
 
     /// Returns the text after a line marker (e.g. "#", "*", "1.") when the marker is followed by whitespace.

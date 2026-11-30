@@ -79,4 +79,24 @@ final class MarkdownParserTests: XCTestCase {
         let text = MarkdownParser.inline("**unclosed bold")
         XCTAssertEqual(String(text.characters), "**unclosed bold")
     }
+
+    func testInlineLinkKeepsTextWithoutLink() {
+        let text = MarkdownParser.inline("See [your full report](https://example.com/r?d=names) now.")
+        XCTAssertEqual(String(text.characters), "See your full report now.")
+        XCTAssertTrue(text.runs.allSatisfy { $0.link == nil })
+    }
+
+    func testInlineAutolinkAndOtherSchemesHaveNoLink() {
+        let text = MarkdownParser.inline("<https://example.com> [share](smb://host/share) [file](file:///etc/hosts) [app](someapp://open)")
+        XCTAssertEqual(String(text.characters), "https://example.com share file app")
+        XCTAssertTrue(text.runs.allSatisfy { $0.link == nil })
+    }
+
+    func testInlineLinkInsideBoldKeepsEmphasis() {
+        let text = MarkdownParser.inline("**[bold link](https://example.com)**")
+        XCTAssertEqual(String(text.characters), "bold link")
+        XCTAssertTrue(text.runs.allSatisfy { $0.link == nil })
+        let intents = text.runs.compactMap(\.inlinePresentationIntent)
+        XCTAssertTrue(intents.contains { $0.contains(.stronglyEmphasized) })
+    }
 }
