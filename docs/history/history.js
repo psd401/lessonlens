@@ -4,11 +4,11 @@
 // Audience is non-developers: avoid dev jargon such as "commits".
 window.LESSONLENS_HISTORY = {
   updated: "2026-11-30",
-  currentVersions: "App v1.3.0 · Server v1.4.7",
+  currentVersions: "App v1.3.1 · Server v1.4.7",
   stats: [
     { value: "Jan 2026", label: "project start" },
     { value: "7", label: "teaching frameworks" },
-    { value: "4", label: "app releases" }
+    { value: "5", label: "app releases" }
   ],
   legs: [
     {
@@ -125,7 +125,19 @@ window.LESSONLENS_HISTORY = {
           title: "v1.3.0: safer with teachers' sessions",
           body: "If LessonLens can't open a teacher's saved sessions, it now keeps them as a backup instead of starting over, so they aren't lost. Deleting a session now removes its video too, and a new Settings option clears out recording files left behind earlier. If something can't be saved, the teacher is told. Technique ratings use new labels, from Emerging to Extending, that describe how fully a technique was used rather than judging the teacher. The app also uses less memory between transcriptions.",
           tags: ["v1.3.0", "privacy", "ratings"],
-          milestone: true,
+          milestone: true
+        },
+        {
+          date: "2026-11-30",
+          title: "Tighter limits on sign-in and requests",
+          body: "The server now refuses sign-in requests that are far too large, checks the wait-time details the app sends before using them, and can no longer be slowed down by an oddly formatted AI reply. A sign-in now always ends when the district's time limit is reached, and the teacher signs in with Google again. Teachers get these changes without updating the app.",
+          tags: ["security"]
+        },
+        {
+          date: "2026-11-30",
+          title: "v1.3.1: plain-text links in coaching",
+          body: "Web addresses in coaching chat replies and growth insights now appear as plain text instead of clickable links, so a reply can't send a teacher to an outside site with one click.",
+          tags: ["v1.3.1", "privacy", "coaching chat"],
           current: true
         }
       ]
