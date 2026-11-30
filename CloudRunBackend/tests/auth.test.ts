@@ -139,6 +139,48 @@ describe('POST /auth/refresh', () => {
   });
 });
 
+describe('session cap on access tokens', () => {
+  test('a refresh near the cap gets an access token that ends at the cap', async () => {
+    const authTime = nowSeconds() - (env.MAX_SESSION_DAYS - 1) * DAY;
+    const { refresh_token } = await issueTokens('teacher-1', authTime);
+
+    const res = await refresh(refresh_token);
+    expect(res.status).toBe(200);
+    const body = (await res.json()) as { access_token: string; refresh_token: string; expires_in: number };
+    const capEnd = authTime + env.MAX_SESSION_DAYS * DAY;
+
+    const access = jose.decodeJwt(body.access_token);
+    expect(access.exp).toBe(capEnd);
+    expect(access.auth_time).toBe(authTime);
+    expect(body.expires_in).toBeGreaterThan(DAY - 60);
+    expect(body.expires_in).toBeLessThanOrEqual(DAY);
+    expect(jose.decodeJwt(body.refresh_token).exp).toBe(capEnd);
+  });
+
+  test('a fresh sign-in still gets a full 7-day access token', async () => {
+    const tokens = await issueTokens('teacher-1', nowSeconds());
+    expect(tokens.expires_in).toBe(7 * DAY);
+  });
+
+  test('verifySession rejects an access token whose session has passed the cap', async () => {
+    // Signed directly: issueTokens would never give it a later exp than the cap
+    const authTime = nowSeconds() - (env.MAX_SESSION_DAYS + 1) * DAY;
+    const token = await sign({ token_type: 'access', auth_time: authTime }, { lifetime: 7 * DAY });
+    expect((await verifySession(`Bearer ${token}`)).valid).toBe(false);
+    expect(await analyzeStatus(token)).toBe(401);
+  });
+
+  test('verifySession accepts an access token within the cap', async () => {
+    const token = await sign({ token_type: 'access', auth_time: nowSeconds() - DAY }, { lifetime: 7 * DAY });
+    expect(await verifySession(`Bearer ${token}`)).toEqual({ valid: true, userId: 'teacher-1' });
+  });
+
+  test('verifySession still accepts a typed access token without auth_time', async () => {
+    const token = await sign({ token_type: 'access' }, { lifetime: 7 * DAY });
+    expect(await verifySession(`Bearer ${token}`)).toEqual({ valid: true, userId: 'teacher-1' });
+  });
+});
+
 describe('MAX_SESSION_DAYS startup validation', () => {
   test('refuses to start with a non-numeric MAX_SESSION_DAYS', () => {
     const result = Bun.spawnSync(['bun', '-e', "await import('./src/index.ts')"], {
