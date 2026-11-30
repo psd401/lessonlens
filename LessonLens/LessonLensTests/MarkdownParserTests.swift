@@ -88,6 +88,7 @@ final class MarkdownParserTests: XCTestCase {
 
     func testInlineAutolinkAndOtherSchemesHaveNoLink() {
         let text = MarkdownParser.inline("<https://example.com> [share](smb://host/share) [file](file:///etc/hosts) [app](someapp://open)")
+        XCTAssertEqual(String(text.characters), "https://example.com share file app")
         XCTAssertTrue(text.runs.allSatisfy { $0.link == nil })
     }
 
