@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ad39d03f139b7bc15b8361dec65fc8adb61fff5dcfbc9cb295eb52c19ed0e9b5",
+  "claims": [
+    {
+      "id": "claim_069d46e92502438f9543e9645bea20d8",
+      "statement": "AuthService refuses to start Google sign-in when the configured Google client ID is empty, throwing AuthError.missingClientID, and builds an OAuth authorization request with PKCE (32-byte verifier, S256 challenge), scope openid email profile, and hd set only as a UX hint.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Authentication/AuthService.swift",
+          "version": "repo-file-v1:sha256:b8ad759a06e8be863dcb697c4528c9225c670386ff7d6246f03d0de7981c7cf6"
+        }
+      ]
+    },
+    {
+      "id": "claim_73e85f9e111f4df9a48ef872e71f68dd",
+      "statement": "The app's OAuth redirect scheme is com.googleusercontent.apps. plus the client-ID prefix, matching the CFBundleURLSchemes entry that Info.plist derives from LL_GOOGLE_CLIENT_ID_PREFIX, so the browser callback returns to the app.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Authentication/AuthService.swift",
+          "version": "repo-file-v1:sha256:b8ad759a06e8be863dcb697c4528c9225c670386ff7d6246f03d0de7981c7cf6"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Resources/Info.plist",
+          "version": "repo-file-v1:sha256:8b292324c74051f05746b84b97bc84ad2c6e8426305d403f4f67e6ff48ee81d9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1251d91a24594ae2aee1820bcdd8f805",
+      "statement": "The app exchanges the Google authorization code at oauth2.googleapis.com/token using the PKCE verifier, keeps only the returned id_token, and posts it to the backend /auth/validate; the Google access token is not used.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Authentication/AuthService.swift",
+          "version": "repo-file-v1:sha256:b8ad759a06e8be863dcb697c4528c9225c670386ff7d6246f03d0de7981c7cf6"
+        }
+      ]
+    },
+    {
+      "id": "claim_86969caee60d4cab96e9a343c3804ba7",
+      "statement": "The backend /auth/validate verifies the Google ID token against Google's JWKS with issuer and audience checks against GOOGLE_CLIENT_ID, then requires the hd claim and the email domain to equal ALLOWED_DOMAIN and requires email_verified; this server-side check is the authoritative domain restriction and rejects with 403 or 401.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts",
+          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+        }
+      ]
+    },
+    {
+      "id": "claim_f733cf93722749cbb8bfdcae5b57a371",
+      "statement": "The app maps backend validate responses to errors: HTTP 403 becomes AuthError.invalidDomain, 401 becomes AuthError.tokenExpired, and other statuses become AuthError.unknown; a user-dismissed browser session becomes AuthError.cancelled.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Authentication/AuthService.swift",
+          "version": "repo-file-v1:sha256:b8ad759a06e8be863dcb697c4528c9225c670386ff7d6246f03d0de7981c7cf6"
+        }
+      ]
+    },
+    {
+      "id": "claim_43f8fea66ea04765b9d7b2f215212da5",
+      "statement": "The backend issues an HS256-signed access token (token_type access, 7-day lifetime) and a refresh token (token_type refresh, 30-day lifetime, auth_time claim) from JWT_SECRET, and /auth/validate returns access_token, refresh_token, expires_in and user.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts",
+          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe8deb00be4b45da8723575ad731229b",
+      "statement": "Backend /auth/refresh accepts only a typed refresh token with sub and auth_time, rejects one whose auth_time is older than MAX_SESSION_DAYS, and keeps auth_time unchanged across refreshes; it is stateless, so previously issued refresh tokens remain valid until they expire.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts",
+          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/auth.test.ts",
+          "version": "repo-file-v1:sha256:5068caa259671ec41f297b38ba32625ee00a92ed9e97615e0bd929a0096b2ff9"
+        }
+      ]
+    },
+    {
+      "id": "claim_64cdd98489d149478d5f7b3f7db7cd3b",
+      "statement": "The backend verifySession used by the analyze, video, chat and upload routes accepts only access-typed tokens with a subject, so a refresh token presented as a bearer token is rejected; untyped tokens are accepted only when access-length (7 days or less) during the transition.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts",
+          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/auth.test.ts",
+          "version": "repo-file-v1:sha256:5068caa259671ec41f297b38ba32625ee00a92ed9e97615e0bd929a0096b2ff9"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c2630b7c4d14178991fc9d0bc948802",
+      "statement": "Silent refresh does not work end to end: the backend /auth/refresh response omits user, while the app's AuthResponse requires a non-optional user, so the refresh decode fails, the error is swallowed in getValidSession, and the app falls through to interactive sign-in.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts",
+          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Authentication/AuthService.swift",
+          "version": "repo-file-v1:sha256:b8ad759a06e8be863dcb697c4528c9225c670386ff7d6246f03d0de7981c7cf6"
+        }
+      ]
+    },
+    {
+      "id": "claim_28f8d3c090134f4ca2ec0b91bb9e5440",
+      "statement": "AuthService.getValidSession tries, in order, the stored unexpired session, a refresh using the stored refresh token, and then full interactive signIn, updating AppState authentication and current user on recovery.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Authentication/AuthService.swift",
+          "version": "repo-file-v1:sha256:b8ad759a06e8be863dcb697c4528c9225c670386ff7d6246f03d0de7981c7cf6"
+        }
+      ]
+    },
+    {
+      "id": "claim_e6e26eb3e25d47ea9b29ffcfcdce9577",
+      "statement": "Analysis, video analysis and chat requests carry the access token obtained through getValidSession: RecordingDetailView and ChatPanelView pass session.accessToken into AnalysisService, VideoAnalysisService and ChatService, which send it as an Authorization Bearer header; a cancelled sign-in is handled as a silent revert by these callers.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/AnalysisService.swift",
+          "version": "repo-file-v1:sha256:03cbf8f6fa525a69abafe005a0f6d97e229c4bed2e98e30b71ee82dbad4cc3e6"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/ChatPanelView.swift",
+          "version": "repo-file-v1:sha256:882425b7fb963553107bcdc401a8d36a5c32a3c070b8225a0d5082f58df1e386"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/ChatService.swift",
+          "version": "repo-file-v1:sha256:f9e9895195b93bdbac3e446c301b9f9e968cc8e3f9d3b4e6369b073246cef3aa"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift",
+          "version": "repo-file-v1:sha256:6b3d7c259620d5058421c9de4d8a6fc480d0db6532a784cf678b3e801889fac3"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b118329ff2d4ea7a9cea847fd8b262f",
+      "statement": "AuthService.refreshSessionIfNeeded, which refreshes when less than an hour remains, has no callers in the app.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Authentication/AuthService.swift",
+          "version": "repo-file-v1:sha256:b8ad759a06e8be863dcb697c4528c9225c670386ff7d6246f03d0de7981c7cf6"
+        }
+      ]
+    },
+    {
+      "id": "claim_c380fac9beea4074b09ee302c01349ef",
+      "statement": "The session is stored as one JSON-encoded SessionToken (access token, refresh token, expiresAt, user) in a generic-password Keychain item under service com.peninsula.lessonlens with kSecAttrAccessibleWhenUnlockedThisDeviceOnly; the refresh token is not stored under its own key, and the Keychain write result is ignored during sign-in.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/AppState.swift",
+          "version": "repo-file-v1:sha256:02456b090fa22f5a6d209bc79f2f8b4662e94477e449ef23742ee61dcfb127b3"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Services/KeychainService.swift",
+          "version": "repo-file-v1:sha256:ea39a3faaaaaebabf057e0dcada6900e44931a3d83dd0f701353cfe9bb83dda9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Authentication/AuthService.swift",
+          "version": "repo-file-v1:sha256:b8ad759a06e8be863dcb697c4528c9225c670386ff7d6246f03d0de7981c7cf6"
+        }
+      ]
+    },
+    {
+      "id": "claim_266b7a41a90640d6a443f501b167cda8",
+      "statement": "AppState marks the user authenticated at launch only while the stored session's expiresAt is in the future, and keeps expired sessions in the Keychain so that a refresh can still be attempted.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/AppState.swift",
+          "version": "repo-file-v1:sha256:02456b090fa22f5a6d209bc79f2f8b4662e94477e449ef23742ee61dcfb127b3"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a0dc39e72924afd841eff0ee6f59254",
+      "statement": "Sign-out from the UI goes through AppState.signOut, which deletes the session Keychain item (removing the refresh token with it) and clears in-memory auth state; AuthService.signOut has no callers.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/AppState.swift",
+          "version": "repo-file-v1:sha256:02456b090fa22f5a6d209bc79f2f8b4662e94477e449ef23742ee61dcfb127b3"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Authentication/AuthService.swift",
+          "version": "repo-file-v1:sha256:b8ad759a06e8be863dcb697c4528c9225c670386ff7d6246f03d0de7981c7cf6"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c80379fbfd34b94864a875e8ad6c723",
+      "statement": "Per-district values reach the app through a chain: git-ignored LessonLens/Config/Local.xcconfig (written by scripts/configure-app.sh, template Local.example.xcconfig) is pulled in by Shared.xcconfig via #include?, which is the project's base configuration; Info.plist maps LL_* values to LLBackendHost, LLAllowedDomain, LLGoogleClientIDPrefix, the URL scheme and PRODUCT_BUNDLE_IDENTIFIER.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore",
+          "version": "repo-file-v1:sha256:7acb0bf642c9c2f70c5be99d88d5b70554ed50f9cfe1ffe10cfc7f7ec6175cd9"
+        },
+        {
+          "resource": "repo://LessonLens/Config/Local.example.xcconfig",
+          "version": "repo-file-v1:sha256:16412379ea5dbb72aded500ded963981cc876d9e9465d29993b5d31aa71dd518"
+        },
+        {
+          "resource": "repo://LessonLens/Config/Shared.xcconfig",
+          "version": "repo-file-v1:sha256:8f203a0c103458bf6eb1cffa364197c47ff45d53edd79c3d034980a28380f4dd"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj",
+          "version": "repo-file-v1:sha256:1cdef056b2e945fda35601f8f1dce32e3383bfb767f2dcdd53021d82dec280d5"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Resources/Info.plist",
+          "version": "repo-file-v1:sha256:8b292324c74051f05746b84b97bc84ad2c6e8426305d403f4f67e6ff48ee81d9"
+        },
+        {
+          "resource": "repo://scripts/configure-app.sh",
+          "version": "repo-file-v1:sha256:12f0329e0b5a6a01201c8ddd57622ceb243bf83d6d17f007643d11f55b9df432"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f2befe643c94b29a3ef8067c7665076",
+      "statement": "AppConfiguration.load reads LLBackendHost, LLGoogleClientIDPrefix and LLAllowedDomain from the bundle; an empty host becomes backend-not-configured.invalid and an empty prefix yields an empty client ID, so sign-in fails with missingClientID.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/ServiceContainer.swift",
+          "version": "repo-file-v1:sha256:e0a3d3b2b6cf9bdbebaf53caea4a4769da2bfd471b56dd20074dcc40d983de5e"
+        }
+      ]
+    },
+    {
+      "id": "claim_052179bffdab4e5781a31c4830ce56a2",
+      "statement": "A build without Local.xcconfig still compiles because Shared.xcconfig supplies empty or placeholder LL values, but sign-in cannot succeed and the login screen shows the missing-client-ID message pointing to Local.xcconfig.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/Config/Shared.xcconfig",
+          "version": "repo-file-v1:sha256:8f203a0c103458bf6eb1cffa364197c47ff45d53edd79c3d034980a28380f4dd"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/App/AppState.swift",
+          "version": "repo-file-v1:sha256:02456b090fa22f5a6d209bc79f2f8b4662e94477e449ef23742ee61dcfb127b3"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Authentication/LoginView.swift",
+          "version": "repo-file-v1:sha256:7a8200f420b629ddcba64eb00bd5a92c610ae884ea9966fe93575101a3ff4b8e"
+        }
+      ]
+    },
+    {
+      "id": "claim_096645f6cfe8419cbcc0e6bccd7f0b76",
+      "statement": "scripts/check-app-config.sh fails a built app when LLBackendHost, LLGoogleClientIDPrefix or LLAllowedDomain is empty or CFBundleIdentifier is still com.example.lessonlens, and skips apps without an LLBackendHost key; sign-and-package.sh and package.sh run it before packaging.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/check-app-config.sh",
+          "version": "repo-file-v1:sha256:4f1c3995318824e337b276614eb8b610dc011094c89bdc6aa88a42ac9a57b786"
+        },
+        {
+          "resource": "repo://scripts/package.sh",
+          "version": "repo-file-v1:sha256:71381f12a7d0ecf87037d762d9c1c99d6672d0b23e9fc7cefdcef06b85a99642"
+        },
+        {
+          "resource": "repo://scripts/sign-and-package.sh",
+          "version": "repo-file-v1:sha256:4f02f71b49869c5394d73917d4f39a1f20a72aab74fdcdff0b25b7b415394986"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb07d76f029e4c338d6c6cb3a0915d0c",
+      "statement": "The backend ALLOWED_DOMAIN falls back to psd401.net when the environment variable is unset, so a deployment that omits it enforces that default domain.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+        }
+      ]
+    },
+    {
+      "id": "claim_1898dc464ad149d6831e27478bacee4c",
+      "statement": "The login screen shows the literal district name Peninsula School District in source, and configure-app.sh rewrites that string in LoginView.swift only when the branding step is chosen.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Authentication/LoginView.swift",
+          "version": "repo-file-v1:sha256:7a8200f420b629ddcba64eb00bd5a92c610ae884ea9966fe93575101a3ff4b8e"
+        },
+        {
+          "resource": "repo://scripts/configure-app.sh",
+          "version": "repo-file-v1:sha256:12f0329e0b5a6a01201c8ddd57622ceb243bf83d6d17f007643d11f55b9df432"
+        }
+      ]
+    },
+    {
+      "id": "claim_dec94b26b7714598b3b4b9200ef5aacb",
+      "statement": "The repository's guardrails forbid committing infrastructure identifiers (backend URL or project number, OAuth client ID, Apple Team ID) to source, Info.plist or project.pbxproj and forbid dev auth bypasses; the dev bypass and script identifiers were removed in March 2026 and app-source identifiers moved to xcconfig in the September 2026 change, with history kept in git.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        }
+      ]
+    },
+    {
+      "id": "claim_40959b47c92442e889f7cacf6ae1f69b",
+      "statement": "No automated Swift tests cover AuthService or KeychainService; backend token and refresh rules are covered by CloudRunBackend/tests/auth.test.ts.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/tests/auth.test.ts",
+          "version": "repo-file-v1:sha256:5068caa259671ec41f297b38ba32625ee00a92ed9e97615e0bd929a0096b2ff9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Authentication/AuthService.swift",
+          "version": "repo-file-v1:sha256:b8ad759a06e8be863dcb697c4528c9225c670386ff7d6246f03d0de7981c7cf6"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:10:20.767Z"
+  }
+}

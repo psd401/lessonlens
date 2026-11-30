@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:ca0432e1679ad7ab57098790b20a74d704e5e7fc770972afb7b2e20922e19b75",
+  "claims": [
+    {
+      "id": "claim_7791c25538f344d29f0c76a4de5543ae",
+      "statement": "No CloudflareWorker/ directory exists at the repository root; the Cloudflare Worker backend alternative is absent from the working tree.",
+      "evidence": [
+        {
+          "resource": "repo://.gitleaksignore",
+          "version": "repo-file-v1:sha256:c524fd090934a98c8abed97da5b7400c25f2ff91f042fc7fa4b09ce5f889e128"
+        },
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3fedc7ec3a7415c8c5df8e65652ec4f",
+      "statement": "The Cloud Run backend in CloudRunBackend/ is the only backend implementation in the repository; its entry point src/index.ts loads configuration and mounts the auth, analyze, analyze-video, upload, and chat routes.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+        },
+        {
+          "resource": "repo://README.md",
+          "version": "repo-file-v1:sha256:2c57acf32b59f67eb6771551ca228844cf48b8c859b522a7ab90a324f7aff9fb"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d6e8b5d31024d4eafa55b01fa37a5e5",
+      "statement": "CI runs only the psd-ci-cloudrun-backend service job with working-directory CloudRunBackend; the combined psd-ci job passes only when that job succeeds, and no Cloudflare job exists.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci-jobs.yml",
+          "version": "repo-file-v1:sha256:e16b22f11e3d5acaebc0014a2eb939e07dd110250b38cac1e986c78752b34554"
+        },
+        {
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:9fdad356ab262617582f36dbc8921059ff2b2934ee747b4cb17e5eb9e34bc995"
+        }
+      ]
+    },
+    {
+      "id": "claim_80c5784996c64e01a0f2c1c764582ada",
+      "statement": "Cloudflare-specific residue remains only as historical or ignore entries: .gitleaksignore lists findings under CloudflareWorker/ at earlier commits and .gitignore still ignores .wrangler/ and .dev.vars, without any live Cloudflare source.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore",
+          "version": "repo-file-v1:sha256:7acb0bf642c9c2f70c5be99d88d5b70554ed50f9cfe1ffe10cfc7f7ec6175cd9"
+        },
+        {
+          "resource": "repo://.gitleaksignore",
+          "version": "repo-file-v1:sha256:c524fd090934a98c8abed97da5b7400c25f2ff91f042fc7fa4b09ce5f889e128"
+        }
+      ]
+    },
+    {
+      "id": "claim_990d38e2d31c46cab97d95194d03db30",
+      "statement": "The backend routes import prompt builders from shared/prompts via the relative path ../../../shared, so the Cloud Run layout depends on that path; a Cloudflare revival would need its own copy of the auth and ownership checks rather than inheriting them.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
+          "version": "repo-file-v1:sha256:af0133b8e8cd641a527117ed4848dcd2debb58665fd6cc063a8a38bc3368a717"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts",
+          "version": "repo-file-v1:sha256:85bc494177b176a69d4a4f3c01d31156c018a68a23bd8667845e4b601295310f"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:10:20.767Z"
+  }
+}

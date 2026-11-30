@@ -1,0 +1,184 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:0b63aee2906172529efc95580841c7dfdf5bb7474f9c1e51424dfbdf809e513a",
+  "claims": [
+    {
+      "id": "claim_ba67a9c916f640b3803546d5672634f1",
+      "statement": "The Vertex usage report reads only project-wide aggregate counts from Cloud Monitoring (model_invocation_count and token_count under aiplatform.googleapis.com/publisher/online_serving/) grouped by model and response code or token type; it reads no per-teacher or per-request data.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/vertex-usage-report/Code.gs",
+          "version": "repo-file-v1:sha256:715e0314c2a7d21665ef44450668e23447bfb0417ad2b1388592b1bca5e9a352"
+        },
+        {
+          "resource": "repo://scripts/vertex-usage-report/README.md",
+          "version": "repo-file-v1:sha256:9c2d8cb6d932c5cb63acdfb37e4b9d10651caef5abe32319bfe13de9da6c649f"
+        }
+      ]
+    },
+    {
+      "id": "claim_fe57e84f4878471e984a85df644ea7fa",
+      "statement": "previewReport only logs the plain-text report to the Apps Script execution log and never sends email; sendWeeklyReport is the only function in Code.gs that calls MailApp.sendEmail, sending the text as body and the HTML as htmlBody to the REPORT_TO recipients.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/vertex-usage-report/Code.gs",
+          "version": "repo-file-v1:sha256:715e0314c2a7d21665ef44450668e23447bfb0417ad2b1388592b1bca5e9a352"
+        },
+        {
+          "resource": "repo://scripts/vertex-usage-report/report.test.ts",
+          "version": "repo-file-v1:sha256:a1d7ad93c51b1f56120d3424ce7df5b75dc432486991b997c06c950adbd52101"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d9f5ef9a21a4cbeb47b783f4ab5c6f5",
+      "statement": "sendWeeklyReport throws without sending any email when the REPORT_TO script property is empty, and getConfig_ throws when GCP_PROJECT is not set.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/vertex-usage-report/Code.gs",
+          "version": "repo-file-v1:sha256:715e0314c2a7d21665ef44450668e23447bfb0417ad2b1388592b1bca5e9a352"
+        },
+        {
+          "resource": "repo://scripts/vertex-usage-report/report.test.ts",
+          "version": "repo-file-v1:sha256:a1d7ad93c51b1f56120d3424ce7df5b75dc432486991b997c06c950adbd52101"
+        }
+      ]
+    },
+    {
+      "id": "claim_5d519c020633486daa04b4b1f629ab27",
+      "statement": "installWeeklyTrigger first deletes existing triggers whose handler is sendWeeklyReport and then creates one weekly time trigger for Mondays at hour 7 in the script time zone, so running it again replaces rather than duplicates the schedule.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/vertex-usage-report/Code.gs",
+          "version": "repo-file-v1:sha256:715e0314c2a7d21665ef44450668e23447bfb0417ad2b1388592b1bca5e9a352"
+        },
+        {
+          "resource": "repo://scripts/vertex-usage-report/report.test.ts",
+          "version": "repo-file-v1:sha256:a1d7ad93c51b1f56120d3424ce7df5b75dc432486991b997c06c950adbd52101"
+        }
+      ]
+    },
+    {
+      "id": "claim_f588b7c3a1cb426b8960031d6fa9f20e",
+      "statement": "The report covers three windows ending at the run time: the last 7 days, the last 30 days, and since July 1, where July 1 is of the current year if the run is in July or later and of the previous year otherwise.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/vertex-usage-report/Code.gs",
+          "version": "repo-file-v1:sha256:715e0314c2a7d21665ef44450668e23447bfb0417ad2b1388592b1bca5e9a352"
+        },
+        {
+          "resource": "repo://scripts/vertex-usage-report/report.test.ts",
+          "version": "repo-file-v1:sha256:a1d7ad93c51b1f56120d3424ce7df5b75dc432486991b997c06c950adbd52101"
+        }
+      ]
+    },
+    {
+      "id": "claim_f625b8b4050a4b94b1c284ba64d3cc92",
+      "statement": "fetchSeries queries Cloud Monitoring with ALIGN_SUM per series and REDUCE_SUM across series, uses a single alignment period equal to the window length with a minimum of 60 seconds, and follows nextPageToken until all pages are read; sumPoints then adds every returned point.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/vertex-usage-report/Code.gs",
+          "version": "repo-file-v1:sha256:715e0314c2a7d21665ef44450668e23447bfb0417ad2b1388592b1bca5e9a352"
+        },
+        {
+          "resource": "repo://scripts/vertex-usage-report/report.test.ts",
+          "version": "repo-file-v1:sha256:a1d7ad93c51b1f56120d3424ce7df5b75dc432486991b997c06c950adbd52101"
+        }
+      ]
+    },
+    {
+      "id": "claim_680ab4320d2647da855be45a7922612b",
+      "statement": "fetchJson_ is the only code path that performs the HTTP call; it sends the OAuth token and an X-Goog-User-Project header naming the LessonLens project so quota and billing go to that project, and it throws an error containing the HTTP status for any non-200 response.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/vertex-usage-report/Code.gs",
+          "version": "repo-file-v1:sha256:715e0314c2a7d21665ef44450668e23447bfb0417ad2b1388592b1bca5e9a352"
+        },
+        {
+          "resource": "repo://scripts/vertex-usage-report/report.test.ts",
+          "version": "repo-file-v1:sha256:a1d7ad93c51b1f56120d3424ce7df5b75dc432486991b997c06c950adbd52101"
+        }
+      ]
+    },
+    {
+      "id": "claim_d475c81756f34968b4f8cc7533f5e0fe",
+      "statement": "In summarize, any response code that does not match /^2\\d\\d$/ counts toward errors and errorsByCode, and a missing model label is recorded as unknown; only token types input and output are added to inputTokens and outputTokens.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/vertex-usage-report/Code.gs",
+          "version": "repo-file-v1:sha256:715e0314c2a7d21665ef44450668e23447bfb0417ad2b1388592b1bca5e9a352"
+        },
+        {
+          "resource": "repo://scripts/vertex-usage-report/report.test.ts",
+          "version": "repo-file-v1:sha256:a1d7ad93c51b1f56120d3424ce7df5b75dc432486991b997c06c950adbd52101"
+        }
+      ]
+    },
+    {
+      "id": "claim_45d474b594e6428999cb44510cf3db6b",
+      "statement": "The report's VERTEX_START_NOTE states that LessonLens moved to Vertex AI on 2026-09-28 and that earlier usage on the retired AI Studio key is not included, so the since-July-1 window contains only Vertex-era metrics.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/vertex-usage-report/Code.gs",
+          "version": "repo-file-v1:sha256:715e0314c2a7d21665ef44450668e23447bfb0417ad2b1388592b1bca5e9a352"
+        },
+        {
+          "resource": "repo://scripts/vertex-usage-report/README.md",
+          "version": "repo-file-v1:sha256:9c2d8cb6d932c5cb63acdfb37e4b9d10651caef5abe32319bfe13de9da6c649f"
+        }
+      ]
+    },
+    {
+      "id": "claim_758ae0d1d05d48dbb6147420a2e0c8f5",
+      "statement": "The billing cost link is added to the report only when the BILLING_ACCOUNT script property is set, and it points to the Cloud Billing report grouped by SKU and scoped to the single LessonLens project.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/vertex-usage-report/Code.gs",
+          "version": "repo-file-v1:sha256:715e0314c2a7d21665ef44450668e23447bfb0417ad2b1388592b1bca5e9a352"
+        },
+        {
+          "resource": "repo://scripts/vertex-usage-report/report.test.ts",
+          "version": "repo-file-v1:sha256:a1d7ad93c51b1f56120d3424ce7df5b75dc432486991b997c06c950adbd52101"
+        }
+      ]
+    },
+    {
+      "id": "claim_b4f3d3c65d3844fba79ea53cd7f12ff0",
+      "statement": "The Apps Script manifest sets the time zone to America/Los_Angeles and requests the OAuth scopes monitoring.read, script.external_request, script.send_mail and script.scriptapp, so the script can read Monitoring, call external URLs, send mail and manage its own triggers.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/vertex-usage-report/appsscript.json",
+          "version": "repo-file-v1:sha256:c749674ce489a1761fc0b2f03fcacf1b4ab539f0961f00b141531613cdf638da"
+        }
+      ]
+    },
+    {
+      "id": "claim_ece8120315c24833bf5cce2b77375251",
+      "statement": "The report's test suite scripts/vertex-usage-report/report.test.ts loads the real Code.gs into a vm sandbox and must be run locally with bun test scripts/vertex-usage-report, because the psd-ci gate runs only the CloudRunBackend job and does not run this suite.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci-jobs.yml",
+          "version": "repo-file-v1:sha256:e16b22f11e3d5acaebc0014a2eb939e07dd110250b38cac1e986c78752b34554"
+        },
+        {
+          "resource": "repo://scripts/vertex-usage-report/report.test.ts",
+          "version": "repo-file-v1:sha256:a1d7ad93c51b1f56120d3424ce7df5b75dc432486991b997c06c950adbd52101"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed853fd55870415bb93b790378000617",
+      "statement": "The report runs as the Google account that set up the script; if that account loses Monitoring or Billing access, or the scheduled run fails, the weekly email stops and Apps Script notifies the script owner.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/vertex-usage-report/README.md",
+          "version": "repo-file-v1:sha256:9c2d8cb6d932c5cb63acdfb37e4b9d10651caef5abe32319bfe13de9da6c649f"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:10:20.767Z"
+  }
+}

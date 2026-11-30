@@ -1,0 +1,280 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:490f0ec70a98e626c19b9ffcdb7a6efa7bcbc888ed17eb95b6cb2ec133298d44",
+  "claims": [
+    {
+      "id": "claim_9dfe3d243da64606baae708afe01e753",
+      "statement": "The reflection wizard is a five-step inline flow (what went well, what to change, self-rating per technique on 1-5, choose up to two focus techniques, review) shown before AI feedback; submitting stores a Reflection with isComplete=true, and skipping stores a Reflection with wasSkipped=true, both attached to the Recording.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Recording.swift#L29-L40",
+          "version": "repo-lines-v1:sha256:a1516217fd501013a0221d7f0f3d976668b17d2ea7296c59dd2789e9e8aa51dc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4YjlmNTMwNjgyNTFiOTk0ZjI1Y2UzOThjNGU4ZWVmMjdiODc1YzM2MDFkMDk3MDdmZDcyMGY4MjAyMTJlYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1YzRlNDRjMmQzMDdjODUzYmEyZTBjYzBmZTQ1MTY0ODUyYmY5M2QyMGRlMjlkZjE5Yzc3MDI3YzkyZDY5MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkNjk5ZWU3ZGY2MTFhYzM4ZGI4Y2M3ZDk3YjYyMDE2ZTM5MmJjNzQ4NzQyOWM2YjUxNDVhNjRjMTNmYWRmNGYifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Reflection.swift#L1-L40",
+          "version": "repo-lines-v1:sha256:c62a4e88cc30cd0f232f7fa534bda1d81cb2c6cbead39dc7ccc4feac27ed91b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViNWMxODBmNmYxZTUzOTIwNTk2NWE4YTg2NDAxNjc4ZmJiMTBjNTA3YjljZGFlNzg5YTVmZjYxMWVjNmMzM2EifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Reflection/ReflectionFlowView.swift#L1-L60",
+          "version": "repo-lines-v1:sha256:60ad2c5c59466983e9a2cc22045a2c0fb1de44d9c0992bd557f57c4f4ddf3b2d:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllOGJhZjNlY2NhZThiYWEzMmU4NmU0MGY5MjFkMjZhMTMwYmE3NGMyM2YwMjE5YTdkMjZlZGY3N2MyZDVhYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NTcyZTk3MDI4NmUyMTNlNWViNGU5OTBjM2NkOTFmMDAyNjM4NDc5NTRjZTM0NWY1YTQzNmJkMzBkODA1NTgifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Reflection/ReflectionFlowView.swift#L300-L375",
+          "version": "repo-lines-v1:sha256:aeb355d3d28bb8a340a61a2f6ce94bd24db34d3cf2d7feb666fd70cd15476ea3:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTYyMjNkZDQ4ZjFiMmRmMjc1NTg5ZjlhY2EwMDUxYjJiOTVjMzFiNzY4Yzk4NDUxYTYwMTBmOTM1OWRjZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlYTUzMjU0Y2NkMzQ0YjkzZDUzZTg1MjU1NzljZDgzZjU5MWJjYTk5NTkzMTIwZDg5MTNmODc1Nzg2YjU2M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f309c4fb78e84985a7a567d5744357c5",
+      "statement": "Self-ratings are initialized to a default of 3 for every technique evaluation in the analysis (including unobserved ones), keyed by techniqueId, and the focus-technique toggle refuses more than two selections.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Reflection.swift#L56-L78",
+          "version": "repo-lines-v1:sha256:bb27c584b8537e1ace6493450887b79bd6b77c6e31d6de97dd4f5e77e8cf1313:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMzVlYmRhZGRiMDk3NWRhNWI5NTYxNzNiNDhmNjM4MTg5M2Q4ZWZiMTgzN2JjZDA4ZTZkNTg4MThjZGY1MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBjYWVkODM2MmJkOWVkYWI3ODBhNGY2ZjcwZmUyMTI0ZGNhZGVhMTdlZjRhMjBkYjk1ZTJiNWEzNDM3Yjk2ZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Reflection/ReflectionFlowView.swift#L300-L375",
+          "version": "repo-lines-v1:sha256:aeb355d3d28bb8a340a61a2f6ce94bd24db34d3cf2d7feb666fd70cd15476ea3:eyJzZWxlY3RlZExpbmVDb3VudCI6NzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjZTYyMjNkZDQ4ZjFiMmRmMjc1NTg5ZjlhY2EwMDUxYjJiOTVjMzFiNzY4Yzk4NDUxYTYwMTBmOTM1OWRjZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlYTUzMjU0Y2NkMzQ0YjkzZDUzZTg1MjU1NzljZDgzZjU5MWJjYTk5NTkzMTIwZDg5MTNmODc1Nzg2YjU2M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f91adbf708d448759535439cd66ef0e6",
+      "statement": "The self-vs-AI comparison view shows the teacher's reflection text, a self-rating versus AI-rating table with deltas only when the analysis includes ratings, and focus areas, and it is displayed only for reflections that are complete and not skipped.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L106-L120",
+          "version": "repo-lines-v1:sha256:fb687d0abac0ba292957622285e8a338b29261d8c42df70e3e4f141615b553e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlYjZlOGM5NmI5OGJhMzJhMjM5N2IzOWVhZDE4NWJjZjBiOGUyZmNiZWUzOGVhNjBlMWM5YTE5ZDUxYzdmYzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwMGZjZWQwNzJmMjk4Yzk2NDUxN2E2ZDI0ODRlYTcxMjc3MDFiYTFmM2FiM2ExMTQ4OTczOTFjOGI3NGEyNTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFmODcxYmE2ODk4OWI4OGQ2YzY4MDFkNTc4OTgxMjVhZjU5OTVjNTg4YjQ2MGM1MjA2OTg4MzJmMDZmM2Y1ODMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NmU3ZDkwMDQ1YTIwYzY3M2ZhNDkyZjlkMzE0YjRkMGYyY2IyZDZkYzU0ZTU4MWY1M2EyMjQ4MzQ5MWY4OTYifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Reflection/ReflectionComparisonView.swift#L1-L150",
+          "version": "repo-lines-v1:sha256:8c6f775a7c0204569ed173e4d506e0a840c315d2a86475d4d161f57fc007a9ee:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI5ZThiYWYzZWNjYWU4YmFhMzJlODZlNDBmOTIxZDI2YTEzMGJhNzRjMjNmMDIxOWE3ZDI2ZWRmNzdjMmQ1YWEwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI2YWYzZmZhNTBkZjIzZjhkNTQ4ZWQ2N2FmMjM0YjU5ZmFjOTgwNzZhMDVmOWEwMzQ1ZTVmMDBhYzIxZjdhNjg0IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiIxNzA5NThlZjVlNjNkMDMxN2YwOGJkZDU4YmQyM2UyMjZlOGE3NWI3ZjY2YjExOTY4MDJlZjg5NzQ3ODZlZjZkIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d0d3aa6ee8348a192a7f9371afdaebb",
+      "statement": "Re-analysis clears the recording's reflection and chat sessions after a new analysis succeeds, while the re-analyze-as-new-session path creates a separate Recording copy without a reflection or chats so the original keeps its feedback, reflection and chats.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L256-L300",
+          "version": "repo-lines-v1:sha256:f72eb8fef3dd565f7cdfe93ff5c02ec2966c83513e4a165b18ba1106873d08fb:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBlZDJiNjk3MWE1MzQ0YTM3OTdjYmQ1MjE5NGVkMjM5YjdmMjRhNmM1ZDY5NDYyMGI5OTM4ODJkZDk1OGFhNjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyZGU3ODYxNWZjZDU5ZmQ3YTA0YTY5ZmM1ZGI4MWI5MWE5ZWYzZGE3NzliMmMyYjRjMThkMTFjNTE4OTVlNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxMzE4NTBkZTRmY2VmOTNiYWMwOWYxNzhiMGZhMjVhMzllODg0N2FkMDI2ODY3YjYwMzIwZjNkOGU2Mzg1ZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhN2E2NTA2ODlhYWQxNzNjZDdkOThhZjZiMjY0NGQ4ZGVjOGMxZjZhZjZlOWYzOWVjZTNmNTdiOWU4YjEyNWIifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L390-L400",
+          "version": "repo-lines-v1:sha256:bd9dfeb52c319cc21e0ed03fe8e07060a9fab24369bda230d88fad38b17c756e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQxNzUzNzY0ODM1NjVmOTNlNWI2NWZjN2Q5YmY2NWQxNTI4MTE2MjVhM2YxNjc1NzUxM2ZlMDkwMWMzMzMxNjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ZmRlZTgzMjU5MzE3MWJkMDAwZDkyOTY3NTE3ZjRmYWU0MTYyNDQ4MDU3MWQzNmNlMjFiOTQ0OWU0ZGM3ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU2Y2E2MjA2NmE2ZmQ3YWVhOTVhMjU0NTg3YzA1NDNiZjE5NThhN2Q2ZDQ0YWYwMDg4NzYyNTljZjFhOWFmOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhN2Y0ODMzNzNhZDU5ZWE0ZTZiYjhjZmY2ZTQ4NDkyMWE2MWI0MWJhNTlkNWM3ZTg3YWFiMzgzYjk5ZmJhN2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4eaa589f6b57407ab2b24c0e177bcd89",
+      "statement": "buildReflectionSummary returns nil unless the reflection is complete and not skipped; otherwise it produces a '### Teacher's Self-Reflection' block with what went well, what to change and focus techniques, which ChatPanelView sends as reflection_summary.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/ChatPanelView.swift#L300-L345",
+          "version": "repo-lines-v1:sha256:df41ead89865295073879d394a68c196cf27488761f46761ff88276fc5953409:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMjEzOWNmZTJiODQ0ZGUwYzYyNDUzZGJlMmEwYTlhYjg4M2E4ZGRmYTAxOTU5NjVlMjBjMDA1YzVhMDdlMmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3OTNiMjk1OGY4ZjY1OThhNmNiNGQ1NmFhNzAwZTk3MzcxYmM4N2NhM2ExNGM0YWU4MDA0OTkyNzQxZDA4NmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxZTI4NjgyZTY4NjFhYTFmODc1M2EzNjVmOGFjNDk5ZGY3YjAyOWZhOGUwN2E3NzhhNTgzMTY0NGY1MjJlZTIifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/ChatService.swift#L60-L115",
+          "version": "repo-lines-v1:sha256:efcf3cc0c5a6474256808726bb1fec68ef9f8b1b2d38a0948a9dd94e6c0b1d9f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1YTMzMGM2YjAwZWRjOTM4OGFmMGFlMjVmZDRmZDQxN2U0MDMyZTJjNTBhOTA0OWRlZTRmOTBiZTZkZTk0YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyMmVjN2MzZTZhNTcwMTUyZjA4ZTIxYjgzNTE0NjExYzExZWVkMWFkZWI4OGFiNDYxMGNiOTU1N2EzYzIxM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUwZmYxYjBhYmVlYzk0ZTRkYWZlMDg3NjA0NGQ2ZjU4MTU4YzAyMTEzYTYwNWVmNTA4NjFjOWM2NTFmNDdjMTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b5430fe8d5bb4febbd5534e6502c700e",
+      "statement": "Chat context is assembled entirely on the client: a timestamped transcript with pause markers (or 'No transcript available.'), the analysis overallSummary, a per-technique evaluations summary, the optional reflection summary, the complete untruncated ChatSession message history, and the technique names; every turn resends all of it.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/ChatPanelView.swift#L300-L345",
+          "version": "repo-lines-v1:sha256:df41ead89865295073879d394a68c196cf27488761f46761ff88276fc5953409:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMjEzOWNmZTJiODQ0ZGUwYzYyNDUzZGJlMmEwYTlhYjg4M2E4ZGRmYTAxOTU5NjVlMjBjMDA1YzVhMDdlMmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3OTNiMjk1OGY4ZjY1OThhNmNiNGQ1NmFhNzAwZTk3MzcxYmM4N2NhM2ExNGM0YWU4MDA0OTkyNzQxZDA4NmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxZTI4NjgyZTY4NjFhYTFmODc1M2EzNjVmOGFjNDk5ZGY3YjAyOWZhOGUwN2E3NzhhNTgzMTY0NGY1MjJlZTIifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/ChatService.swift#L60-L100",
+          "version": "repo-lines-v1:sha256:256955eed7f3abf6ce37d1f7487d7e4a0270f59bf5537384a81c606e159ab338:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ1YTMzMGM2YjAwZWRjOTM4OGFmMGFlMjVmZDRmZDQxN2U0MDMyZTJjNTBhOTA0OWRlZTRmOTBiZTZkZTk0YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NDhlOWUxODYyNmU4MTdjNjJiMDdkODRlZTJkNDExMTdjOTJiNDVhYjM4Nzg2NDQ2MDliYTNiYTk3YWU5NjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyMmVjN2MzZTZhNTcwMTUyZjA4ZTIxYjgzNTE0NjExYzExZWVkMWFkZWI4OGFiNDYxMGNiOTU1N2EzYzIxM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYyYmJhOTQ1ODJkZjRmNTlkZmQxZTMxODA4OTY3OTFhYjJjMDdmNWYzMGIxMTkzZjdjN2MxNDMyYTk4OWM4YjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f0093d04689340c3b849393cd72101c0",
+      "statement": "ChatService posts snake_case JSON (transcript, analysis_summary, technique_evaluations_summary, reflection_summary, messages, technique_names) to the backend /chat endpoint with a Bearer session token and a 120-second timeout, and maps HTTP status codes to ChatError cases (429 rate limited, 401/403 unauthorized, 5xx service unavailable, other codes apiError).",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/ChatService.swift#L1-L62",
+          "version": "repo-lines-v1:sha256:97c94194409cd418acddc11baf3b8542c38e4c7ca0d94230ce17795e4e1198e5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllOWM3ZmM4NmIyNjY5YmI4MjY2OTkxNTMzMzY1ZDAwZjgxZDhlNTFkOTJiODU3NmE1NjZlZDVlM2FiMjIxYzgifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/ChatService.swift#L150-L202",
+          "version": "repo-lines-v1:sha256:5411d5d5ee0a7565e955c1411f0e2e790419c862423992df142f51fad78ad173:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJjM2JmYzg2MzVkMWQ4YjI4YTY5MjhlNTQzMzY3YmE3MTNiODI5NTQ1OGUwM2ZkYWJhZTRkZDJmOWU5OGI3ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bf4b7a416b5b460a8e0c4bdbb1e2790b",
+      "statement": "The /chat route verifies the session (401 when invalid), enforces a per-user in-memory rate limit of CHAT_RATE_LIMIT_PER_HOUR (default 50) returning 429 with retry_after, then validates required fields and size caps before building the prompt.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts#L40-L50",
+          "version": "repo-lines-v1:sha256:01f94127e78e1c2772b806f2db14c992b9958739414015de0852e6c61e78c95f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhN2M3YTYwYTMxYTUxMGQyZTU1OGQ2ZWUwYjExM2Y1YzljODIxODhmNGM3ZjlkZmE3MDNjZmNjNGFiYWE1MTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NmM2OWNlNjA2YzJiZDYwZGI5YmUzYTNhZDNkZWJmNjVhNTg3ZDg1NmRiZmQwMDhjNzQ3ZTdjOTE4ODU3MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY1N2VkZTFiZWMxY2M5MDk3MDg2MWRkNGRjMmIwODliY2RhYzc2NjAxOGU1MzhjOGRkYWYyYzkyYmQ4OWNiZmYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlMTgzMTcwNzg2ZWI0NTdlNjAzYzNkZWQ2YmU5N2NhMDY5Y2Q0MjE5ZjRhMGZkMTE5NTA3ZmRlNTdiMTI2NTYifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts#L84-L100",
+          "version": "repo-lines-v1:sha256:a8b4319f7ac71d70a6fef90b441d888bbb70dde6c44f01ab643295775f94e9be:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNzQ1MzljNzdhMTUwM2YwMjAxNzRlYWRlZmRjOWI1NWI3MzE1ZmNiYTVhNGRlM2UzYmUxZmUxOWQ2OGU3MzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2NmQwNzkyODFjNThmNmUzMGYwZWRkMjdlZGUyOWEwNzI0NmM2NzE0OGM0ZTk4NGI3NDFhYjYzOTVhY2M2ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4NWJiNzcyZTU0NDY4NjA5YTZkYTM0ZWI3YzQ4ZWRlMjNiMTVlOGQwOTAyZjI4MmNlZjg1N2ZhNWRkMjI4NzEifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:842d0006f9c835f86995de618287df8ec805c8871626d682698efabf1ebdc4d2:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MGMwOWNiMjUzYTY1OTljODdiMGFlODIwZmM1NDUyNzk1NGU2ZGZiY2YwZjVjYzQxMmMwNWVkNjQ1YzRjNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVlYjJhMDFkOTY3MDgyMzZmN2Y2ZDc4NGYyZjA2ZDFjNzczZDQxM2ZiNjVjYzZhM2I1MDkxZDllMjMxNTI5NzAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb098bfefb98490da4138b853809ca07",
+      "statement": "Over-cap chat input is rejected with 400 rather than truncated: transcript over 100,000 characters, more than 50 messages, analysis and evaluation summaries over 40,000 characters, reflection over 20,000, a message over 16,000 characters, or more than 20 technique names over 100 characters each; the total request body is capped at 2 MiB and returns 413.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts#L148-L156",
+          "version": "repo-lines-v1:sha256:77c94bf9771fb0f38c932368ea4149ace66d5a7477252795572175fd57d2c9ef:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzdhMDM5ODc5M2I0MmRkMjI2YTAyNzZkY2I3N2FjNTBjMTRkNTM0Yzk0ZWYzM2Y4ZWI4NzhmNjk3YjA4YzY1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWRhMmM4ZWY0MDYxZTcxN2ZkZmU2NTExMGMzZDUwZDljMTJhYTg4MDQyZDIzZjU0ZWJhNzNlZjRjZTkwNTEwMiJ9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/input-limits.ts#L1-L70",
+          "version": "repo-lines-v1:sha256:6cc2066b55abaa5872837cc12fe20c5c7eb88c0b8df7466e2d8bdd6cf5ef8eef:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5ZjFiZmNiZGUyMzdhMTIxNDEyMDUyNDRhOWNhNDAzM2I4OGVkYzAwNTlmNmQ1YzAzM2U0MTcxMmRhYTEyMWIifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/input-limits.ts#L95-L123",
+          "version": "repo-lines-v1:sha256:9a9d10153d74480fabb564f6fd7565f06a7973db1d4353faed4aa58601f8f8f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZmYwMWJjYmZkOTFkYzk0OTFhNzQyMWY3NWNkMjM5ZWQ1YjE1OGE3MzY3ZWUzM2NlNTY2YTdlNGMyNGM5MWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4OTI4ZTE5OTQ2NmQ5NzEyZDhlZGVjZTllNzk5Y2M4N2I1NDE0ZWI5ZjgwOTFiZTI0OGNmZmI3Yzc2N2JiMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts#L58-L80",
+          "version": "repo-lines-v1:sha256:5d6375d62e7b673555d4638899e6a7a9526752428134f417a9c9332ea9ba9302:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4YzAwY2ZmYWM3NzcxNGExYzk5MmRmYzk4N2JmOTVmZDM5OTFhMjYzOTM3ZmQ2MmNmYzVhYzM2NGE5YzA0MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OTc2Y2Y3MDJlMGIxYmRhYjI0NjNlZGU1YmY5M2ViNjUyZWM0NmM3N2I0NDM3OWNhYjcyNDI1ZjBjMTI4YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiMGZlMDYxY2FiNmRmODk3Mzc5NGU0ZWRhMzI5YTRhNjVkNTEwYjAzODVkM2U5MTkwYmExYWJiN2M3ZjFmNTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac7287ce19d14741963c31b504c79167",
+      "statement": "The client does not trim chat history, so a ChatSession longer than 50 messages makes the backend reject further chat requests with 400 'Too many messages', which the app surfaces as an apiError; the session cannot continue without a new chat.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts#L58-L76",
+          "version": "repo-lines-v1:sha256:44d12085f07d96a6a986162122034d586638e29659ca5744dc2d9aea9c19e758:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4YzAwY2ZmYWM3NzcxNGExYzk5MmRmYzk4N2JmOTVmZDM5OTFhMjYzOTM3ZmQ2MmNmYzVhYzM2NGE5YzA0MzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5OTc2Y2Y3MDJlMGIxYmRhYjI0NjNlZGU1YmY5M2ViNjUyZWM0NmM3N2I0NDM3OWNhYjcyNDI1ZjBjMTI4YmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxOGMyMzU0ZDQyNjgwNjBkNmU5OTQ5ZTZjOGNjZmU0OGFmOTViYzQ5YTk1YjM4YWEwODEzYmQzODUyMjUyMDcifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/ChatPanelView.swift#L300-L345",
+          "version": "repo-lines-v1:sha256:df41ead89865295073879d394a68c196cf27488761f46761ff88276fc5953409:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMjEzOWNmZTJiODQ0ZGUwYzYyNDUzZGJlMmEwYTlhYjg4M2E4ZGRmYTAxOTU5NjVlMjBjMDA1YzVhMDdlMmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3OTNiMjk1OGY4ZjY1OThhNmNiNGQ1NmFhNzAwZTk3MzcxYmM4N2NhM2ExNGM0YWU4MDA0OTkyNzQxZDA4NmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxZTI4NjgyZTY4NjFhYTFmODc1M2EzNjVmOGFjNDk5ZGY3YjAyOWZhOGUwN2E3NzhhNTgzMTY0NGY1MjJlZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0cab250c10094886a71e818a52d78d2c",
+      "statement": "The chat route builds a Gemini request via buildChatPrompt, mapping assistant messages to the model role and placing transcript, analysis, evaluations and reflection in tagged data sections, then calls generateContent with temperature 0.7 and maxOutputTokens 2048 and returns the reply text with token usage.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts#L82-L140",
+          "version": "repo-lines-v1:sha256:048f37532849b30901469f7bb4034ef4c682212c23d450eff43fb1afeb2dc9f6:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmNjdhMzhjYjNiNDBmOWExMjlkZmVmN2MyY2VmZTJhNzc4ZDcwZTcwNTEzY2RiOTgwOWVmODViOTU5Njc3ODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEzYWJjY2Y0YzdjYzhhMzcyNmY0N2Y5MmU5ODJlZjFkZTNlNTc4MmRiMTFiODc3NjFmYmViNDJmN2MzN2I5ZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5M2E2NDAyOGYwMWRmNDliNmNmNDNiOWI1M2I3ZWIyYjc5NmQzZjgyOGM0NDFjMTk2NjUwMmFmMjcyZTNlMTMifQ"
+        },
+        {
+          "resource": "repo://shared/prompts/builder.ts#L160-L207",
+          "version": "repo-lines-v1:sha256:63dd3fda2c74c262f81af07026d6eafa4f0e1ef1f20679d566f1af2929a2d1ec:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDU4YmFhYjExZjk2MWRlNzFiNDE0Yjk3MDhlMjIwN2RkMDUzYWNmNmIzZGI1ZGY0ZjAwM2Q1MDgxMDk0ZDYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyY2Q0N2YxYmI5MzdmODljM2ZkZGZiZDdlZjViODk3NzM2N2YwMTg5NjMyNzYzZmY5OGQ5M2NlNzJkYmJkNWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://shared/prompts/templates/chat.ts#L1-L54",
+          "version": "repo-lines-v1:sha256:a91e8a1dd0b61adad15690a494dc0d0279fff5416c113cd4236d39eb3c775818:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNmVkMDU3MDI1ZWYyMjIyYWY4ODIzMGI2MzVmZTg3ZjlmOTI4MmM1N2MzOWY3ZWI4NjM1YjE5MjE4ZjQxYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cbea9e93c23c4f99a9baef34d04ef27b",
+      "statement": "The chat backend stores nothing: requests carry the full context, and the only server-side state is the in-memory rate-limit counter; the transcript and history are not persisted.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts#L84-L100",
+          "version": "repo-lines-v1:sha256:a8b4319f7ac71d70a6fef90b441d888bbb70dde6c44f01ab643295775f94e9be:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNzQ1MzljNzdhMTUwM2YwMjAxNzRlYWRlZmRjOWI1NWI3MzE1ZmNiYTVhNGRlM2UzYmUxZmUxOWQ2OGU3MzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM2NmQwNzkyODFjNThmNmUzMGYwZWRkMjdlZGUyOWEwNzI0NmM2NzE0OGM0ZTk4NGI3NDFhYjYzOTVhY2M2ZDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4NWJiNzcyZTU0NDY4NjA5YTZkYTM0ZWI3YzQ4ZWRlMjNiMTVlOGQwOTAyZjI4MmNlZjg1N2ZhNWRkMjI4NzEifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts#L1-L140",
+          "version": "repo-lines-v1:sha256:e2975fa87204e98a7276a890e42e9c5002d44d9173198e07a84874e4b4c32307:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiIwNzBjMDljYjI1M2E2NTk5Yzg3YjBhZTgyMGZjNTQ1Mjc5NTRlNmRmYmNmMGY1Y2M0MTJjMDVlZDY0NWM0Yzc5IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiIwMWJhNDcxOWM4MGI2ZmU5MTFiMDkxYTdjMDUxMjRiNjRlZWVjZTk2NGUwOWMwNThlZjhmOTgwNWRhY2E1NDZiIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiI5OTNhNjQwMjhmMDFkZjQ5YjZjZjQzYjliNTNiN2ViMmI3OTZkM2Y4MjhjNDQxYzE5NjY1MDJhZjI3MmUzZTEzIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_07cb321ca22f47ee8fbc0a3d13b8106d",
+      "statement": "Chat sessions and messages are persisted on device in SwiftData: ChatSession (title defaults to 'New Chat', auto-set from the first 40 characters of the first user message) owns cascade-deleted ChatMessage rows with role 'user' or 'assistant', and the user message is saved before sending while the assistant reply is saved after it arrives.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/ChatSession.swift#L1-L69",
+          "version": "repo-lines-v1:sha256:beebd6086d2665899060b12ffbb85a8797c334a474cef61917664b3da8641cc8:eyJzZWxlY3RlZExpbmVDb3VudCI6NjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Recording.swift#L34-L40",
+          "version": "repo-lines-v1:sha256:4a8af20d04b6af88b684f8d227d90793610a77dd84d1542a629df6419bfa17ba:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzZlYTAwZjUyNzg3ZTAwYTgwZDk3M2U1ZTFkYTFkMjlhMjhkNDNlMzFhNjcwYjczYzY2ZWVlNjg4MTYyZDJiZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjhiOWY1MzA2ODI1MWI5OTRmMjVjZTM5OGM0ZThlZWYyN2I4NzVjMzYwMWQwOTcwN2ZkNzIwZjgyMDIxMmVjNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2RkNTU5MmRhZjAwMmEyNDJiZWQ0NDExYmFiZWZjZGI4OWIyOTYyZGFmZmU4ZjgwMGViOTRmNzkwYjNiMDU0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGQ2OTllZTdkZjYxMWFjMzhkYjhjYzdkOTdiNjIwMTZlMzkyYmM3NDg3NDI5YzZiNTE0NWE2NGMxM2ZhZGY0ZiJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/ChatPanelView.swift#L270-L300",
+          "version": "repo-lines-v1:sha256:d9e0f0d13b9e3dd4d66facb2d2a167bca041d4d2963602727015b28495709715:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyODYyYzVjOGQwYmRmZDYwZGIwYTQzNGJhNDA1Yjc1NmE1YjI5MzU0NTEwZmFlMDM5MzkyNTA0MDY1Yjg0ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNjkzMjU4MDJhYTBhYTA0NjExNjA1Nzc4NjRmMDZkNmNkNTE2M2Q4ZTdkZjMyMjM1YzdiZTZiNjE5NjdjZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmYzkzMTg4YTI1ZjRmOGMxMTZjZjExOTg4ODViNTVkYjQwZWI3ZDQ0NTAyYzQ0YzM4ODZlYTc1MjFmOWRjNmMifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/ChatPanelView.swift#L326-L345",
+          "version": "repo-lines-v1:sha256:ce82966a2450477ad995250a1a7f678d02186058988ad438667583009f4c28c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZDA0N2M4MTY3MDFlZWEyOTcyMjMyMDI1OTFkMzk3ODllYjMyMzc0NDJiZTI2YjU5ZDk5NDc2Mzk2OTMzNDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMjEzOWNmZTJiODQ0ZGUwYzYyNDUzZGJlMmEwYTlhYjg4M2E4ZGRmYTAxOTU5NjVlMjBjMDA1YzVhMDdlMmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjZjZlNmU5MTY1ODRjOTcyZTNmNTUzZjhjY2ZkOTZhZjQ3MDg1ZGNhMjM4MDJmM2Y0NjkxYmZlMWFiY2VhNmIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYxZTI4NjgyZTY4NjFhYTFmODc1M2EzNjVmOGFjNDk5ZGY3YjAyOWZhOGUwN2E3NzhhNTgzMTY0NGY1MjJlZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc737257324248b3b8eda48783744f62",
+      "statement": "The /chat/rate-limit GET endpoint reports the caller's current chat rate-limit status; the iOS/macOS app does not call it.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts#L165-L175",
+          "version": "repo-lines-v1:sha256:48ab873d2becbea474c72b981e571ac423d1388c02366c6cf19388c506f670ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0NjcwMmU2MjRhYTU1ZTUxYjJlMTBjYTFkOGZkOWJlZTU1Y2Q0NTVkN2ZlNzc4YzdhNTkwZmE0OTFjZWY3NDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBkZGU1NzQ4NDNkZDJjNmI4YTI5ZGRhYWU2OWI1M2JkNTExMWZhNzFkYTk1MjI1N2Y0ZGY2YjU2MTkzMDExMWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cabe883925d045018e0802f4867c8dc9",
+      "statement": "PDF and Markdown export are driven by ExportConfiguration: PDF blocks are packed into pages and rendered with ImageRenderer into a CGContext PDF, the strengths/growth block switches to stacked layout above 40% of content height, and the reflection section is included only when complete and not skipped; the transcript is off by default.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Export/ExportConfiguration.swift#L1-L24",
+          "version": "repo-lines-v1:sha256:401654df128cf21287c374de389a6103447f44a538aeaf751d8783b0882b7a9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Export/ExportService.swift#L1-L130",
+          "version": "repo-lines-v1:sha256:d5dee15b67bbb2d244ead15cfcb5a71863eb638a01e52d964dd96bca56b49146:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJhYzM2MmRkNDY1MDA4MmQzNDdkYTExYzJkZWM3NDIwYzQyYzZjMGQxMzM2MDUwM2I4ODhmYzk4MWZlNzY5N2QwIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI1ZWI1NTI5MDhjMzA2ZjczMzU4ODEzYjI1NGQ1YzI1NGY0NDMxNzBhNDczYzY1MjMwN2Y1Zjg0YWE0ZWJiZjc1IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJhYTFhNTcwZmEzZmM4ZjkwNTdjMDk1NTBkMThiOWQ3YjRmOTVjODU2MDJkZDExYmQwYzE0YmQ3YWQ1YThlYTBkIn0"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Export/ExportService.swift#L250-L290",
+          "version": "repo-lines-v1:sha256:043fb9b7f9f703d43a998124d6568aa9e4dd7924a8b5f632336a2c14e68a52a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3MzljMjFjNWE0YmVjZjMzNGI3MDQzMWQ4ZTRhZGUxMzk0YTUzNjc2OThhMzE5OWM3MWMxNzQyMDQ4YTMwNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxNmYyYzIzMzdkYTJjMGNjZTZiMmZhMzEyODU4Yjg0YWEzM2EzMzlkZmQ5ODE0MDkwNTgzZDY4YWI0YmM3MjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjZTcxOWFkMGJiNWY1YjA5MmJhM2E2M2IxOWUxYmUwMzZhOTU5NGYzMTllODdlOWI5YzBiNWZiNWRmMDgxMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBjNTliMDk5ZmM2ZDRlNDY5N2JmYmIyNDE5OTYxZWIwNTliYTc3NWFmZTM1NjkxOTQ5Mzg2MmNkOTgyZjg4MTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_005bce23318544f7bf0bf0d198d11cdb",
+      "statement": "Exports are written only to a location the user picks in an NSSavePanel; cancellation (ExportError.saveCancelled) is silently ignored by the caller, and other export failures are reported through the app state.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Export/ExportService.swift#L300-L330",
+          "version": "repo-lines-v1:sha256:8759694d39f7c1699bdc25e0c615832dbd3baf1f8f194bb819db2aa490307aa5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzY2I0YjJiNTE2MjBhZGIzNjY4ZTJiNzhhZmYxNGY0NTRiOWZiMGVhNzMyODc4Y2EzNTY5NzQ2NmVjYjQ5ZWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwYjMwYTgxMWZjODVmZWRmN2IyYTcyZWFjM2U0ODc4ZmQxMGI4M2U0ZjJlYzZmMmRmY2E4ZWYxMjUzZWZlZDciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5MGFjY2FmNDg0Nzk5NmU0NzFlOGZkOGE0ZjAxZjUzM2ZiYmE3OTg2YjZhMmQ0YTNmNjcwNDhmMzNjNDQ0YjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1Njc4OWQxZDUyMTMwOWNiZDNlMTI0ZWM5ODAxNzg2NGYyOGEwMTRhZGRjZWE5ZWUwMjFlNDkwYTQ3MmE4YjQifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L466-L495",
+          "version": "repo-lines-v1:sha256:03837ae6008023c1ea782d10d5e1d2ef80dee830ef58f1d0c9aa608ec322321d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhNjlkYmIxZjc2NzIyOTFhMGRiMWY3ODMwMDc3NTg5OGYwYTdlZWM0MzRmNGNmZTQ1ZTIwNDNjOWFmMmU1MzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1NWY1MDczMjQ2ZmM0ZTIyNDJjMjg2YWRhODRhN2Y0ODdhYzY1MjU5ZWNkYzQyZjVkZmI5Nzg5ZTI0N2EyYmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d96533a2092f48869d92b835c12d9ad1",
+      "statement": "The backend input-limits test suite covers the /chat field caps (oversized message, non-list messages, oversized summary or reflection), accepts a request at every cap including 50 messages, and verifies the 413 body limit; no Swift test covers reflection, chat or export, and only MarkdownParserTests applies in this area.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/tests/input-limits.test.ts#L125-L178",
+          "version": "repo-lines-v1:sha256:875c1bc0ec10b2b865cbf446a0a2f00acead257e9be8ff3a38ffdb08dbea9f17:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZWFmZDk0NjUyYTZjOTNhZTc2MzU4ZDBlYWY2OTU2YmE1MjZmYTllNzUyY2Y0MWVlNzYyNTE0ZDZlZTg2ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwN2NmZGEwYzJlOWFkYTU2MWI3ZGJiMzA1YWEzZTE0YWNmN2M2MGMwMDMzYWM1YjliMjE3Y2I4ZjQ4OWNkMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/MarkdownParserTests.swift",
+          "version": "repo-file-v1:sha256:45442c37907862c3f878107465fc97d16e0b4e864a7a654efdc2619f0b3c662f"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:10:20.767Z"
+  }
+}

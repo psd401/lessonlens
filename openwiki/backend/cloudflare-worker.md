@@ -1,7 +1,7 @@
 ---
 type: Removed Component
-title: Cloudflare Worker (removed alternative proxy)
-description: Record of the former Cloudflare Workers variant of the LessonLens API that is no longer in the repository - what it was, why the Cloud Run backend is now the only backend, and what to check before reintroducing any Cloudflare path.
+title: Cloudflare Worker (removed)
+description: Record that the former Cloudflare Workers backend alternative for the LessonLens API has been removed from the repository, so readers do not look for it in the tree, and that the Cloud Run API is the only backend.
 tags: [backend, cloudflare, workers, legacy, removed]
 openwiki:
   roles: [architecture, repository]
@@ -9,23 +9,41 @@ openwiki:
   invariants:
     - No CloudflareWorker/ directory exists at the repository root; the Cloud Run backend (CloudRunBackend/) is the only backend implementation.
     - CI runs only the psd-ci-cloudrun-backend job; there is no Cloudflare job.
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:10:20.767Z
+sources:
+  - id: openwiki-source-0df6f5b747e0a9ae30ca1500
+    resource: repo://.github/workflows/psd-ci-jobs.yml
+  - id: openwiki-source-e63bde7e93caef957f70314b
+    resource: repo://.github/workflows/psd-ci.yml
+  - id: openwiki-source-ea70eb6c045047448e446296
+    resource: repo://.gitignore
+  - id: openwiki-source-b2a5d2c3a1de1c425c34e169
+    resource: repo://.gitleaksignore
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
+  - id: openwiki-source-a554f64fb1647626a1a446c1
+    resource: repo://CloudRunBackend/src/index.ts
+  - id: openwiki-source-7697fd184e612d891a1d2779
+    resource: repo://CloudRunBackend/src/routes/analyze.ts
+  - id: openwiki-source-f8880910122b5e011b11ed1a
+    resource: repo://CloudRunBackend/src/routes/chat.ts
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
 ---
 
 # Cloudflare Worker (removed)
 
-The repository used to contain a second, smaller implementation of the LessonLens API for Cloudflare Workers (`CloudflareWorker/`, Bun + Hono, KV-backed rate limits). It is no longer present: there is no `CloudflareWorker/` directory at the repository root, the CI gate in `.github/workflows/psd-ci-jobs.yml` runs only `psd-ci-cloudrun-backend`, and the root README no longer mentions it. Treat the [Cloud Run API](cloud-run-api.md) as the only backend.
+The repository once held a second implementation of the LessonLens API for Cloudflare Workers. That implementation is no longer in the tree. Do not look for a `CloudflareWorker/` directory: it does not exist at the repository root. The [Cloud Run API](cloud-run-api.md) in `CloudRunBackend/` is the only backend, and it is the one to read, change, and deploy.
 
-## What it used to differ on
+## What remains of the removal
 
-The worker was a lower-capability mirror of the Cloud Run service. Its differences from the Cloud Run backend, as recorded before removal, matter only if it is brought back:
+- **CI:** `.github/workflows/psd-ci-jobs.yml` defines one service job, `psd-ci-cloudrun-backend`, which runs the org gate with `working-directory: CloudRunBackend`. The combined `psd-ci` job only checks that this job succeeded. No Cloudflare job exists.
+- **Historical references:** the old worker paths survive only in history. `.gitleaksignore` still lists findings under `CloudflareWorker/` at earlier commits, and `.gitignore` still ignores `.wrangler/` and `.dev.vars`. Neither indicates that live code remains.
+- **Shared prompts:** the backend still imports prompt builders from `shared/prompts` through `../../../shared` (see [shared prompts](shared-prompts.md)). That import is a Cloud Run dependency, not a Cloudflare one.
 
-- Config came from `wrangler.toml` bindings rather than `process.env`, with no startup check on `JWT_SECRET` length.
-- Rate limits were stored in a KV namespace instead of the in-process `Map` used by [Cloud Run API](cloud-run-api.md).
-- Gemini was reached only through an API key; there was no Vertex path and no chat route.
-- Video used the Gemini Files API, a path that the Cloud Storage pipeline in [video analysis pipeline](video-analysis-pipeline.md) has since replaced.
+## If someone proposes bringing it back
 
-## If someone proposes restoring it
-
-- A Cloudflare deployment would need its own copy of the auth, domain-lock, and ownership checks that live in `CloudRunBackend/src/routes/`. Security fixes do not carry over automatically.
-- The shared prompt builders in [shared prompts](shared-prompts.md) were imported by the worker via `../../../shared`; restoring it would also require the same relative layout.
-- Do not reintroduce the worker's CI job or deploy steps without restoring them in [build, test and CI](../operations/build-test-ci.md) and [deployment and release](../operations/deployment-and-release.md).
+A Cloudflare path would be a new deployment, not a revival of the tree. It would need its own auth, domain-lock, and ownership checks, because the checks in `CloudRunBackend/src/routes/` do not apply to it. It would also need its own CI job and deploy steps, added to [build, test and CI](../operations/build-test-ci.md) and [deployment and release](../operations/deployment-and-release.md). For the current backend, start with the [Cloud Run API](cloud-run-api.md) and the [quickstart](../quickstart.md).

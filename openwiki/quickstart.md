@@ -10,13 +10,50 @@ openwiki:
     - README.md
     - CLAUDE.md
     - AGENTS.md
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:10:20.767Z
+sources:
+  - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
+    resource: repo://.github/workflows/openwiki-update.yml
+  - id: openwiki-source-e119253b3c3737247dc63f2a
+    resource: repo://.openwikiignore
+  - id: openwiki-source-8037e2358a2c4f9b2c722a11
+    resource: repo://AGENTS.md
+  - id: openwiki-source-a2371d6362e5db4bc834ad03
+    resource: repo://CLAUDE.md
+  - id: openwiki-source-28c75502134f6cf8f836bf77
+    resource: repo://cloudbuild.yaml
+  - id: openwiki-source-bb1ebe868e35e9e500714501
+    resource: repo://Dockerfile
+  - id: openwiki-source-46d01876d1fa34d1c533cbac
+    resource: repo://docs/help/help-steps.js
+  - id: openwiki-source-9ac2136e2bfdf697ada8e6ff
+    resource: repo://docs/history/history.js
+  - id: openwiki-source-c71d7631e5709fb8c265365c
+    resource: repo://LessonLens/LessonLensTests/IdleUnloaderTests.swift
+  - id: openwiki-source-72bc5e02e8c1b6197aebfa32
+    resource: repo://LessonLens/Package.swift
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
 ---
 
 # LessonLens wiki quickstart
 
 **What it is.** LessonLens is a voluntary, privacy-first AI coaching tool for Peninsula School District teachers: a native macOS app (SwiftUI + SwiftData, on-device WhisperKit transcription) that sends transcripts (or a temporary compressed video) through a stateless Bun/Hono proxy on Cloud Run to Gemini, then guides the teacher through reflection, a self-vs-AI comparison, and a coaching chat. It is **not** an evaluation tool; nobody but the teacher sees the data. Product rules and the data-flow diagram are in [architecture overview](architecture/overview.md).
 
-**Repository map.** `LessonLens/` macOS app and its tests - `CloudRunBackend/` the backend (Cloud Run) - `shared/prompts/` prompt builders imported by the backend via `../../../shared` (the Cloudflare alternative was removed; see [Cloudflare Worker (removed)](backend/cloudflare-worker.md)) - `scripts/` setup, config, sign and package helpers, plus the [Vertex AI usage report](operations/vertex-usage-report.md) (Apps Script) - `docs/` deployment guide, terms/privacy text and the GitHub Pages help/history sites - root `Dockerfile`, `cloudbuild.yaml`, `RELEASING.md`. Source of truth for conventions is `AGENTS.md` (the full project notes: layout, build/release, guardrails, public-docs checklist, and how to use this wiki); `CLAUDE.md` only imports it (`@AGENTS.md`) and adds the OpenWiki pointer. This wiki is derived from source and tests (git history was not available when it was generated).
+**Repository map.** The layout below follows `AGENTS.md`, the source of truth for conventions.
+
+- `LessonLens/` - the macOS app. `LessonLens/LessonLens.xcodeproj` builds the app from `LessonLens/LessonLens/` (`App/`, `Core/`, `Features/`, `Resources/`). Unit tests live in `LessonLens/LessonLensTests/` (the `LessonLensTests` target, hosted by the app and run by the shared scheme). `LessonLens/Config/` holds the git-ignored `Local.xcconfig` (see [Auth and district config](app/auth-and-config.md)).
+- `LessonLens/Package.swift` - a **legacy** SwiftPM manifest. The Xcode build does not use it and the project file does not reference it; do not treat it as the build definition.
+- `CloudRunBackend/` - the Bun + Hono backend for Cloud Run (`src/`, `tests/`). The only Dockerfile is the root `Dockerfile`; `cloudbuild.yaml` and `gcloud run deploy --source .` build from the repository root.
+- `shared/prompts/` - prompt builders imported by the backend via `../../../shared`. The Dockerfile copies `shared/` so those relative paths resolve; do not change them. The Cloudflare alternative was removed (see [Cloudflare Worker (removed)](backend/cloudflare-worker.md)).
+- `scripts/` - setup, app-config, sign, package and notarize helpers, plus [Vertex AI usage report](operations/vertex-usage-report.md) (`vertex-usage-report/`, an Apps Script project).
+- `docs/` - public-facing and deployment documents. `docs/help/` and `docs/history/` are the GitHub Pages teacher tutorial and project timeline (routine copy lives in `help-steps.js` and `history.js`, not in the HTML). `docs/DEPLOYMENT.md` and `docs/DEPLOYMENT_CHECKLIST.md` are deployment guides. `docs/TERMS_AND_PRIVACY_DRAFT.md` is the terms and privacy text the README links to.
+- Root `RELEASING.md`, `THIRD-PARTY-LICENSES.md`, and `.github/workflows/` (CI gate and OpenWiki refresh).
+
+**Draft collateral.** Files named `*-draft.md` (and `press-kit-draft/`) are productization or communications collateral, not app code. `.openwikiignore` keeps them out of wiki reading; the one allowed exception is `docs/TERMS_AND_PRIVACY_DRAFT.md`, which is re-included because the app and README point to it. Do not infer app behavior from other draft files.
+
+**Source of truth and OpenWiki use.** `AGENTS.md` holds the full project notes: layout, build and release, guardrails, the public-docs update checklist, and the OpenWiki usage guidance. `CLAUDE.md` contains only the import line `@AGENTS.md`, so Claude-based tooling reads the same notes; edit conventions in `AGENTS.md`, not in `CLAUDE.md`. Per the OpenWiki section of `AGENTS.md`, do not preload or enumerate the wiki at task start; retrieve pages when the task needs them, and treat source code and tests as authoritative over wiki prose. This wiki is regenerated by the `.github/workflows/openwiki-update.yml` workflow (on pushes to `main`, weekly, or manually), so do not hand-edit generated pages; change the source or docs instead. This wiki is derived from source and tests (git history was not available when it was generated).
 
 ## Wiki map
 
@@ -52,6 +89,8 @@ Run commands from the repository root. Backend checks use bun (`bun test`, optio
 | Growth dashboard: framework filter, trend strip, technique history, pattern insights (strength, improving, needs attention, changed) | [Growth dashboard](app/growth-dashboard.md) | `Features/Growth/GrowthDashboardView.swift`, `Core/Views/ContentView.swift` (`showingGrowthDashboard`), `Core/Models/TechniqueEvaluation.swift` | `GrowthDashboardView`, `GrowthPatternAnalyzer.analyze`, `PatternCategory`, `Analysis.frameworkId` | none (manual check; no Growth test in `LessonLensTests`) | `xcodebuild -project LessonLens/LessonLens.xcodeproj -scheme LessonLens -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build` |
 | Reflection wizard, coaching chat, PDF/Markdown export | [Reflection, chat, export](app/reflection-chat-export.md) | `Features/Reflection/*`, `Features/Chat/ChatService.swift`, `ChatPanelView.swift`, `Features/Export/ExportService.swift` | `ReflectionFlowView`, `ChatService.formatTimestampedTranscript`, `PDFPagePacker.packIntoPages` | `MarkdownParserTests` | `xcodebuild ... test -only-testing:LessonLensTests/MarkdownParserTests` |
 | Docker/Cloud Run deploy, signing, release, help/history sites | [Deployment and release](operations/deployment-and-release.md) | `Dockerfile` (root, the only one), `cloudbuild.yaml`, `scripts/*.sh`, `RELEASING.md`, `docs/help/help-steps.js`, `docs/history/history.js` | n/a | n/a | `bash scripts/check-app-config.sh <app>`; deploys are conditional/manual |
+| Public help or history copy, `docs/` deployment guides, README/screenshots, release doc updates | [Deployment and release](operations/deployment-and-release.md) - [Build, test, CI](operations/build-test-ci.md) | `docs/help/help-steps.js`, `docs/history/history.js`, `docs/DEPLOYMENT.md`, `docs/DEPLOYMENT_CHECKLIST.md`, `README.md`, `AGENTS.md` (public-docs checklist) | `appVersion`, `updated`, `currentVersions` | none (manual check) | check quoted UI labels against app source; `bash scripts/check-app-config.sh <app>` after release builds |
+| Repo layout, legacy `LessonLens/Package.swift`, `*-draft.md` collateral, `CLAUDE.md`/`AGENTS.md` conventions, OpenWiki usage | [Quickstart](quickstart.md) - [Deployment and release](operations/deployment-and-release.md) | `AGENTS.md`, `CLAUDE.md`, `.openwikiignore`, `LessonLens/Package.swift`, `.github/workflows/openwiki-update.yml` | n/a | n/a | read `AGENTS.md` before changing conventions; confirm the Xcode build still uses `LessonLens.xcodeproj` |
 | Gemini usage, error or token totals, cost link (Apps Script report) | [Vertex AI usage report](operations/vertex-usage-report.md) | `scripts/vertex-usage-report/Code.gs`, `scripts/vertex-usage-report/appsscript.json` | `buildReport`, `reportWindows`, `fetchSeries`, `summarize`, `formatErrors` | `scripts/vertex-usage-report/report.test.ts` (window boundaries, error grouping, paging, escaping) | `bun test scripts/vertex-usage-report` |
 | CI, dependency pins, test commands | [Build, test, CI](operations/build-test-ci.md) | `.github/workflows/psd-ci.yml`, `.github/workflows/psd-ci-jobs.yml`, `package.json` files | n/a | all suites | see page |
 | Secret scanning, student-PII commit rules, pre-commit hook | [Deployment and release](operations/deployment-and-release.md) | `.gitleaks.toml`, `.githooks/pre-commit`, `.gitleaksignore` | `psd-student-number`, `psd-student-numeric-email` | n/a | `gitleaks git --pre-commit --staged --no-banner` (only if gitleaks is installed) |

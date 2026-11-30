@@ -1,0 +1,332 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:08269184c6ab54723116f02a50fae307f2f08d923b8a1d7aefcd068e72952942",
+  "claims": [
+    {
+      "id": "claim_d8a4a7690e654ae6aa84ad1939023c6f",
+      "statement": "RecordingStatus has eight cases (recording, recorded, uploading, transcribing, transcribed, analyzing, complete, failed); only uploading, transcribing and analyzing count as processing states via isProcessing.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Recording.swift#L115-L141",
+          "version": "repo-lines-v1:sha256:9feb040614c8a36bbe67571f81b4d1cc508b4ace5d7072a8ff7b627be7f58328:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiNDdiYjU1YWU5MGNiZGM4MTMyM2M4MjY4NmY3MjAwZGVmZDBlZTgwZWE2YmRiNmMwNDc5Y2I1YWJjNjk4ZDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjllNWZhMzk4ZjU1NjViMmQ1M2MwYTZlNWYxZjA1NzJmYTFiZDZhZDNmOGY1YmZkYzVjNDJjYjU3YTAzNjg0MmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4ZGY2OWE4N2QxNDA3OWRkOGVlNWE4NWM2NzEyMDkyNzYzY2U0YmJjMDI5MGY1OTE0OTU0NmI3ZTQzY2M2ZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9c72d45695ed47aba70dce308e63065b",
+      "statement": "No app code assigns RecordingStatus.failed; the failure handlers in RecordingDetailView always revert a recording to recorded or transcribed, and the failed case only renders FailedRecordingView.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L137-L140",
+          "version": "repo-lines-v1:sha256:112e8b86e19f9e809b37df6662f002691c6417a89e030342101805592b118f14:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQwM2ZkYzZmZjAwODU0M2M4MTM4YWE5NTVjNWVkMTBhYzg2OTg3OWYzMWQ0OGEyZmI0YjcyMDdiNWY1NjE4MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGRiMzM5YzE3ZDRjYzU0ZTcwYzRmY2ZlY2I2MTFiYjllN2QzNjNmMjViMThlMDkyM2ExZDMwNmNjOTU5MjRlNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTRmOGY0YzU4OWZhZWYxNTlkYzUyODYzMzdlODVlYTBjMmFiOGQ0NDlhNjA2YjVmOGZiNjcyMDQ3MzFhOTY0ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjAxNDNkMGFkMGNhZTYwZWNiYTE2ZjhiOGM5MGQ0NGQ3MmUzY2U4ZmNmYjUyNDU4ZDllYjk0ZmVhMjQ4MDcwOCJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L216-L240",
+          "version": "repo-lines-v1:sha256:6ec8999c153706e7dbd0d5bf62c0f3e90376eeaf9b9f8caa5c57dece96155af2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmOWQ3NjA2MzVkNzkxNzJkMTZhOGQwMWMyM2E1Yjk5YmI2ZjVkZmUxNjViMjRhZjM2MTdlYjE1ZGU3OTE3NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzODdkNTY2Y2E5OTkzZGJlY2Y3MjZmZjJhMDZmZGRjZTA3ZTk4MjhmODhlNTdiNjkzNjQ5ZmQxZTkzNzhiN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNjkzMjU4MDJhYTBhYTA0NjExNjA1Nzc4NjRmMDZkNmNkNTE2M2Q4ZTdkZjMyMjM1YzdiZTZiNjE5NjdjZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlYzZhNGU1ODM2ODU3ZDRjZWZmZGFjNzdjMGM0ZjVmZWI4Y2Q5YjA4NjMxMDk5ZTY3ZTRmYWQyYzM0MzhkMDUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L435-L465",
+          "version": "repo-lines-v1:sha256:bc69f62857e577e4c9767506a74ad85326eaaaf478e827d49b10c6fe2f369fce:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNDVkMjNjZTljNDc2ZGZjMjhhMjlmODQ4ODc0OTQ4ZDcwMmE2M2EyYTEyN2IyOTI3MTMyZmEyNmJmOGVkZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxZDFkMGQxNGVjNDIwNjAzYjU4NjY5M2FiNTI2ZTllMjZlODgzYjBkODRjN2U5MWQxZTNhOTI4ZTY2M2NiODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_57e77620dbdc4d4fb8d4b85b12be8f38",
+      "statement": "Transcription sets the status to transcribing; a successful run stores the transcript and sets transcribed, and any error reverts the recording to recorded and reports a transcription error.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L216-L240",
+          "version": "repo-lines-v1:sha256:6ec8999c153706e7dbd0d5bf62c0f3e90376eeaf9b9f8caa5c57dece96155af2:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmOWQ3NjA2MzVkNzkxNzJkMTZhOGQwMWMyM2E1Yjk5YmI2ZjVkZmUxNjViMjRhZjM2MTdlYjE1ZGU3OTE3NjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzODdkNTY2Y2E5OTkzZGJlY2Y3MjZmZjJhMDZmZGRjZTA3ZTk4MjhmODhlNTdiNjkzNjQ5ZmQxZTkzNzhiN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNjkzMjU4MDJhYTBhYTA0NjExNjA1Nzc4NjRmMDZkNmNkNTE2M2Q4ZTdkZjMyMjM1YzdiZTZiNjE5NjdjZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlYzZhNGU1ODM2ODU3ZDRjZWZmZGFjNzdjMGM0ZjVmZWI4Y2Q5YjA4NjMxMDk5ZTY3ZTRmYWQyYzM0MzhkMDUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L435-L465",
+          "version": "repo-lines-v1:sha256:bc69f62857e577e4c9767506a74ad85326eaaaf478e827d49b10c6fe2f369fce:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNDVkMjNjZTljNDc2ZGZjMjhhMjlmODQ4ODc0OTQ4ZDcwMmE2M2EyYTEyN2IyOTI3MTMyZmEyNmJmOGVkZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxZDFkMGQxNGVjNDIwNjAzYjU4NjY5M2FiNTI2ZTllMjZlODgzYjBkODRjN2U5MWQxZTNhOTI4ZTY2M2NiODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_139892ffa5b349ae8e3d7e75843c2439",
+      "statement": "Text analysis sets analyzing once a session token is obtained; success clears reflection and chat sessions, stores the analysis with its framework id, and sets complete, while cancellation or any error reverts the recording to transcribed.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L244-L290",
+          "version": "repo-lines-v1:sha256:4743f9d1b57dffe8d1f9de900180455259dadaab6aab15cb679ddb04d1906e4c:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MjIyNDc1ZTU3MWM0ZGI0YTI2ZjBlMzRkY2IyNDBjOTJjNTQxNDcxOTYzN2Q1Mjk1ODVmOTk5NGM5OGZjYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlYzZhNGU1ODM2ODU3ZDRjZWZmZGFjNzdjMGM0ZjVmZWI4Y2Q5YjA4NjMxMDk5ZTY3ZTRmYWQyYzM0MzhkMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjMDllNTYwMjI5Njg4ODAxZDExMWRmMzgxNGZmMmUxZjE3MDExZTBhOTE5MDYyODk3YzZmYzg3NTZmYzIyZTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_fa6998af4f8849b693e7d82111d9c897",
+      "statement": "Video analysis sets uploading, moves to analyzing when the upload completes (onUploadComplete), and sets complete as soon as the analysis is saved without waiting for the transcript; any failure reverts the recording to recorded, not transcribed.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoAnalysisService.swift#L62-L110",
+          "version": "repo-lines-v1:sha256:c9f5e20edfb7ee5fbcf3ef9ac088bd16cd4b3e4128b595006fa75ba95abb116d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMjkyZjVmYjNlZTZkNGRmZmIyMGZkYTQ5OTBjNGVmOWVhYjY5ZjA1OWRmMGI4NWRmYzU3NjYzNDk2MmIxYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0YTU1MTgzYmNiNDk0YWM0Mjc0NzJhMTdiYzExNjdjOTA5NmY1M2IyOGU3OWFjYzFhN2NiMWZiOWE5M2ZkOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlM2FjYzg1YTVlZDFhZjllYzg2NGVlMWRkNDlmMTk3MDcxMDQ1NmJlYjE4NDQ1M2ZhYmE0MjIxYTVlYjNlNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MDY1YTM5YTA5ZDgxNTIyNDI2OGU5OTk0YjgxMmE5NzE2OWMzY2U3YWZiYzg5MjRmZmIxMGQzZTFhYjFiMDUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L342-L425",
+          "version": "repo-lines-v1:sha256:f0c2c303dbe01ab2d589f462b3724687bfb3c02ce136cdb68489f0b123a0c36b:eyJzZWxlY3RlZExpbmVDb3VudCI6ODQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY5MDI3MmM5OWE4YTZjMjU0YTdiZmIzOWRhNDFmNzdjOWUxZmYwZjU2MGEyZGJkMjZhNGJhN2QxNTcyYzkxN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE2ZDQ2YWFhNjA4MWMyYzkwOTdiYmZiNDU4YTYwOGU4OGRjYzFhYmRhNzcyYzE2MGQ0YTZjZDk5YTM5MjZlODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1MTcyYTY4Y2M4ZTI3NzQ0Yzg3MDA3ZTM5YjM3MjBkYjgyZjg3MTM1MWE3Nzc2MTAzY2YzMTk5OWM5ZGE0MWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_63df5ce2c03147e7951fa7e20c7981c4",
+      "statement": "Video errors that set offersTranscriptFallback (compressionFailed, compressedTooLarge, videoRejected) show an inline notice with an Analyze from Transcript action instead of an alert; that action runs on-device audio extraction and transcription and leaves the recording at transcribed after success.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoAnalysisService.swift",
+          "version": "repo-file-v1:sha256:e8be09d4c464689d873b2e9e93cf5c01bab7b61517af96828509c1a9749d36e7"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L405-L421",
+          "version": "repo-lines-v1:sha256:1a171017160a64eec97bb9be0d895128df165acebc5489a3629d4d1db4d7fb87:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczOWQ4OGFmNTI5MTY0ZDAxOTliMmFhODE4YWRmNDFhNWUwZmZhY2I0OWIxNWM4Mzk1OWRkZjFjMmYxZDA2OTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4NDY1ZTgxYjNmY2U2YTQ5ZmI5OTYzMjA5MmRmOTA4ZGU0ZjIyNTdhYTM2NzQ1ODdlZjQwM2I1MTRhMmVjNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxZDFkMGQxNGVjNDIwNjAzYjU4NjY5M2FiNTI2ZTllMjZlODgzYjBkODRjN2U5MWQxZTNhOTI4ZTY2M2NiODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9a9d1d780b804af88c656e3d403f326f",
+      "statement": "On launch, LessonLensApp.init runs pause backfill, Recording.resetInterruptedProcessing and Recording.finalizeInterruptedRecordings in that order; reset maps an interrupted processing status to complete when an analysis exists, transcribed when a transcript exists, and otherwise recorded.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift#L38-L42",
+          "version": "repo-lines-v1:sha256:c9c172559a7756227a028bb5cf93ae3f4c67f11d5f3a01bc045c5e39ceeb245a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGJjYzYxMWFmMjNhOTFjM2I3MjdkMGFjZTRkZTIyMjQyZmM0OTA2YzcxOTRhNjM0OTE5YjY1ZDcwM2RkMDBiMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDE4N2IzY2RlYzZjZjBmZTYwZjA1MGU4MTU4YjNiY2UyNjMzNjgwNjRhYTEyM2RjZTJiZTA0NWYwMzczNmExNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGQyMTkwYWM1Yzc3YjNlMDk0NjM3ZDRjN2NjOGE1NjgzYzYyMTdhZjgwZjIzNTViNjk3OWQ0M2JkYjk4OTAzYSJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Recording.swift#L138-L170",
+          "version": "repo-lines-v1:sha256:0fa7aacfca2205c223546c177e0171535b942d105307128d06509e9b9ccf5cf9:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIzYTQ1MmExNmY2NmU0YjZmYzgzOTc3MGQ2N2JhMTBjNjNiZDUzYjAwMDE0YjFlMDUyODYyMGYwMzBmNTJhYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNWE1OGUxODU0ZWFkMjQ2MjJjZTIzNzc1NjBmZTkwODI4ODc1ZGI0MTg5Y2RiNDViNWJhZGQ3MjU4YTkzMjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiNTZiZmU5YzM0M2NhNjQwOWY1NzZkNDYwMTU2MzQzMTg0MmZjOTc0Y2UxYjI1MjZlOTRiOWM0MjlhOTc1MTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_192b9589b5d2481eaee68172ed1c8ab5",
+      "statement": "Launch finalization settles sessions left at recording: one whose audio file exists becomes recorded with the file's duration (0 if unreadable), one whose audio file is missing is deleted, and no audio file is removed at launch.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Recording.swift#L172-L200",
+          "version": "repo-lines-v1:sha256:35a417794499ce3fd9233e0e7e653bd00b82941f3117d3fcf48a06d9da86ae93:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ1NjVkYWRlZWY0NmYwMmM4OGU4ZmUxYWZlNTdlY2M2NDg1M2JmMWE2OTc3NjhkNWJjODJlMDJkZThlZGJmMzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5OTZlODdhZDhhNTA1ZDE5ODQ3NTdkNzhlMGNkZTQ0OTAxMTY5Y2FjZTVmNzg2Y2Q5MWFiOTg1MDlhMWM0OTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6c3ad29c93854b6d8613da680f4500ac",
+      "statement": "A live session is created with status recording when capture starts, becomes recorded when stopped, and is deleted when discarded; imported audio and video sessions are created directly with status recorded.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/AudioImportService.swift#L81-L90",
+          "version": "repo-lines-v1:sha256:2714028f81316a63da3373cdcadc7c03543ebfa87560af9c97bf8cb8befd1fd6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcyNjM2NGMwMTlkZDk5NWQ4ZjdlZjRmOTdiYWViYjQ5MTI1YzNhOTRlNTYwNjg5ZTAyZDg1ZGFjNDc5ZGMyYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4NjViZmY0YTY1YTM2ODBhMjEyZDk5NWIyOTBkNDIzZDFjMzUxNDZiZWU0ZDBiYjY2ZjkwNjAwODBkMmFmYzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2MDI5YjQ1ZDNmMzdmYWQxYTNiNDZjNmVhN2UwYTEyMzkxODFiNzNhMGRlYTBjZTVlYTc2YzdjOTJjZmNiZjIifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/NewRecordingView.swift#L182-L210",
+          "version": "repo-lines-v1:sha256:27e80a35d83562f788ea8fde9b9c487e3f87a1ddb300d432809040053c4fdf2b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImViNWM5MTQxZWE2ZTU2Nzk4OTkzMjM3OGFhYWE0ZjdkZDdmYWUyYTE1NmIyOTFkZjBjNGNiMzU3YjhmZTQwNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRhOGZkMGEyM2FkY2UzN2Y0YjAwOGZiZThjMzBlNGE1ZmFiZTEzZWUyNjUyZDM2M2ViNmExYmE3YjBkODEzNzYifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingService.swift#L97-L118",
+          "version": "repo-lines-v1:sha256:be2bb3e1062366b1e43ef0c87c5c123282610fe7ce641a1e8ead884c4b3eb995:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMwNWU2ZGY2MzA2YzI3YTcwZmE4NzkzN2Q5MzQ4Mjg5ODYyMTAyMDEzMzUzZTg1MTYyODQ1OTQ5MWIxMTY0MzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3NDM2MjdlZDk4ZTAyYjU3OGY1MjY5Yzc2MGVlNTg0ZWU1NDJjM2UzYzlhNDQwODkxY2QxNTE2MjVhNTlkZjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZhYzUyNTIxYTFlZDNjZWFkNzQwYzI3OTZmNWQ5YTExZWQ3MjhjMjkzNmIxMWMwMjNhM2JiMWQ5MzAzNWFlYTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdkZjI4NmQ5NTNlNGY3ODAyZWZhNWFhNjI1OTA4OTI0ZTdmMDNiMzE4MzY2YjNkZDc4N2VjOTQ3OTIxZGU3ZmIifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/VideoImportService.swift#L91-L101",
+          "version": "repo-lines-v1:sha256:f5f1f13622ef2cd757aa9b7a7b456e48a34eeaad9b492a684141c703819beb9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMxMzBhNDY4OWNjMDZiZGM4YWFkYjhmNzVjNWFlMTM3OGQzNDZjZWQ4ZGIxNTY5ZWRlM2E4ZDhhYzc2MTY4MTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkZjUzZjA1OTEzYzJhYjQ4MjIwZmM5NDdkZGNhNTdkOWJhYWYyN2JjOGJmODBiOTkxZjcwMzY5N2Q1NWZmNTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY2MDI5YjQ1ZDNmMzdmYWQxYTNiNDZjNmVhN2UwYTEyMzkxODFiNzNhMGRlYTBjZTVlYTc2YzdjOTJjZmNiZjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f1ee5e85673f4c7c9a07c1a5e3a78404",
+      "statement": "Live recording and imports are bounded to 5 to 90 minutes by AppConfiguration, enforced by validateDuration in both RecordingService and the import services; video imports above 10 GB are rejected.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/ServiceContainer.swift#L56-L70",
+          "version": "repo-lines-v1:sha256:3e4a039bc827375997e92a257ae6f146f113ae6b70b215e5cfb4c663ac494b0d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2Nzk4YjRlMmJjNTk2NmRmODdlMDNjOWUyMGVhNjk0NGRkZWQ0ZjJjODJhNzdkNzVhOGFmZmJjOWZlNGMwZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyYmVjMjk0MzA4MzM1ZDlkY2QyYWZlZWNmMjIwMGFlOTg0MDQ4YWViNzM4YmEyMGUyYTBkOWZjYzM1ODU1YTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNiMDBjMzY5MzBhYWUxNjE0NGNhYWRjZTc1MzM3ZjAyNDVkNTgwNWMyOWUzNjgzMDZhYjJkZDU1YTk1OWY5NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhODQzMWVkZWU5OTM5MDhkZjQ3MDdkOTcwMWI4ZTZlZDZlMmZlMDY4OGZhY2ZiNTBkMTEzNTQ2ZWQxOGM3MWIifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingService.swift#L153-L161",
+          "version": "repo-lines-v1:sha256:54a518835e669ca3d26a3a89cdff4fb27e96fc9bb923591bf3597294cd284a15:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDIxMDQwMWY3YTVhN2FjMWQ2NDUxNWNlMzFmMWM1ZTI0ZmM1ZTU0ZjljNmVlZTcyOWNlZmMwNzljOTdjNTlkYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzFiZmUyYjE3N2FhYmIwMTMzMzQ5NWVlZDI0Yjc3NjQ4MDk4Y2Q1Y2YzMmM0MzUzMTJiNzM1N2RhMWM2YWVkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTEyODk1M2UwNjMzODkwMzc0OGYxZjI3YTNiMTBlMWU2NDhmODAxZTYwM2E3ZWIwN2E4NGMyODNmMjdkN2RlNyJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/VideoImportService.swift#L143-L152",
+          "version": "repo-lines-v1:sha256:cac89845204ddb895a6662668b46acd9a2eb424a984082f3d8aa500a9d149c0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVhOWI2NzA2ODFlZTJhMmJiMjM4MTNhZjEwODllZjUyZDc3YmJkNTY2M2Y1YzVhNTc1OTNjNzMyY2M3ZjBiY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiODc4ODljYTIyM2FjNzU5MWE4MGI5NmY1YzYwMTUxMjQ0NzMzNGMzMzYwNjYxNjM2Y2JjNGRlYzhhODI3YWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRkOTA3NGQyOTAzZDhlNzdjODU4NDczMzAxNTAyZmQ4YWJmZmRiZGVkOGQ1NGEwOGE5MTI1MzBkYTdkZDQ1M2QifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/VideoImportService.swift#L20-L20",
+          "version": "repo-lines-v1:sha256:e94f8d8d3c3a688b2961835eea2370fcec7c63362fe76dea33b0b4f5611d18ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk0ZjhkOGQzYzNhNjg4YjI5NjE4MzVlZWEyMzcwZmNlYzdjNjMzNjJmZTc2ZGVhMzNiMGI0ZjU2MTFkMThjYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTk0ZjhkOGQzYzNhNjg4YjI5NjE4MzVlZWEyMzcwZmNlYzdjNjMzNjJmZTc2ZGVhMzNiMGI0ZjU2MTFkMThjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTFmMzFhMWNhYjZiYTQ1ODJkMzZjNDI3NzQ5ZWQxNjZmZTJmNjQ1NzU1MTdlZDU1Njc2Y2E3OTA1OTkyM2M2OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2JmOGE0MzdkYjQ4OGUzODg3NzE3YWFjMjkzZWZkODcyMGYwZDFhNWMwNTI0ZDE5YmI0MzZkM2JiMThhYTBiZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0a7c3546cad84bba894271698fab3d7f",
+      "statement": "Transcription runs on-device through WhisperKit: the default model is openai_whisper-large-v3, DEV_USE_BUNDLED_MODEL=1 with a bundled model switches to openai_whisper-base, and decoding is fixed to English with word timestamps and VAD chunking.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/ServiceContainer.swift#L69-L70",
+          "version": "repo-lines-v1:sha256:d451c3c460aac7fe1051123782828b73313ba285e3be6d99e563e9cfcbb9034e:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTM5MzhmZjkyZjc3ODhjNGZjMTE5ZjZhZjFmZWE3ZTVhNjQ3Y2FkOTNiZGMyZTk3Y2M2ZDc3OTQ3OGY0YzJjMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTJiZWMyOTQzMDgzMzVkOWRjZDJhZmVlY2YyMjAwYWU5ODQwNDhhZWI3MzhiYTIwZTJhMGQ5ZmNjMzU4NTVhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWY1YzFmOTgzMjFiNjcyYWQ4MjQ0MTNjNzU5NTlmOTk4YjE1MmMxN2Q2OGExMTAzNmMyYzgzOTg5MDg0NmJjOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGE4NDMxZWRlZTk5MzkwOGRmNDcwN2Q5NzAxYjhlNmVkNmUyZmUwNjg4ZmFjZmI1MGQxMTM1NDZlZDE4YzcxYiJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Transcription/TranscriptionService.swift",
+          "version": "repo-file-v1:sha256:f152b5960bab12ac27c1a45bde25f96e74ea7e32e930dde062ddba553418142a"
+        }
+      ]
+    },
+    {
+      "id": "claim_cadaeea954d846eb84354a72b553a2f3",
+      "statement": "Pause detection marks a gap of at least 3.0 seconds between consecutive transcript segments, and transcripts with segments but no stored pauses get them rebuilt at launch without rerunning Whisper.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Transcription/TranscriptionService.swift",
+          "version": "repo-file-v1:sha256:f152b5960bab12ac27c1a45bde25f96e74ea7e32e930dde062ddba553418142a"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Transcription/TranscriptionService.swift#L223-L223",
+          "version": "repo-lines-v1:sha256:d7200334e96425427c887840121e9003b97b811e437713d37f8e8ba4f75e5229:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDcyMDAzMzRlOTY0MjU0MjdjODg3ODQwMTIxZTkwMDNiOTdiODExZTQzNzcxM2QzN2Y4ZThiYTRmNzVlNTIyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDcyMDAzMzRlOTY0MjU0MjdjODg3ODQwMTIxZTkwMDNiOTdiODExZTQzNzcxM2QzN2Y4ZThiYTRmNzVlNTIyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjQ1ZTcwM2RmZWU4ZjIzY2EwZDZkMDZhY2UxZjM0NTRmMDdmOWJjNjliZTRkYzE4ZWMxYmQ3NTU3N2M5ZDZiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTY3ZTYzNWU3NjcyMWQxMmRkZDNkNzAyNzAyMmE3NzVlYzhhMWE5ZjU3MjliMTY0ODk1MjIwYmU1MzUyZGFjZiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa8d7d4355d84a01983225a1f7c34aa3",
+      "statement": "The WhisperKit model is held by an IdleUnloader with a 5-minute idle delay: transcription calls begin before work and end in a defer, concurrent uses share one load, a use during the grace period reuses the loaded model, and a failed load is not cached so the next use retries.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Transcription/TranscriptionService.swift#L362-L419",
+          "version": "repo-lines-v1:sha256:f829f847a857ee62e53ee952211f81a61f9b013c75e74121f883d999ed8ad405:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMjRlYjJlMDNiZDczYTRjYWQwYzA3MGFiMDEwMTVjMDI1N2EyZTZjNDI4OTM4ZmRhNDc2MzYwNWQ0ZDgxMTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzZmYxZjBiMGRlZTVhYmY4ZTM0NTM5OGE4YjcyODViNDYwOGQzYTdhZjQwM2IzMDEzYzgxM2UyNzlmMzQyM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Transcription/TranscriptionService.swift#L95-L96",
+          "version": "repo-lines-v1:sha256:d98cc5e6c2156b4588c5950302e64fbe85065db0dd8d560f4e9fef72320f227c:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmQxY2Y0NmE3ZWNiM2Y4MGY3YWIxMjcyYzNjZTFlZDExYTNhYWM4MmZlMGI1MzMzMjdkNDM2NzA2NTI4Zjc2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDdjZjhiMjVkZTdkMzM4NTQ3MzRhYmMzNDRlMzRmZDBlYmJhMjMwYWU4M2QzMGQ4OTRiNGIwZjgyNzdiMDA4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDBhMTVhYzAwNWFhODkwM2ZhNjcxZTcyMjAyMjEwMjFiMDRkZDUzYzlkNmFhYzFmYjM1YzQ3ZDkwYzY3YWM4YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2I1NTQ4YzczOTQ5ZWMxNjhlOWViOTM4OGRhOWQ3YjcyYWJlYzM3NWNiZDcxZmUyODM1ZjQ5NDY5MDAyMmZkOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cbd0b693f6c146988c590ea60ef30783",
+      "statement": "Text analysis sends only the transcript text, technique definitions, and a pause summary to the backend /analyze route with a 300-second timeout; no audio is sent.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/AnalysisService.swift",
+          "version": "repo-file-v1:sha256:03cbf8f6fa525a69abafe005a0f6d97e229c4bed2e98e30b71ee82dbad4cc3e6"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/AnalysisService.swift#L82-L82",
+          "version": "repo-lines-v1:sha256:dd0c52ec7ac09e2c0e606d6ca0ce4c37f07c64f4f0dce17ecfdf5b1973e72919:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQwYzUyZWM3YWMwOWUyYzBlNjA2ZDZjYTBjZTRjMzdmMDdjNjRmNGYwZGNlMTdlY2ZkZjViMTk3M2U3MjkxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGQwYzUyZWM3YWMwOWUyYzBlNjA2ZDZjYTBjZTRjMzdmMDdjNjRmNGYwZGNlMTdlY2ZkZjViMTk3M2U3MjkxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNlOWUyNTE1NWQ1Nzk0OTc0YWVmNmE4NWU3NTQxZTgxMTczMjRkOGY0OWIyNWZhMTVkOWQyNjdlZDlhNzA2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGU5MjU1N2E5NTY3OGIwNjkyMGQ5YzVjMTAwNDYwMjg1N2Q1OTQyNDZkZGJhZDkxMDk0OWJiM2E0ZTY5OWRjZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_8a419007e12848dbafc39ac6bb757ee9",
+      "statement": "Video Analysis compresses the video to a 720p copy, rejects copies over 2 GB, uploads the copy to a Cloud Storage URL issued by the backend, then calls /analyze/video with a 600-second timeout; the backend deletes the uploaded object in a finally block and the client deletes its local compressed copy.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L154-L158",
+          "version": "repo-lines-v1:sha256:4af82dfdaaeeeb954c0723ca95e0fb99982ce5a58713d7537ef67fda65c0fe44:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZiOWFiZjBiYTJlMWI5MWM3ZDg3YTI4MzY0MTcxNTU3NTY2MjJiMGVmOWNjMTM2YWVhNjg1ZTc0YjNiMTgyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWI2OTI5YTQwMDAyOTBmZTA4NmMwOTAzZGIwNzFmMDBkNDQ1OTlmNWU1NTNiNmQxMDJkNmU0ZWExNjZkZTllZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5MjllOTFlMGY5OWMzZTgyNWRlNjliNDM1ZmI2NDg0ZDFiMGExZGYyZjQ2NTYxYWJmMWEyOWYwNDE4OGI4OCJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoAnalysisService.swift#L245-L245",
+          "version": "repo-lines-v1:sha256:a24d2418a49a8b7e8889e798e3a7b0ce3cee839f924fa9ab3efeeb3948c8fd4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTI0ZDI0MThhNDlhOGI3ZTg4ODllNzk4ZTNhN2IwY2UzY2VlODM5ZjkyNGZhOWFiM2VmZWViMzk0OGM4ZmQ0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTI0ZDI0MThhNDlhOGI3ZTg4ODllNzk4ZTNhN2IwY2UzY2VlODM5ZjkyNGZhOWFiM2VmZWViMzk0OGM4ZmQ0ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDNlOWUyNTE1NWQ1Nzk0OTc0YWVmNmE4NWU3NTQxZTgxMTczMjRkOGY0OWIyNWZhMTVkOWQyNjdlZDlhNzA2ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2I0ZjBmZGQzYTQ5OTljYjEzY2UxODMxYjM0ZTljNDUzM2RmOTJiYWU4MDQyNmFkODA2YjExNjgyZTdhYWJhYyJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoAnalysisService.swift#L39-L39",
+          "version": "repo-lines-v1:sha256:3d66ecc2a62af32e78e0fb03834046f6754926a112620ba0680cb63206a91821:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Q2NmVjYzJhNjJhZjMyZTc4ZTBmYjAzODM0MDQ2ZjY3NTQ5MjZhMTEyNjIwYmEwNjgwY2I2MzIwNmE5MTgyMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Q2NmVjYzJhNjJhZjMyZTc4ZTBmYjAzODM0MDQ2ZjY3NTQ5MjZhMTEyNjIwYmEwNjgwY2I2MzIwNmE5MTgyMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDBjY2FmNjU2OWI5MTQ5NThkZWRiNDAwYmRlY2RlNGIwNjBmYzQxZWEzNmI4NjdmODc2OGMwYTQ0N2RmZDFhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjEwNDZkOGZlYjQ5NjJiOGZmODllZWY0NGQzMGM1NjM1MGQzMGRjNDkyNmRkYTIxMjQyZmFiNWFkMzkwY2EzYyJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoAnalysisService.swift#L62-L110",
+          "version": "repo-lines-v1:sha256:c9f5e20edfb7ee5fbcf3ef9ac088bd16cd4b3e4128b595006fa75ba95abb116d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMjkyZjVmYjNlZTZkNGRmZmIyMGZkYTQ5OTBjNGVmOWVhYjY5ZjA1OWRmMGI4NWRmYzU3NjYzNDk2MmIxYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0YTU1MTgzYmNiNDk0YWM0Mjc0NzJhMTdiYzExNjdjOTA5NmY1M2IyOGU3OWFjYzFhN2NiMWZiOWE5M2ZkOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlM2FjYzg1YTVlZDFhZjllYzg2NGVlMWRkNDlmMTk3MDcxMDQ1NmJlYjE4NDQ1M2ZhYmE0MjIxYTVlYjNlNDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1MDY1YTM5YTA5ZDgxNTIyNDI2OGU5OTk0YjgxMmE5NzE2OWMzY2U3YWZiYzg5MjRmZmIxMGQzZTFhYjFiMDUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoCompressionService.swift#L21-L23",
+          "version": "repo-lines-v1:sha256:5f22d3a2e2d17dbb59f7fd06f130695be2b78b6d8efc42b95719c9c4e61cb451:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ3YTE0YTAzMTFjYTU5YWE5Njg2MjI3NDk1MDhiZGY5YjMwMDE2NzgzYjkwZmIwMTdmZjJiZjAxZjg2ZjMwNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGM5ODBkZDJiOThkMTljNTQxYTVlYTk5YWFmMDAwZGJlMGRhMGNmYTA5OTQ5OGFjYWI0MjFlOTVlODFjZjFmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDhiODkxYTc3MGNkYTg3OWZiNTI3YzIwYzU5ZDIxYmE1OTllNTdiMTM2ODY0ZWY2NmY2OWQyMzY0NzFkZjAzOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjc4NmZlM2JmYzBlODY5OGQ4YTRhZWNhZjYxM2NmZDExNWYzZmJkNjVlYjJlZWFjMzA4YWRkMWYxZjQ1MGYwNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a08fd2e8dd6f4c49b802e1826688b607",
+      "statement": "Audio Only extracts the audio track on-device, replaces the recording's audio file, and transcribes it locally; the audio file is not uploaded, and only the resulting transcript text can later reach the text analysis route.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/AudioExtractionService.swift",
+          "version": "repo-file-v1:sha256:994098263a3e083b2112afe4f84cf16e3216c467b6f55200786d78d5c60ac8cb"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L435-L465",
+          "version": "repo-lines-v1:sha256:bc69f62857e577e4c9767506a74ad85326eaaaf478e827d49b10c6fe2f369fce:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNiNDVkMjNjZTljNDc2ZGZjMjhhMjlmODQ4ODc0OTQ4ZDcwMmE2M2EyYTEyN2IyOTI3MTMyZmEyNmJmOGVkZWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MjJjNDJjZDE5YzZkMDNkODA4YzQ1MjcyMDU1MjgyNWI3ZWExYzViNDkxYjIxODUxMWNhYzc0MTVjZjlkOWIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmYmQwMDkzMTRiYzI3MDg0MTY3MzRhMDJhZTVmZjM5YTFlNDhhMDUwYmU5MWY0M2IyZmFhOTIwMDJjNjJiZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxZDFkMGQxNGVjNDIwNjAzYjU4NjY5M2FiNTI2ZTllMjZlODgzYjBkODRjN2U5MWQxZTNhOTI4ZTY2M2NiODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c6acd7ba3d1c4cdca08330e56af3b6a6",
+      "statement": "Transcription stays on-device; the only lesson data sent to the backend is transcript text for text analysis or the 720p compressed video copy for Video Analysis.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/AnalysisService.swift",
+          "version": "repo-file-v1:sha256:03cbf8f6fa525a69abafe005a0f6d97e229c4bed2e98e30b71ee82dbad4cc3e6"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoAnalysisService.swift",
+          "version": "repo-file-v1:sha256:e8be09d4c464689d873b2e9e93cf5c01bab7b61517af96828509c1a9749d36e7"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/AudioExtractionService.swift",
+          "version": "repo-file-v1:sha256:994098263a3e083b2112afe4f84cf16e3216c467b6f55200786d78d5c60ac8cb"
+        }
+      ]
+    },
+    {
+      "id": "claim_80baaf778db24e4988d54c56a6731cd3",
+      "statement": "VideoAnalysisMethod is defined in VideoAnalysisService.swift but not referenced elsewhere; the user-visible choice between Video Analysis and Audio Only is made in VideoAnalysisOptionsView.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoAnalysisService.swift#L4-L8",
+          "version": "repo-lines-v1:sha256:12771061a47e7d47985dbd1c0b1d9d1a2cd540fe3aa34c2443c5704ecd9ce188:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzU4NWVjNDljZmZhOGEzYTJkNzkzZTExN2M4OGM5ZWI1ZmRiNmUxNzdhNjUyMDliMTRjYzRhOWM5NDA2ZWJhMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTFhYmE5OTA3YzI0ZTdkMDc0ZTZiZDBhMTE1OWZjMGMwMmUxNDEzZmFmNmVhZDNhM2QwMTQ4NDM3MGIzMGU5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDkxMWEzNzQ5ZGVhNzljYzA5MTU0YWQ5MWFhZjljZDVhYTVjYTYxN2JiMmM4ZDhjMzAwMThhMGM0MjgzZDc4NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODFkZjNkYjU5YTgyMzU1MTYyMjVhZmMyMGMyMWNjZWVkYWZhZDk2MTM2YTY0ZDQwZjViY2JiNDk2NDA0YjMxZiJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L1116-L1150",
+          "version": "repo-lines-v1:sha256:3dfb034129f1f5e0cdc7244e431d4b2c1ef3f88be69915246588e2626d45b50d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyNTkzY2I4N2M0OGMzYzdjODIyMmFlNmE2NWU2ZDI4OGQxZTg1YjZjYzZhOGMxMTdjYjNhZmQxODE2YzBiN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU1MDMyZTk2NGQwOTMyMzUxZTVkMTg1MjY5MjgxYjE3MWEzYTA5YjA4YjI4NmU2NjFlYTQ3MDMyM2M4MmViNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5ZTc2MzU1Y2YxMTk5NDgwYzNmOTk4MzZiMTQ4NmM4NDFkODkxZmFhZDkwNGM2MDhlMDkzMDIyZDM3NTdhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjExMWU4YjhjYWM2ZDJiYzUxNzBjMzE4OWFmNWU0MDY4MjliNzZiYTM2OTMxOGU4YzYxZDNiZDY3OTAyYTNjYTcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_136d1bfcf90a4830ba940ffe649360df",
+      "statement": "Re-analysis creates a new Recording that shares the original's media file and copies its transcript, segments and pauses, so the original feedback, reflection and chats are kept; the copy is then analyzed.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L290-L333",
+          "version": "repo-lines-v1:sha256:454aeb0abfd40373a23bf1b2315caf3312c8c6c850925b2c321c0f83feedab51:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxZDFkMGQxNGVjNDIwNjAzYjU4NjY5M2FiNTI2ZTllMjZlODgzYjBkODRjN2U5MWQxZTNhOTI4ZTY2M2NiODQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU3MzllZDBkYmEzNzY5MDY0NTAwYjhmOTBmYzExOWVjZDkwODA5OTVmNDg0Yzc5MmRmNzI3MzNjOGYxMmNmODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_334e02d1d871459a93fbc6fae9013cfb",
+      "statement": "Deleting a session removes its audio and video files only after the deletion saves successfully, and removeUnreferencedMedia never removes a file still used by another recording or with an unsafe name.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Recording.swift#L203-L260",
+          "version": "repo-lines-v1:sha256:bd01e0058ca01e5400bd4fa96d5b9ee64513e88c589cdd77039068f510dea131:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MDA1ZmUzN2M5MzIxMWE5OGJmYjg1MjdmMThiNDgwZDk0ZTk0ODMwMDBhNGJmMTJkMzA5NjIxOGNiYWEyMWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNDFjNTVkNzA1YzViNTUwMGRhZjViYzBiZTQ1NzE1MWEyNWExODM5MGUzNjc4NDRmZTBhNDRiYzFkY2ZiOTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ4NDZjYTFmM2RkZDZlNjQ2YjE5YzZiZWE5N2I2ODIyMTc0OWZlNzQ3NjlkMjNhOGE3MTAwNjU2M2ZmNWY1NzAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUxMTQ4MjE4MDE2OTk4OWM5YTM5ZjczOTAyNzZjZWRmN2JjNWIzNmVmNTAyMWI2MDE5MDAzMTkzZDM3MTFmZWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8aa6a9a9992f46b7ab750789152c935a",
+      "statement": "Unit tests cover pause detection and backfill, IdleUnloader residency, interrupted-processing recovery, video response mapping and media cleanup; no equivalent test exists for the text AnalysisService.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLensTests/IdleUnloaderTests.swift",
+          "version": "repo-file-v1:sha256:10a6efa11c4f8ce436ab880793ff667899b646f243e5619108f089836e972a1e"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/InterruptedProcessingTests.swift",
+          "version": "repo-file-v1:sha256:ae8a09002f392a5e55c010b664033bd16749ea4000839af1e92d3a01c4c61389"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/MediaCleanupTests.swift",
+          "version": "repo-file-v1:sha256:3fec3d710b56cf2cff3b051d8b84c7638dca8cb86b7045fe30bf29d48a79a29a"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/PauseDetectionTests.swift",
+          "version": "repo-file-v1:sha256:52a652dd5a092e54a9e4e15e859e3abb43ad4c5fa7093accb12d5a888dab0881"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/VideoAnalysisServiceTests.swift",
+          "version": "repo-file-v1:sha256:dfd2da213086a609ca1a15aa54242f42d52df646d134756887bcd8f4909115b4"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:10:20.767Z"
+  }
+}

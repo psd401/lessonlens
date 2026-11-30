@@ -1,0 +1,222 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:06d97146defa4ea7c7d3aa385d72ca1863c179738646ba39226d033d71b06129",
+  "claims": [
+    {
+      "id": "claim_e9ba9933de7e49ebbef34667d4122839",
+      "statement": "The macOS Settings window is a separate SwiftUI Settings scene in LessonLensApp that shows SettingsView with the shared ModelContainer and service container; it is not part of the main window.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift#L60-L75",
+          "version": "repo-lines-v1:sha256:862c6cad1dcb6ff4d5d8166eff569aa69407b3c78b1cbac4fc66bc8475dad2b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmOTE3N2UzYTcwOWRmMWY2Y2QxZTIxNjRkNTkxYzdmNmNlMDgwYzA3NjE1OTA0ODM1NTE4OThiNDQ1OGNjNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyZDU3MWMwMzE4MGMwZTZkY2U2MWY4ODljMTQ2MGY1MTYyNjU4M2Y4Y2RlMWY5ZjQwMWRhNDA3ZWExYTc5YzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQyN2M2ZWQ0YWU0MTRkOGVjMmFlM2VmYTJkODEzZTZlZTAyMzNkMzkxYmNhYTQ0NmJjYzA4YTgwNzIyMTcwMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjVhMDhlY2Y1NDk0YTZhYmU5M2ViZGIzMzNmOWY4YmJiYWRjNmRmODQ3YjczNTI3YjU2ZmE3NGNhYTc1OTc1MTMifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Settings/SettingsView.swift",
+          "version": "repo-file-v1:sha256:e609c2f559b8133d9f2199576909a4adc434e031b9d4bd56718d0150bf24279b"
+        }
+      ]
+    },
+    {
+      "id": "claim_801abaf717c44c669046b54f4ddcf3fb",
+      "statement": "SettingsView is a four-tab TabView (General, Techniques, Account, About) sized 500x400 that loads its state from SwiftData when it appears.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Settings/SettingsView.swift",
+          "version": "repo-file-v1:sha256:e609c2f559b8133d9f2199576909a4adc434e031b9d4bd56718d0150bf24279b"
+        }
+      ]
+    },
+    {
+      "id": "claim_3321192df5f14ce38dfa9a22bf1f636c",
+      "statement": "Settings preferences are keyed by the signed-in user's email: loadSettings fetches the UserSettings row whose userEmail matches AppState.currentUser, creates a default row when none exists, and returns without loading or saving when no current user is set.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/UserSettings.swift",
+          "version": "repo-file-v1:sha256:4c424695feb8dbc7a18efed3188af2c7933471392a0606fb37cf3450d5afccee"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Settings/SettingsView.swift",
+          "version": "repo-file-v1:sha256:e609c2f559b8133d9f2199576909a4adc434e031b9d4bd56718d0150bf24279b"
+        }
+      ]
+    },
+    {
+      "id": "claim_6aaf7144f66d49bba22f9edfcb3d14c2",
+      "statement": "Every change in the Settings window calls saveSettings(), which copies the window's whole state (showTimestamps, selectedFramework, and the enabled technique set for that framework) into the UserSettings row and calls modelContext.save() on a best-effort basis.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Settings/SettingsView.swift",
+          "version": "repo-file-v1:sha256:e609c2f559b8133d9f2199576909a4adc434e031b9d4bd56718d0150bf24279b"
+        }
+      ]
+    },
+    {
+      "id": "claim_fda0956a92dd44c6818f5593c56e159c",
+      "statement": "Deselect All is not durable: saveSettings stores an empty technique list, but UserSettings.enabledTechniqueIds(for:) treats an empty stored list as unset and returns every technique for the framework, so all techniques are enabled again after the Settings window reloads.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/UserSettings.swift",
+          "version": "repo-file-v1:sha256:4c424695feb8dbc7a18efed3188af2c7933471392a0606fb37cf3450d5afccee"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Settings/SettingsView.swift",
+          "version": "repo-file-v1:sha256:e609c2f559b8133d9f2199576909a4adc434e031b9d4bd56718d0150bf24279b"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb534153e37340ab98b868203600e19c",
+      "statement": "Among the UserSettings fields, only showTimestamps, selectedFrameworkId, the per-framework technique selections and includeRatingsInAnalysis are read by app code; defaultRecordingTitle, autoStartTranscription, autoStartAnalysis and compactFeedbackView are persisted with no reader in LessonLens/, so changing them has no effect.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/UserSettings.swift",
+          "version": "repo-file-v1:sha256:4c424695feb8dbc7a18efed3188af2c7933471392a0606fb37cf3450d5afccee"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/AnalysisConfigurationSheet.swift",
+          "version": "repo-file-v1:sha256:983b67bef7ceb008da94b16228abfb8f695b2a66b52067c930eb74cb02677a92"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift",
+          "version": "repo-file-v1:sha256:6b3d7c259620d5058421c9de4d8a6fc480d0db6532a784cf678b3e801889fac3"
+        }
+      ]
+    },
+    {
+      "id": "claim_00f6aabfb44c4cf28044d6f54a137364",
+      "statement": "UserSettings resolves the enabled techniques for a framework in order: the per-framework stored list when non-empty, then the legacy enabledTechniquesData list for TLAC only, then FrameworkRegistry.defaultEnabledIds; an unknown stored framework raw value falls back to TLAC.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/UserSettings.swift",
+          "version": "repo-file-v1:sha256:4c424695feb8dbc7a18efed3188af2c7933471392a0606fb37cf3450d5afccee"
+        }
+      ]
+    },
+    {
+      "id": "claim_785ef66a6a5247cd886440c50676f3a5",
+      "statement": "How It Works and Terms of Use/Privacy are not separate windows: MainView shows them in the detail pane from sidebar-set flags, with a selected recording taking precedence and selecting a recording clearing both flags.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Views/ContentView.swift#L46-L145",
+          "version": "repo-lines-v1:sha256:efdb3d58cf4476072e9d69f40eb947e0229dcaad9ed39ba7cf001d66b68aac51:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAwLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI4YWMzYWEwYjQ4YjZlZjVlNjU2OTg5YmQzYjUzYzQxNGRhYjI0Zjk3ODRjNDg3MWQ2MjM4ZjE2MjlkYzBiNTczIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJhMDAwMTc2MDc0MWE5NGQwNDU1ZWJiNzkzM2M3YjFjZGJiYmM2ODE4NGE0NjhlOTEyMGJiYjk3YWUwMzU4NmM5IiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI3ZjM4Y2MyMDk3MDI3ZGNjOGZjODQ2NWQ0YTUxNjhmYmUxNzY5NWFkYzgyNDM4ODczOTI0NGJjN2Q1Yzg0M2FmIiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJjMGIyYjMyNGE1ZWI4M2JkNGQ5Y2U0OWY0M2Q5MzIxZWJhNjE3MmIxMmM4MTE2MjkxOWM4YmFlNjEwN2I2ODY2In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_4551703433d04b509d0401486aadb21e",
+      "statement": "The in-app Terms of Use and Privacy Policy is hardcoded Swift text in TermsAndPrivacyView, not loaded from docs/; it shows a 'DRAFT — Pending Legal Review' banner and a 'Last Updated' date and contains 13 numbered sections.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Legal/TermsAndPrivacyView.swift",
+          "version": "repo-file-v1:sha256:03c36b079da4aef95fab78855753773fa3c9c92509f3ad1f091599bbb949e0a3"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9fb0750aa9b4f15904aac93bbbe3a5c",
+      "statement": "The in-app Terms text (section 5.2) says a failed video deletion is backstopped within about two days, while scripts/setup.sh creates the video bucket with a lifecycle rule that deletes objects at age 1 day; the two must be reconciled through legal review rather than by editing only one side.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Legal/TermsAndPrivacyView.swift",
+          "version": "repo-file-v1:sha256:03c36b079da4aef95fab78855753773fa3c9c92509f3ad1f091599bbb949e0a3"
+        },
+        {
+          "resource": "repo://scripts/setup.sh#L256-L262",
+          "version": "repo-lines-v1:sha256:c364e16b9a02ca2f58bf4861ec1ea20503f9f96e09c56f9a1067187c11d3598b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjkzMmYyY2QxNTVlMjY5NDU2YjNjNjE3NWIzZTgxZjEyZTNjZWNlNGE0YmM4OGE4YTU4ZGFhYTkxZGY5YWZjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTRmZGE2ZDhiYTJhZDg3NzRjYzM0ZjdjNzZkZjA2NzgxMWIyOWI3YmUxNWU2YmMzNWI0NjgyNmE3NTcxYTQxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODE1MTE4NWM1ZTZmNTI2OTc0MDM5MTI0ZDdkYmFlNWU2MWM1OWJkOWM0OTRkZDI2MzEyYzVmMmJmMjE2MTI3YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_00a935ba71994239956b4bddffb67583",
+      "statement": "The draft policy docs/TERMS_AND_PRIVACY_DRAFT.md says video is uploaded to Google's Gemini Files API, which differs from the shipped path described in the in-app Terms (a temporary Google Cloud Storage bucket analyzed on Vertex AI), so the draft is flagged for legal review rather than used as the source of the in-app copy.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Legal/TermsAndPrivacyView.swift",
+          "version": "repo-file-v1:sha256:03c36b079da4aef95fab78855753773fa3c9c92509f3ad1f091599bbb949e0a3"
+        },
+        {
+          "resource": "repo://docs/TERMS_AND_PRIVACY_DRAFT.md#L60-L90",
+          "version": "repo-lines-v1:sha256:33370a12c3cdc99a3f39cf7ff40361863b10f02eb8e597395081c8f809e8227f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyODY3ZThmMmFlNjEwMzYzNmExMGM5ODhkNDQzYzFlYzUyMDYzYTRkZWJjMGZmNzI5MjUxNzU4NjhjNjQ0OWUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVjZDE0NGMyMjllMzMzNTQwOTBhZDRiZDY0NTQyZjczM2U4YWRkMDczZTU4NDQ2YWQzZjQyYjM0NjhlNjkwZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3YzYyYjkzM2RlOWM4OTc0NmU1NTc3N2JlMDhjODQ1OWI0NGIxNjUzN2E3MDZlNzM1ZDhlY2I1ZmYzNzhmZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_95b13446f7dd4548be1eb9f0cc372dbb",
+      "statement": "Terms section 11 states that local data is stored within the application's sandboxed storage, but the Release entitlements omit the app-sandbox key so Release builds run unsandboxed, while the Debug entitlements enable the sandbox; the Terms sentence is legal copy that needs review, not a code-only fix.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Legal/TermsAndPrivacyView.swift",
+          "version": "repo-file-v1:sha256:03c36b079da4aef95fab78855753773fa3c9c92509f3ad1f091599bbb949e0a3"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Resources/LessonLens-Release.entitlements",
+          "version": "repo-file-v1:sha256:ef96a3f09d6e573b31cb45570907b6a877734ed7955bfbd5c9c162e0654e1564"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Resources/LessonLens.entitlements",
+          "version": "repo-file-v1:sha256:a17207022cc3c61b4115c15315585fabc614434a63a5732572baea5c194fa6a1"
+        }
+      ]
+    },
+    {
+      "id": "claim_30b297a3b9524bc780a8e2aacdbc251d",
+      "statement": "How It Works states that audio is transcribed on-device and never uploaded, that video is sent to Google for analysis and deleted afterward, and that LessonLens is voluntary and not an evaluation tool; these statements mirror the Terms text and must change together with the pipeline.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/HowItWorks/HowItWorksView.swift",
+          "version": "repo-file-v1:sha256:982a219b884c4b381223a19e0aca5d233633eb9c220351bd20eec72b94e1273d"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Legal/TermsAndPrivacyView.swift",
+          "version": "repo-file-v1:sha256:03c36b079da4aef95fab78855753773fa3c9c92509f3ad1f091599bbb949e0a3"
+        }
+      ]
+    },
+    {
+      "id": "claim_054407a423cc4c4d8306f95151669f94",
+      "statement": "'Remove Unused Files…' is the only destructive Settings control: it refuses to run when PersistentStore.hasOtherStore reports a set-aside or legacy store or the folder cannot be listed, lists files confirmed unused, re-checks them before removal, and removes only files still unused after the confirmation dialog.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift#L180-L210",
+          "version": "repo-lines-v1:sha256:a23938746a8e154c2cd2ba9032a0e49278bc420400cc17794bd0f042657637de:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQzNmE4YmU3OGQ1N2NjN2M2YWJkMjgwZDFjNTUzMTliNWExNjM3NjU0ZWQ4NzUxMzRjYzg5MzQzYmRlMmY1MWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZWMzMTc2YTA5NjI2NWJlODNmYjkyMTVhYjQ1ODA2MGQ0YWM1NWI3MDczMDMzZDZjMDg3NDRkZGNkOTYzNWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhZjVmYjIzZGMxY2ExNDYyMmJhMzY2MTNmMTE3MmYzNDFlZDBlZWNiYmU2YzY4NGIwYjhiODU0YjQ5MWQ5YWUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Recording.swift",
+          "version": "repo-file-v1:sha256:a67c188b6f1bbf4704d6e910187136176d958dc3d3da1bdb2820f17e35c90109"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Settings/SettingsView.swift",
+          "version": "repo-file-v1:sha256:e609c2f559b8133d9f2199576909a4adc434e031b9d4bd56718d0150bf24279b"
+        }
+      ]
+    },
+    {
+      "id": "claim_5c0c63993d4146c1bbf4a80dc827fad1",
+      "statement": "The Settings 'Open Recordings Folder' button opens the Recordings subfolder of com.peninsula.lessonlens under Application Support, while the General tab label displays the parent folder path, so the two must be kept consistent if the storage location changes.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Settings/SettingsView.swift",
+          "version": "repo-file-v1:sha256:e609c2f559b8133d9f2199576909a4adc434e031b9d4bd56718d0150bf24279b"
+        }
+      ]
+    },
+    {
+      "id": "claim_74a8b0eae7714d3cbd8755e1deaea9e0",
+      "statement": "There are no focused unit tests for the Settings, How It Works, Terms views or UserSettings; the only focused coverage for these surfaces is MediaCleanupTests for the unused-file cleanup helpers, so a build is the minimal validation for copy and preference changes.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Settings/SettingsView.swift",
+          "version": "repo-file-v1:sha256:e609c2f559b8133d9f2199576909a4adc434e031b9d4bd56718d0150bf24279b"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/MediaCleanupTests.swift",
+          "version": "repo-file-v1:sha256:3fec3d710b56cf2cff3b051d8b84c7638dca8cb86b7045fe30bf29d48a79a29a"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:10:20.767Z"
+  }
+}

@@ -21,6 +21,39 @@ openwiki:
     - Only showTimestamps, selectedFrameworkId, per-framework technique selections and includeRatingsInAnalysis are read by app code; the other UserSettings fields are persisted but have no readers.
   validation_commands:
     - xcodebuild -project LessonLens/LessonLens.xcodeproj -scheme LessonLens -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:10:20.767Z
+sources:
+  - id: openwiki-source-33a86ef0cc98ee39aa8f569e
+    resource: repo://docs/TERMS_AND_PRIVACY_DRAFT.md
+  - id: openwiki-source-ce8b802c681005a324285eba
+    resource: repo://LessonLens/LessonLens/App/LessonLensApp.swift
+  - id: openwiki-source-507c26208f6fdb56922e580a
+    resource: repo://LessonLens/LessonLens/Core/Models/Recording.swift
+  - id: openwiki-source-58aeaf97552d46d4d3d71892
+    resource: repo://LessonLens/LessonLens/Core/Models/UserSettings.swift
+  - id: openwiki-source-efccee545cbdbcdaaff95b52
+    resource: repo://LessonLens/LessonLens/Core/Views/ContentView.swift
+  - id: openwiki-source-408eb064cd506d5962f16045
+    resource: repo://LessonLens/LessonLens/Features/Analysis/AnalysisConfigurationSheet.swift
+  - id: openwiki-source-a38221807b4cd985a78d50c4
+    resource: repo://LessonLens/LessonLens/Features/HowItWorks/HowItWorksView.swift
+  - id: openwiki-source-35b931922426bb9666739ed8
+    resource: repo://LessonLens/LessonLens/Features/Legal/TermsAndPrivacyView.swift
+  - id: openwiki-source-eb5e472ac00cdf98f93e270d
+    resource: repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift
+  - id: openwiki-source-76a285fb541eb8d7547ecc88
+    resource: repo://LessonLens/LessonLens/Features/Settings/SettingsView.swift
+  - id: openwiki-source-50e5f76413c27d6013f75ec6
+    resource: repo://LessonLens/LessonLens/Resources/LessonLens-Release.entitlements
+  - id: openwiki-source-b858e46076e2fdba89db310e
+    resource: repo://LessonLens/LessonLens/Resources/LessonLens.entitlements
+  - id: openwiki-source-24b3b235f3e56d8b14f5ed3e
+    resource: repo://LessonLens/LessonLensTests/MediaCleanupTests.swift
+  - id: openwiki-source-065a385f7d3d5b82b1dcf653
+    resource: repo://scripts/setup.sh
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
 ---
 
 # Settings, How It Works and Terms/Privacy views
@@ -61,6 +94,7 @@ flowchart TD
 
 The General tab's storage label reads `~/Library/Application Support/com.peninsula.lessonlens/`, but the "Open Recordings Folder" button opens the `Recordings` subfolder of that directory. Keep the two in step if the storage location changes.
 
+<!-- openwiki: broken internal link [persistent-store.md#other-stores-and-unused-file-cleanup] heading anchor "other-stores-and-unused-file-cleanup" does not exist in "persistent-store.md". Fix the href or restore the target, then delete this comment. -->
 "Remove Unused Files…" is the only destructive control in Settings. It is implemented in `GeneralSettingsTab.findUnusedFiles` and `removeUnusedFiles` on top of `Recording.unusedMediaFiles` and `Recording.removeUnreferencedMedia`, and it refuses to run while `PersistentStore.hasOtherStore` reports a set-aside or legacy store. The rules, guards and tests are in [lesson workflow](lesson-workflow.md#unused-file-cleanup-settings) and [persistent store](persistent-store.md#other-stores-and-unused-file-cleanup).
 
 ### How a change is saved
@@ -98,7 +132,7 @@ Section 4 and section 5 describe what the app sends and stores, so they must mat
 - **Deselect All is not durable.** `saveSettings()` stores `[]`, but `enabledTechniqueIds(for:)` treats an empty stored list as "unset" and returns every technique for the framework. After the Settings window reloads, all techniques are enabled again. Fix this in `UserSettings` if empty selections must be respected.
 - **No current user, no settings.** `loadSettings()` returns early when `appState.currentUser` is nil, so Settings edits made in that state are not saved.
 - **Settings is a second `ModelContainer` consumer.** It shares the same schema as the main window (`LessonLensApp`); a schema change must update both.
-- **Terms section 11 does not match the build.** `TermsAndPrivacyView` says local data is stored "within the application's sandboxed storage", but Release builds are deliberately unsandboxed and the store lives in the shared Application Support folder ([persistent store](persistent-store.md), [deployment and release](../operations/deployment-and-release.md)). Do not "fix" the sentence in code alone; it is legal copy that needs review.
+- **Terms section 11 does not match the build.** `TermsAndPrivacyView` says local data is stored "within the application's sandboxed storage", but Release builds are deliberately unsandboxed (`LessonLens/LessonLens/Resources/LessonLens-Release.entitlements` declares only the audio-input entitlement, while the Debug `LessonLens.entitlements` enables the app sandbox) and the store lives in the shared Application Support folder ([persistent store](persistent-store.md), [deployment and release](../operations/deployment-and-release.md)). Do not "fix" the sentence in code alone; it is legal copy that needs review.
 - **Terms retention wording does not match the bucket rule.** The in-app Terms text (Section 5.2 video paragraph) says a failed deletion is backstopped "within about two days". `scripts/setup.sh` creates the upload bucket with a 1-day `Delete` lifecycle rule ([video analysis pipeline](../backend/video-analysis-pipeline.md)). Confirm the intended retention with legal review before changing either side; do not edit the Swift copy to match the script alone.
 - **The Terms draft is stale on video.** `docs/TERMS_AND_PRIVACY_DRAFT.md` says video is uploaded to Google's Gemini Files API. The shipped path sends video to a temporary Google Cloud Storage bucket that the backend analyzes on Vertex AI and then deletes ([video analysis pipeline](../backend/video-analysis-pipeline.md)); the in-app `TermsAndPrivacyView` already names Google Cloud Storage. Flag the draft for legal review rather than editing the Swift text to match it.
 

@@ -1,0 +1,254 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6cdaa13b68e1a029b298aa7bb8b3f1f213e63a19b52d818e2de8aece7878367a",
+  "claims": [
+    {
+      "id": "claim_cac3a1a4deb6491ea5e553c92c2d4f17",
+      "statement": "LessonLensApp builds a single shared SwiftData ModelContainer for nine model types (Recording, Transcript, Analysis, TechniqueEvaluation, Technique, UserSettings, Reflection, ChatSession, ChatMessage). Under XCTest it uses an in-memory store so tests never touch the teacher's real store; otherwise it opens the store through PersistentStore.openContainer.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift#L9-L37",
+          "version": "repo-lines-v1:sha256:23df71651d2de5988737fadef1645d42201fcc19eaa5ed730304570495998b3d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjN2IwOWE4YTlmNWViOWMxOTMyMDBhNjBjYmZkZTViZGY3M2VmNGQ4ZGM0OTZmZjUyZmI1ZjZlYzc2ZDg1OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwMGIyZTg2YjQ1ZTA4ZDkwNWEyM2IyOTgxNzI5ZGFiYmUxYzZmZTk0YWEyMmNmMGI2NGVjN2E3OWI2MWU4YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNiZmIzYmQ2YmM4OTQ3YmMyY2E4MTJlOWJmMWI1ZWEwNzUwMDM0OTQ0OWRlMWQzMzE3ZDVjNDkwNWUxZDMwYWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba0d42ac094643088d85c4dcb4e33367",
+      "statement": "ServiceContainer.shared is a @MainActor @Observable singleton that loads one AppConfiguration and constructs all eleven services (auth, recording, audio/video import, transcription, analysis, video analysis, audio extraction, technique, export, chat) with it; views reach these through the serviceContainer environment key.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/ServiceContainer.swift#L5-L47",
+          "version": "repo-lines-v1:sha256:ba119193bde69245bb49d4c5b0676691fe5c2101377e3100f9737db3fd2373a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NzUxNDBlMjZlOWM1YTE3MTFkNjQ0NWExOGI3ZjRhZTIwMjJmOTkzZWY2Mjg0MDc1NTQzMDFiOTZlMGRjMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2YmQ5NjA2ZGY2MWM1MjEzZGY5ZmJmZjQ0YmQ5MzNmNWRiMTA5MjNlMzM0ZGYyZjMxNGQ2M2RlNGZlYTdhMjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY4YzI4Y2E2YmM0YzYxM2Q3NTlhMTMwNDhmMWQzZGIzMDkzMDg1ZDc4YzY3OTczNGYxMzU3Yjg2MGQwNjA1NTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmM2Q3NjJmZTM5MjExYTAwMTAxNDMyYWNiMTc4NGNiM2FiMjI2ZDhhYTkwYWI0ZDJlNmY5MTUxMmFjNTRmODYifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/App/ServiceContainer.swift#L78-L85",
+          "version": "repo-lines-v1:sha256:a38e4376b772186c0e1c7552546b7b1d23673d73eca3a044a8ebe11e5998fb80:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzQwODMwNjBiYzliZDFlZDdhMTliMDQxMzAzODA1ODI5NGE5MDcyNGNjMmZjM2Y5M2IyYjVjYzVkNjUzZDUxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGM3MTNlMzE3NzhhODc1NGY2MWQzZDI3Njc4MWMwYjg3YzJmMWIxZTFjODNiZGMxYzRjNGZjOGY1MzA4NTljYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_26311a87f79b4f06ab4e5779c37c7f26",
+      "statement": "AppConfiguration.load reads LLBackendHost, LLGoogleClientIDPrefix and LLAllowedDomain from Info.plist, substitutes backend-not-configured.invalid when the host is empty, hard-codes the 5-to-90-minute recording bounds and the openai_whisper-large-v3 model, and enables bundled-model development use only when DEV_USE_BUNDLED_MODEL=1.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/ServiceContainer.swift#L51-L76",
+          "version": "repo-lines-v1:sha256:e4b7605813b783b8d68fd1713065f8f2575bdb54b89ac155c363c37fb4e8c9ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4YzJiOWJmMTljYzMwY2MxZTk5NTc5OGNhYWY2ZWFjMTA4ODE3MmJkMWIzYWQzOWI4YWViMzYyZWZlOWE1Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmM2Q3NjJmZTM5MjExYTAwMTAxNDMyYWNiMTc4NGNiM2FiMjI2ZDhhYTkwYWI0ZDJlNmY5MTUxMmFjNTRmODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2Mzc1MGU1ZjExY2U5MWY5MDk0MGZiYjU2ODk3NjRjYTEzYjFkNTc1NGIxZmIyNDdhZDZmYWMwYzU1OWRlOTkifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Resources/Info.plist",
+          "version": "repo-file-v1:sha256:8b292324c74051f05746b84b97bc84ad2c6e8426305d403f4f67e6ff48ee81d9"
+        }
+      ]
+    },
+    {
+      "id": "claim_96eec3c57d03456f96ab96032fae8602",
+      "statement": "AppState restores the session from the Keychain on init. An expired access token sets isAuthenticated to false but keeps the stored session in the Keychain so that a later refresh can be attempted, rather than deleting it.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/AppState.swift#L23-L40",
+          "version": "repo-lines-v1:sha256:a12ccb757966020867ab04aef8e0d1df6ebb7bb23d4f3a984291a0515800971d:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4MWIyMWUyZjcxNmQ2MWU5YmQ2NDQyYjhjNGZlNTEzZmMyNDNjNWM2ZDk5MGJlYmZmZDk0Njg1ZjU5YzE1NDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg4NzE5NTQ5NTg0NmMwOWIzY2FkMDdmMDFhN2UzYjVlNzUxYjM0MWNiZGMwNmI4NmNkMjlhNjRlYmY5NjI3YTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEzOWRkY2RlOTIwYTM1YjkyODA4ZTgwN2EzYTBhZWZlMjRkNzEzZTk1NzgxYWRmZDIxMDdlZWNhNmY5ZjFjNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3N2EzNzAyZDA2NmEyMWRmYzk3NjY5YWVmODI5YWU1N2NkNDI5MTc3NzQ0NGZmZGM2ZjQyNDIwOTk1ZTBiNmMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aefaae1887a74290a67a304d84f6e92b",
+      "statement": "ContentView gates the UI on AppState.isAuthenticated, showing MainView when signed in and LoginView otherwise. Its onAppear initializes the technique catalogue in the database and migrates incomplete technique names from older analyses.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Views/ContentView.swift#L1-L31",
+          "version": "repo-lines-v1:sha256:d0087ffb452ee4ae8ab012e3b519bcc20362624be933bf38d21c84ccd32f25a5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllOGJhZjNlY2NhZThiYWEzMmU4NmU0MGY5MjFkMjZhMTMwYmE3NGMyM2YwMjE5YTdkMjZlZGY3N2MyZDVhYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYzhkYzI4N2UxODJmYjQ1Yzk1NWJkNjhiN2YyYWU4NmYyMTdiZjFiN2MzNTkzOWUzNTUwOTVlM2I5NDUxOTgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6e31a42750d74c85b486b044e75046a9",
+      "statement": "Launch-time repairs run in LessonLensApp.init in a fixed order: pause backfill for old transcripts, then Recording.resetInterruptedProcessing, then Recording.finalizeInterruptedRecordings.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift#L39-L43",
+          "version": "repo-lines-v1:sha256:14687eb2259191814566295b56dae5544d2ffddade0f777978f2c295f0b9bff5:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWE5MjgyZmEzZGNkOWRjNTVlOWEwZjBiOTU1ZTVhYTA4ODFlOTFjNWViM2NlYTRmNTNlM2E0YTY2MzE2NjQ4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmViYzg5MGE3ZGQ2MjcxOTRiMzk3NGYyZGY2MTlhNTY5ZmYxZGYwYTg3MGI2ODYwYjYzZTcyNWM2MzI5YTVlNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWFjNmQ5MWY4ODAxNmY2OTg0MjQ0OGNmYmRmMjFiMzFhZGIwNWM2MGE3ODc4MDgzMTRjMzJlOTY4ZGQ5MzIwMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f090b48194be4ed8b73dc47ba3b512f5",
+      "statement": "Recording.resetInterruptedProcessing moves a recording left in uploading, transcribing or analyzing back to its last finished step: complete if it has an analysis, transcribed if it has a transcript, otherwise recorded. Settled recordings are left untouched.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Recording.swift",
+          "version": "repo-file-v1:sha256:a67c188b6f1bbf4704d6e910187136176d958dc3d3da1bdb2820f17e35c90109"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/InterruptedProcessingTests.swift#L28-L53",
+          "version": "repo-lines-v1:sha256:ce7d13f847ad738678b8732329c180ad2382beeda69f8179f44c0892b255362a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIwYzExYjA2Mzk1OTc5ZWMwNGQzY2VkMTVmYWZlMmM4YTAwYzMzYWRkYzYxZWJmYjAzZDQ1MTI4ZDA2YWM2MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_35d75a23dcd9479f80ba753cfe4a9baa",
+      "statement": "Recording.finalizeInterruptedRecordings settles recordings left at status recording: when the audio file exists the recording becomes recorded with the file's duration (0 if unreadable), and when the audio file is missing the recording row is deleted. No audio file is removed by this repair.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Recording.swift",
+          "version": "repo-file-v1:sha256:a67c188b6f1bbf4704d6e910187136176d958dc3d3da1bdb2820f17e35c90109"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/InterruptedRecordingTests.swift",
+          "version": "repo-file-v1:sha256:7c03b6ab39e710520e45e1326b16adf5e474c0b01409e374929e3b038fe7f5af"
+        }
+      ]
+    },
+    {
+      "id": "claim_c5c94cb48adb461985c3bf7828ef3f42",
+      "statement": "PersistentStore moves a LessonLens default.store into the app's store location on first launch, only when the file is verified as a LessonLens store, and it never deletes another app's store.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift#L78-L140",
+          "version": "repo-lines-v1:sha256:33ec605ec5ed39d8e9fd22dea44915fc192e92876aa44f0d9d14ee9cb5776da5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkYjYxYTY2ZDExZDgyZDkzY2QzZTE5YzBmNjE0MjA3NjVhZmYwZjkyMWY1M2M2NmI4ODRhOWI4NzZhMGM1MDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMTZkNmU3MjFhNjVmNjBlODhmYjk1YmYwZjlkYTZiNjFhYTIwNjg3ZjY1MmIzNWY5YmRiMDM0YzlhZWFhZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMxYjE5OGRkMGRkYTU0YzdmMWNjNmRkMjBlNTNkODliMzliNDE1YzY3YzA0NDI3NjI2ZjAzNzcxNjFiYTQ1NzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA3YWQzYjNiOTI5NTg3MDFhYmYyODlmMDA5ZDcxYmM5ODMwNmQ3YjEzNzAwYjI2MDdiNzc0NTM2NzQyNTVmNWUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/PersistentStoreTests.swift",
+          "version": "repo-file-v1:sha256:ca401e35e95f4ed45ff659608638558367d18d2178ab94da90725c4089873a1c"
+        }
+      ]
+    },
+    {
+      "id": "claim_506289ab2fac43b6ad0e01da86f91f1a",
+      "statement": "If the store cannot be opened, PersistentStore renames the store files to a timestamped LessonLens-backup-*.store file and opens an empty store, returning a storeSetAside issue for the teacher. If that rename itself fails, the app stops with a fatal error rather than run on a temporary store, so no teacher data is deleted.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift#L140-L190",
+          "version": "repo-lines-v1:sha256:b071495e8d3d1211bda7c7e802d8abefef64817455f2b05a8ba8ea5ed5d6e508:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyMTZkNmU3MjFhNjVmNjBlODhmYjk1YmYwZjlkYTZiNjFhYTIwNjg3ZjY1MmIzNWY5YmRiMDM0YzlhZWFhZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkZjcyOTNmYjA1MDZkY2ZiYjk4MzA5ZGJkOTAxYjEzODlmM2ZiNjU5ZGQyYTg4MzEyMTkxYTcyMWZmOTk1ZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzZTg2ODA3YzU5NjFmMzM3YzJjZjE3Yjc2ZGZjNzY3MjBlNWJhZGIyZjlmYTg0MzQyYjcwOTBiMTRlNDc0NDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdhYTg2ZGYxYWJlNTI1YmM0ZTBlZjEzNWE4OGY5MTRmMDdkMjJiNjA3YTMwZTJmN2IyZTA4ZDRkZjM0YzRlZGIifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift#L28-L35",
+          "version": "repo-lines-v1:sha256:12130edd9b069d25facace82282826e8f68ccf8f8cf6c6e9389c6d45d3cb208b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmNlMmRjZjZhZmQ3ODYzNGEyMWVjMWMxZGEwNWM0NDVkYzM5YWE1MGY5N2IzZGQ2ODg4NjEyMDMxN2UxZjc4NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDM0ZjczYTcyYTlmNWZkNzE1MzdiYzlkYzIxMGFiYWI4MmE0Zjg0YWNmMzg2MGJhYjlhNWVlYWYwZTFlYjUzMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmViYzg5MGE3ZGQ2MjcxOTRiMzk3NGYyZGY2MTlhNTY5ZmYxZGYwYTg3MGI2ODYwYjYzZTcyNWM2MzI5YTVlNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4990453015a0435e85a2e76c7acf45ca",
+      "statement": "The LessonLensTests unit-test bundle is hosted by the LessonLens app (TEST_HOST and BUNDLE_LOADER point at the app executable), and the shared LessonLens scheme's TestAction runs the LessonLensTests testable.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L514-L560",
+          "version": "repo-lines-v1:sha256:6948d357b7b6ab784af88d3a072597c7477ef37bd95deb44f20b1a632280c9d8:eyJzZWxlY3RlZExpbmVDb3VudCI6NDcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlZjFiZTMyODgzY2VlM2M4NGQ0NzZmZWNlNTMwYmJhOTBhMGIzNzNiNTE1MjkzOTY1OGQwODE5OGI4YjM1OWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhMzcxNmY2ZDJiYzhlNjIxMDBlNjhjMTEyNjk0NzJiMmE1ZGVhNTM0YTFiZDk2NmQ5NmUzNmQzN2JmNzg4MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1NmMyNTQzNDI5ZTI3ZmQxMDcxMThmYTY0N2Y4OTE0YmJkZDJmNzBhYWI1ZDk1OTI2YjRkNjA0NTE1ZDVjZjYifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L898-L935",
+          "version": "repo-lines-v1:sha256:20a545ca148e8d262f8a5689d85f1ec2aace1a4f12323efe4b3d31ffb862c613:eyJzZWxlY3RlZExpbmVDb3VudCI6MzgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjODU0OTQwYzE5ZmIxMDA2YTE3NmQxYTQwMmY3MWQyNGE4ZDUwZWRmMDlkMzY1NDIxNmFiYjhjZWNmZWQ1ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNTFhODdlZDQwN2NkMThjMDZhYTc3ZGJlMmIwZWVhYmE5YTQxNGE5NGI3YmJkMTJkNDNiZDQ4MWFmZWY2NDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFjYmNhMjU3NjVjNmQ2MjdhMDdmMmU1ZjM3NjdmM2RkYjQyNjU0NzI4MDE3NTY2MzJlZjYwNzM1MjFkZTc4MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkYmUxMjNjYmNmOTY1MjkzMjM1NWJjZmIyNTU0MjZiYjM1NGEyZGYzYTFiZWYxOTNkMjY0NzNlY2QwMDU5MjUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/xcshareddata/xcschemes/LessonLens.xcscheme",
+          "version": "repo-file-v1:sha256:6278bbbdf0b1aa6605588eb4ede0ca966ead6aa5c7d6c48002782b72ad7b4d6a"
+        }
+      ]
+    },
+    {
+      "id": "claim_5e4dc1e19ef940699a3ee0a12b61f4f2",
+      "statement": "The Xcode project, not the legacy Package.swift, drives the build. The app and test targets are native Xcode targets, and WhisperKit is linked as a package product of the LessonLens target.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L514-L540",
+          "version": "repo-lines-v1:sha256:8f0e7709bd5788f280c32fdcb6ba56c2eb92b5de1a12b9ea43a04367aaed2052:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlZjFiZTMyODgzY2VlM2M4NGQ0NzZmZWNlNTMwYmJhOTBhMGIzNzNiNTE1MjkzOTY1OGQwODE5OGI4YjM1OWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyMmM1MTdlNjM1MTk3NjBiMGM0ZTRjYTcxM2JlZTJlMzAxYTQzOTA3YjhhZTU1NDg0ODkxYzQ4ZDA5M2MwNjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhMzcxNmY2ZDJiYzhlNjIxMDBlNjhjMTEyNjk0NzJiMmE1ZGVhNTM0YTFiZDk2NmQ5NmUzNmQzN2JmNzg4MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFiOGFiOGQzYjBmZWQyOTNhYTM0ZjkzMzAwODAyM2U0YTk3ZThhMTM4ZmVkOTdlNDRkNzU5MDg2OTc3NGMxNWEifQ"
+        },
+        {
+          "resource": "repo://LessonLens/Package.swift",
+          "version": "repo-file-v1:sha256:622926c55a3090e31c56efd9378ea0887f8fc4958c3f49b25f592b55a5a3a80b"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a7c5242eedb427f8d406a725cd4c677",
+      "statement": "Recording stores audioFilePath and videoFilePath as bare file names relative to ~/Library/Application Support/com.peninsula.lessonlens/Recordings; absoluteAudioPath and absoluteVideoPath resolve them.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Recording.swift",
+          "version": "repo-file-v1:sha256:a67c188b6f1bbf4704d6e910187136176d958dc3d3da1bdb2820f17e35c90109"
+        }
+      ]
+    },
+    {
+      "id": "claim_e3a23085bd73410d8b5ce278fd4d118a",
+      "statement": "Deleting a Recording cascades to its Transcript, Analysis, Reflection and ChatSession relations; Analysis cascades to its TechniqueEvaluation rows and ChatSession cascades to its ChatMessage rows.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Analysis.swift",
+          "version": "repo-file-v1:sha256:ffa5f40345330f9dc0d6c1af49a9059b1789b12cb4eda506838a6dc83baa7e7d"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/ChatSession.swift",
+          "version": "repo-file-v1:sha256:beebd6086d2665899060b12ffbb85a8797c334a474cef61917664b3da8641cc8"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Recording.swift#L25-L40",
+          "version": "repo-lines-v1:sha256:2bff16f0d078f1b785b1e43246a0e34b3c789acf3cf25a84d57810310946af83:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI4YjlmNTMwNjgyNTFiOTk0ZjI1Y2UzOThjNGU4ZWVmMjdiODc1YzM2MDFkMDk3MDdmZDcyMGY4MjAyMTJlYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImEyNjE4YjkyZDlkM2ExMTkwOTVjNjk2NTNiZmQwYTg5NDg2ZWI2NGYxMDBlZDM2OTJlMzJkYzE0YTE4NmYzYzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhkNjk5ZWU3ZGY2MTFhYzM4ZGI4Y2M3ZDk3YjYyMDE2ZTM5MmJjNzQ4NzQyOWM2YjUxNDVhNjRjMTNmYWRmNGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_790bce09913a46edb4c199393d221c20",
+      "statement": "Array-valued model fields such as TechniqueEvaluation evidence and suggestions are stored as Data (for example evidenceData and suggestionsData) with computed [String] accessors, and a new @Model type must be added to the schema list in LessonLensApp.sharedModelContainer.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift#L9-L20",
+          "version": "repo-lines-v1:sha256:70c4921b8328d9838eba4923155eef41053c1a1a6c1820508074b461ff9bffb2:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdjN2IwOWE4YTlmNWViOWMxOTMyMDBhNjBjYmZkZTViZGY3M2VmNGQ4ZGM0OTZmZjUyZmI1ZjZlYzc2ZDg1OGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyNzZjMWQxZjk3ODVlNTU2MGQwYmI1Zjc5YzJlOTc5OTk3YjcwY2RlZDFmM2I2OGVlYjBjZDE5MTBhZTIyN2EiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwMGIyZTg2YjQ1ZTA4ZDkwNWEyM2IyOTgxNzI5ZGFiYmUxYzZmZTk0YWEyMmNmMGI2NGVjN2E3OWI2MWU4YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhmN2FkZGFlMmY2YjExODEzYzc0N2E2Yjc3NWE5YTkwYmYzZjNkNjE4MTEyNzkzOTU2NTYwMTRiYTQzMWYwYjQifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/TechniqueEvaluation.swift#L1-L40",
+          "version": "repo-lines-v1:sha256:d6d36143b4a8f7cd02242f1a8662ad426eedce6080aef23cab0b227f2dc7eb06:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0ZDRlZGJhZDU4OGEyNGJhM2NjNDk1N2FhYTBkNDMzZjYxMTYyNzJhZGY4ZmQ0NmQxNWI2NDM0YzZmYWE1ZGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4d0a097645a54831ac8d6e81ce03dd40",
+      "statement": "Release entitlements omit the app sandbox key, so release builds run unsandboxed to keep existing data in Application Support visible, while the Debug entitlements enable com.apple.security.app-sandbox.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L836-L880",
+          "version": "repo-lines-v1:sha256:37f6e28ae3b972015f98389b17b1ac7d0aeae6c28267963203320ea578ab4a03:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjODU0OTQwYzE5ZmIxMDA2YTE3NmQxYTQwMmY3MWQyNGE4ZDUwZWRmMDlkMzY1NDIxNmFiYjhjZWNmZWQ1ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NzNhZDRiMGRmY2MzYzM5MjY0MWUyYTI3NDU4NDZmZDY3M2FjMmJlNGQ0OWNmZmM2ODI1MDY0ZGNkZTljZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlZjkzMDUwNmY5ODBmMjBkOGUxNDIyNzU2NjczZDc0Y2I3Y2Y0OTI1ZjE0YmJmMTIwNmRjZmNiNGQwNDZjM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyOTVhYjk5OWQzOTE4NGE3Yjk5ZjY3ZDgyZGZmMzI2ZGM3YjFlZDRkNDYxNGRkNGQ1MDk0NDEzNzRmMWUxZGMifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Resources/LessonLens-Release.entitlements",
+          "version": "repo-file-v1:sha256:ef96a3f09d6e573b31cb45570907b6a877734ed7955bfbd5c9c162e0654e1564"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Resources/LessonLens.entitlements",
+          "version": "repo-file-v1:sha256:a17207022cc3c61b4115c15315585fabc614434a63a5732572baea5c194fa6a1"
+        }
+      ]
+    },
+    {
+      "id": "claim_b58bf1892c0644cc8d225b74c4aadcf3",
+      "statement": "PSDTheme.ratingColor maps the 1-to-5 rating scale to a palette (red, orange, Driftwood, Meadow, Whulge) and ratingNeedsBorder is true only for level 3, which needs a border to stay visible on the page background.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Theme/PSDTheme.swift#L72-L89",
+          "version": "repo-lines-v1:sha256:190be95ee0593f70be2a4098e9d507db8d54f83c3dfc2623bd2363335ebd8427:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyOWQzMjkyNzQ3YzRlMDM2OTlhOTg5YzNkZmU0MDhkZDVmZDk4M2RhMzBhOWYzZmUyMjQ1NzE4ZjRkYWI4NDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM0MjM0MTdhYWYwYWQxYWRjZjNiNTExMWQ5ZDQ0MWYyOTI0NjY4YWY0OTg0OGVlMTdjMmZhNDM4MmFhMTY2N2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac05dfffbfd84828b7614af6fd099c5b",
+      "statement": "PSDFonts.registerFonts registers the bundled Josefin fonts; a font that fails to register is logged rather than treated as fatal, and it is invoked from LessonLensApp's onAppear.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/App/LessonLensApp.swift#L44-L60",
+          "version": "repo-lines-v1:sha256:17ece94722c89e6836facd7b6eb98aa66bb6c8753b5cc854146127d2cda2e3c6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmODI0YzlmYjRjY2M1MWYzMjAwNzJiNmNjNzQ2YWVkZWU2MmQ3YmNhZGY5NDI4MmJjMjdjZjNkMjc5ZWQ4YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmOTE3N2UzYTcwOWRmMWY2Y2QxZTIxNjRkNTkxYzdmNmNlMDgwYzA3NjE1OTA0ODM1NTE4OThiNDQ1OGNjNzMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRlMzQxZTRjZmVkYmNkMDE1YTU0MTFlYTk1NzEyYjA4Njg4MWFlMWI1NzY5MjMwNTg4NDc5Njk4MGVkMzZmNzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRmYzQzYjQ0NzdhMDFkZjViNzk5ZjIwZTUyNmJmNDBjNWI4M2ZhZTEzNTBhNGI0N2VjM2I4ZWMyNzQzMzc1MGEifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Theme/PSDTypography.swift#L1-L30",
+          "version": "repo-lines-v1:sha256:23f4f00e38ab94b509da9b996e462002c11999d84b47f018abe2ef51d4db4a82:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllOGJhZjNlY2NhZThiYWEzMmU4NmU0MGY5MjFkMjZhMTMwYmE3NGMyM2YwMjE5YTdkMjZlZGY3N2MyZDVhYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1YWQzMzFmM2JkYWFjMWU1ZWE2ZjUxMmNhNTgyNDg4ZTVlMmMzZTAyNTJmZmZlNDJlNWExYWQwNTE1NTEyYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhMTQ2YjBkMWE1YjVjMWU2NTYzMjY5MjM0NjA0YzJiMjg3NTRmNmZjMTQ1ZTA0NGViMjRkOTgzYWY1YTQ3MWEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:10:20.767Z"
+  }
+}

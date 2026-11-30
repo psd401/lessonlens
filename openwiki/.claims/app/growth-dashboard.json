@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:39b52fb23109cbb977d3d553c4238af90d6cca9a00ccbb1610c1dcb51bb0a892",
+  "claims": [
+    {
+      "id": "claim_403075a86dde45a0a0a7dc737c76e822",
+      "statement": "The Growth dashboard is a read-only SwiftUI screen that reads recordings and analyses directly from the local SwiftData store through @Query; it makes no network call to the backend and stores no data of its own.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Growth/GrowthDashboardView.swift",
+          "version": "repo-file-v1:sha256:33c6df17be2408ea7b0688334ffbe0f9c4b1ef9a840220f40edba1e1d593d021"
+        }
+      ]
+    },
+    {
+      "id": "claim_0e805e6e127843c198b5b6b6b56467cb",
+      "statement": "The dashboard is reached from the sidebar's Growth button, which sets showingGrowthDashboard in ContentView, and the detail pane shows GrowthDashboardView when that flag is set and no recording or other full-pane screen takes precedence.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Views/ContentView.swift",
+          "version": "repo-file-v1:sha256:84ff5c16ab5c98c5ea4c6ef5f59a11e47eeaea33fc03edd5e9457bee805d0730"
+        }
+      ]
+    },
+    {
+      "id": "claim_ec0a6dac437647c6b05acc81ba370a82",
+      "statement": "Only recordings with status complete that carry an analysis are considered, and a framework filter matches Analysis.frameworkId; analyses with an empty frameworkId (the model default for analyses saved before framework tracking) never match any framework and are invisible to the dashboard.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Analysis.swift",
+          "version": "repo-file-v1:sha256:ffa5f40345330f9dc0d6c1af49a9059b1789b12cb4eda506838a6dc83baa7e7d"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Growth/GrowthDashboardView.swift",
+          "version": "repo-file-v1:sha256:33c6df17be2408ea7b0688334ffbe0f9c4b1ef9a840220f40edba1e1d593d021"
+        }
+      ]
+    },
+    {
+      "id": "claim_ba133d1483d64c189620bdb322d75141",
+      "statement": "The framework picker lists only frameworks that have at least one completed analysis, in TeachingFramework enum order; the selection starts as tlac and is switched to the first available framework only when tlac is not among the available frameworks.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Growth/GrowthDashboardView.swift",
+          "version": "repo-file-v1:sha256:33c6df17be2408ea7b0688334ffbe0f9c4b1ef9a840220f40edba1e1d593d021"
+        }
+      ]
+    },
+    {
+      "id": "claim_c77247e2fc2a47fa8fb72db3ca0bf849",
+      "statement": "RecordingDetailView writes analysis.frameworkId from the chosen TeachingFramework immediately before attaching the analysis to the recording, setting the recording status to complete and saving the model context, so the dashboard's framework grouping depends on that save path.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift",
+          "version": "repo-file-v1:sha256:6b3d7c259620d5058421c9de4d8a6fc480d0db6532a784cf678b3e801889fac3"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3c2add1ec3b4f399e6895fa72e74568",
+      "statement": "Analysis.averageRating is the mean of the non-nil technique ratings of an analysis and is nil when the analysis has no evaluations or no rated evaluations; the overall trend draws one circle per recording that has a non-nil average.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/Analysis.swift",
+          "version": "repo-file-v1:sha256:ffa5f40345330f9dc0d6c1af49a9059b1789b12cb4eda506838a6dc83baa7e7d"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Growth/GrowthDashboardView.swift",
+          "version": "repo-file-v1:sha256:33c6df17be2408ea7b0688334ffbe0f9c4b1ef9a840220f40edba1e1d593d021"
+        }
+      ]
+    },
+    {
+      "id": "claim_21faaa278ebf4614b3b03b35d42a463d",
+      "statement": "The screen shows one of three empty states when there are no completed framework analyses, no recordings for the selected framework, or exactly one recording for it; the trend, technique breakdown and patterns sections appear only when the selected framework has two or more recordings.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Growth/GrowthDashboardView.swift",
+          "version": "repo-file-v1:sha256:33c6df17be2408ea7b0688334ffbe0f9c4b1ef9a840220f40edba1e1d593d021"
+        }
+      ]
+    },
+    {
+      "id": "claim_24bc95af0eac4dc4a8634d427df71ebd",
+      "statement": "The technique breakdown groups rated evaluations by techniqueId, orders each technique's ratings by recording creation date, and lists techniques so the lowest most recent rating appears first; techniques with no rated evaluation are never listed.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Growth/GrowthDashboardView.swift",
+          "version": "repo-file-v1:sha256:33c6df17be2408ea7b0688334ffbe0f9c4b1ef9a840220f40edba1e1d593d021"
+        }
+      ]
+    },
+    {
+      "id": "claim_046681d10c9c4768950037ed097cd238",
+      "statement": "GrowthPatternAnalyzer.analyze returns no patterns for fewer than two recordings, and for each technique it requires at least two rated evaluations before producing an insight, skipping unrated evaluations.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Growth/GrowthDashboardView.swift",
+          "version": "repo-file-v1:sha256:33c6df17be2408ea7b0688334ffbe0f9c4b1ef9a840220f40edba1e1d593d021"
+        }
+      ]
+    },
+    {
+      "id": "claim_9883e797403d48b5bed1eacf14bb3109",
+      "statement": "Pattern categories are assigned by first match in the order: all ratings 4 or higher is consistentStrength; last rating above first is improving; average 2.5 or lower is needsAttention; last rating below first is changed; otherwise no insight is produced.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Growth/GrowthDashboardView.swift",
+          "version": "repo-file-v1:sha256:33c6df17be2408ea7b0688334ffbe0f9c4b1ef9a840220f40edba1e1d593d021"
+        }
+      ]
+    },
+    {
+      "id": "claim_3c829897b8464d90ac25d07d69cd3e14",
+      "statement": "Analyzer results are sorted as needsAttention, changed, improving, consistentStrength, and each pattern is shown with an SF Symbol icon, a category colour and a Markdown insight rendered through MarkdownParser.inline.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Growth/GrowthDashboardView.swift",
+          "version": "repo-file-v1:sha256:33c6df17be2408ea7b0688334ffbe0f9c4b1ef9a840220f40edba1e1d593d021"
+        }
+      ]
+    },
+    {
+      "id": "claim_00da844932cf4757a1b044edd36b1507",
+      "statement": "The analyzer relies on its input order for chronological first and last ratings and does not sort the recordings itself; the view supplies recordings in createdAt ascending order from its query, and classification ignores dates beyond that ordering.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Growth/GrowthDashboardView.swift",
+          "version": "repo-file-v1:sha256:33c6df17be2408ea7b0688334ffbe0f9c4b1ef9a840220f40edba1e1d593d021"
+        }
+      ]
+    },
+    {
+      "id": "claim_be71a0cdedd94fefaec18d3294d4bcea",
+      "statement": "Insight copy is written in a coaching register that points the teacher to a next coaching chat rather than scoring or judging them, although the copy quotes raw 1-5 rating values and the internal needs-attention grouping, so new copy must stay coaching-focused.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Growth/GrowthDashboardView.swift",
+          "version": "repo-file-v1:sha256:33c6df17be2408ea7b0688334ffbe0f9c4b1ef9a840220f40edba1e1d593d021"
+        }
+      ]
+    },
+    {
+      "id": "claim_69341b51a45b4e6dafa8deb4ff50f2e7",
+      "statement": "GrowthPattern identifiers are generated fresh with UUID() for each analysis run, so pattern identity is not stable across renders, and the analyzer runs on every body evaluation without caching.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Growth/GrowthDashboardView.swift",
+          "version": "repo-file-v1:sha256:33c6df17be2408ea7b0688334ffbe0f9c4b1ef9a840220f40edba1e1d593d021"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-30T08:10:20.767Z"
+  }
+}

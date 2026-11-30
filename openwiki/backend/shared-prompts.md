@@ -1,7 +1,7 @@
 ---
 type: Module
-title: Shared prompt module (shared/prompts)
-description: Prompt builders for text analysis, video analysis and coaching chat that the Cloud Run backend imports by relative path; covers template layout, the JSON response contract with the Swift app, the wait-time pause rule, the coaching-wording test, and why the import paths must not move.
+title: Shared prompts (shared/prompts)
+description: Prompt builders for text analysis, video analysis and coaching chat that the Cloud Run backend imports through ../../../shared relative paths; covers template layout, the JSON response contract with the Swift app, the wait-time pause rule, the coaching-wording test, and why the import paths and the Dockerfile shared/ copy must not change.
 tags: [prompts, gemini, shared, typescript, coaching-tone]
 openwiki:
   roles: [architecture, domain]
@@ -23,43 +23,96 @@ openwiki:
     - Rendered analysis and chat prompts keep coaching wording and never ask the model to evaluate the teacher (pinned by tests/prompt-wording.test.ts).
   validation_commands:
     - cd CloudRunBackend && bun test tests/prompt-wording.test.ts
+verified:
+  - by: openwiki/0.9.0
+    at: 2026-11-30T08:10:20.767Z
+sources:
+  - id: openwiki-source-d7d92599d8053b2c0c4ba2ac
+    resource: repo://CloudRunBackend/src/input-limits.ts
+  - id: openwiki-source-b4e27e927e55e72a82bedbeb
+    resource: repo://CloudRunBackend/src/routes/analyze-video.ts
+  - id: openwiki-source-7697fd184e612d891a1d2779
+    resource: repo://CloudRunBackend/src/routes/analyze.ts
+  - id: openwiki-source-f8880910122b5e011b11ed1a
+    resource: repo://CloudRunBackend/src/routes/chat.ts
+  - id: openwiki-source-51c0bc454c522cff44ef395b
+    resource: repo://CloudRunBackend/tests/prompt-builder.test.ts
+  - id: openwiki-source-67a4d1cac8d9f6b5b3aa40ee
+    resource: repo://CloudRunBackend/tests/prompt-wording.test.ts
+  - id: openwiki-source-bb1ebe868e35e9e500714501
+    resource: repo://Dockerfile
+  - id: openwiki-source-4e8cf289fcd06e46d27e508f
+    resource: repo://LessonLens/LessonLens/Core/Models/Technique.swift
+  - id: openwiki-source-b92153c59c6378d6bcdc477a
+    resource: repo://LessonLens/LessonLensTests/VideoAnalysisServiceTests.swift
+  - id: openwiki-source-0e9ce1f07adad66fb0a62ada
+    resource: repo://shared/prompts/builder.ts
+  - id: openwiki-source-458139733ce09f658008f636
+    resource: repo://shared/prompts/index.ts
+  - id: openwiki-source-c74a128af95088b294cbab4c
+    resource: repo://shared/prompts/templates/chat.ts
+  - id: openwiki-source-96bcfd0a8b69fbfcbb615f27
+    resource: repo://shared/prompts/templates/components.ts
+generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
 ---
 
 # Shared prompt module
 
-`shared/prompts` is the single place prompt wording lives. Edit **templates** to change what Gemini is asked; edit **builder.ts** only to change how pieces are assembled. It is consumed by the [Cloud Run API](cloud-run-api.md) (`routes/analyze.ts`, `analyze-video.ts`, `chat.ts`); the former Cloudflare variant also used it and is no longer in the repository ([removed](cloudflare-worker.md)).
+`shared/prompts` is the single place prompt wording and prompt assembly live for the backend. Edit **templates** to change what Gemini is asked; edit **builder.ts** only to change how the pieces are assembled. The module is consumed by the [Cloud Run API](cloud-run-api.md) routes (`routes/analyze.ts`, `analyze-video.ts`, `chat.ts`). A former Cloudflare variant also used it, but that variant is no longer in the repository ([removed](cloudflare-worker.md)).
+
+## Hard constraint: import paths and the Dockerfile copy
+
+- The backend imports the module by relative path. The routes use `../../../shared/prompts` from `CloudRunBackend/src/routes/`, and `input-limits.ts` and the tests use `../../shared/prompts`.
+- The root `Dockerfile` (the only Dockerfile in the repository) runs `COPY shared/ ./shared/` with `WORKDIR /app`, which places the module at `/app/shared`. The backend is copied to `/app/CloudRunBackend`, so the relative paths resolve inside the image. The Dockerfile comment records this dependency explicitly.
+- **Do not change the `../../../shared` (or `../../shared`) import paths, and do not change or remove the `COPY shared/` line, unless both are changed together.** A move of either side breaks the container build or the imports at runtime. Cloud Build (`cloudbuild.yaml`) and `gcloud run deploy --source .` both build from the repository root with this Dockerfile, so any relocation must keep the `shared/` directory next to `CloudRunBackend/` in the build context ([deployment](../operations/deployment-and-release.md)).
 
 ## Public surface
 
-`shared/prompts/index.ts` re-exports exactly: types (`TechniqueDefinition`, `PauseInfo`, `PauseData`, `TextAnalysisPromptOptions`, `VideoAnalysisPromptOptions`, `ChatPromptOptions`, `ChatMessage`, `GeminiGenerateResponse`) and `buildAnalysisPrompt`, `buildVideoAnalysisPrompt`, `buildChatPrompt`. A new builder or type is not reachable by routes until it is added to `index.ts`.
+`shared/prompts/index.ts` re-exports exactly: types (`TechniqueDefinition`, `PauseInfo`, `PauseData`, `TextAnalysisPromptOptions`, `VideoAnalysisPromptOptions`, `ChatPromptOptions`, `ChatMessage`, `GeminiGenerateResponse`) and the functions `buildAnalysisPrompt`, `buildVideoAnalysisPrompt`, `buildChatPrompt`. A new builder or type is not reachable by the routes until it is added to `index.ts`.
 
 | Builder | Input | Output | Used by |
 |---|---|---|---|
 | `buildAnalysisPrompt` | transcript, techniques, `includeRatings`, optional `pauseData` | one prompt string | `POST /analyze` |
-| `buildVideoAnalysisPrompt` | techniques, `includeRatings` | prompt string (video itself is a separate `fileData` part) | `POST /analyze/video` |
-| `buildChatPrompt` | transcript, analysis + evaluation summaries, optional reflection summary, messages, technique names | `{systemPrompt, messages}` with role `assistant` mapped to Gemini's `model` | `POST /chat` |
+| `buildVideoAnalysisPrompt` | techniques, `includeRatings` | prompt string (the video itself is a separate `fileData` part) | `POST /analyze/video` |
+| `buildChatPrompt` | transcript, analysis and evaluation summaries, optional reflection summary, messages, technique names | `{systemPrompt, messages}` with role `assistant` mapped to Gemini's `model` | `POST /chat` |
 
 ## Assembly rules (`builder.ts`)
 
-- `processTemplate` does a single-pass `{{var}}` substitution with a function replacer, so values are inserted literally (`$&`-style patterns are not expanded) and a value containing `{{otherKey}}` is not expanded again.
-- Escaping of user content (SEC-06): `insideTag(tag, content)` rewrites any closing `</tag>` in the content to `&lt;/tag>` before it is placed in a template. It is applied to the transcript, the pause details (`pause_details`), the chat transcript, `analysis_summary`, `technique_evaluations` and the reflection (`teacher_reflection`). Technique fields (`name`, `description`, look-fors, exemplar phrases) are inlined without escaping on purpose: `formatTechnique` documents that the backend's size caps in [input limits](input-limits.md) bound them, and that a server-side allowlist would have to change with every app framework update.
-- Text prompt order: `TEXT_ANALYSIS_SYSTEM` -> transcript section -> pause section (**only if** `pauseData` is present *and* a technique with `id === 'wait-time'` is selected) -> techniques header + each technique (name, ID, description, look-fors, exemplar phrases) -> response schema (with/without ratings) -> `RATING_SCALE` when ratings on -> guidelines.
-- Watch out: no technique definition shipped in the app's `Features/Techniques/Frameworks/*.swift` currently has id `wait-time` (only unit-test fixtures and a comment mention it), so in the shipped build the pause section is never added to the analysis prompt; pauses still reach the model through the chat transcript markers. Re-check before promising "wait time analysis" behaviour.
-- Video prompt: same minus transcript/pause, using `GUIDELINES_VIDEO_BASE` (asks for timestamps and non-verbal behaviours).
-- Chat: `CHAT_SYSTEM_PROMPT` (technique names injected) + `CHAT_CONTEXT_SECTION`; the app-built `reflection_summary` string is appended verbatim (the exported `CHAT_REFLECTION_SECTION` template is imported but not used - the Swift `ChatService.buildReflectionSummary` already produces the heading text).
+- `processTemplate` performs a single-pass `{{var}}` substitution with a function replacer. Values are inserted literally (`$&`-style patterns are not expanded), and a value that contains `{{otherKey}}` is not expanded again.
+- Escaping of user content (SEC-06): `insideTag(tag, content)` rewrites any closing `</tag>` inside the content to `&lt;/tag>` before the content is placed in a template. It is applied to the transcript, the pause details (`pause_details`), the chat transcript, `analysis_summary`, `technique_evaluations` and the teacher reflection (`teacher_reflection`).
+- Technique fields (`name`, `description`, look-fors, exemplar phrases) are inlined without escaping, on purpose. The `formatTechnique` comment records that the backend's size caps in [input limits](input-limits.md) bound them, and that a server-side allowlist would have to change with every app framework update.
+- Text prompt order: `TEXT_ANALYSIS_SYSTEM` → transcript section → pause section (**only if** `pauseData` is present *and* a technique with `id === 'wait-time'` is selected) → techniques header and each technique (name, ID, description, look-fors, exemplar phrases) → response schema (with or without ratings) → `RATING_SCALE` when ratings are on → guidelines.
+- Video prompt: the same structure without transcript and pause sections, using `VIDEO_ANALYSIS_SYSTEM` and `GUIDELINES_VIDEO_BASE` (which asks for timestamps and non-verbal behaviours).
+- Chat: `CHAT_SYSTEM_PROMPT` (technique names injected) + `CHAT_CONTEXT_SECTION`. The app-built `reflection_summary` string is trimmed and appended inside `<teacher_reflection>` via `CHAT_REFLECTION_DATA_SECTION`. The exported `CHAT_REFLECTION_SECTION` template is imported by `builder.ts` but not used, because the Swift `ChatService.buildReflectionSummary` already produces the heading text ([reflection and chat export](../app/reflection-chat-export.md)).
+
+### Wait-time pause rule and the shipped build
+
+Pause data reaches the analysis prompt only when a technique with ID `wait-time` is selected. No technique definition shipped in the app's `Features/Techniques/Frameworks/*.swift` files has that ID; it appears only in the `Technique.swift` model comment and in unit-test fixtures. In the shipped build the pause section is therefore not added to the analysis prompt. Pauses can still reach the model through the chat transcript markers. Re-check the Swift frameworks before promising wait-time analysis behaviour.
 
 ## Contract with the app
 
-The JSON schema in `templates/components.ts` (`overallSummary`, `strengths`, `growthAreas`, `actionableNextSteps`, `techniqueEvaluations[{techniqueId, wasObserved, rating?, evidence, feedback, suggestions}]`) is parsed by the routes (they also strip a ```json fence) and re-keyed to snake_case for the Swift `AnalysisResponse` / `VideoAnalysisResponse` decoders (see [lesson workflow](../app/lesson-workflow.md)). Guidelines require using the exact technique `ID` as `techniqueId` - the app matches evaluations to techniques by that id (`TechniqueEvaluation.techniqueName` falls back to the id when unmatched). Techniques themselves come from the app's [frameworks and techniques](../app/frameworks-and-techniques.md); the backend treats them as opaque input (max 20).
+The JSON schema in `templates/components.ts` (`overallSummary`, `strengths`, `growthAreas`, `actionableNextSteps`, `techniqueEvaluations[{techniqueId, wasObserved, rating?, evidence, feedback, suggestions}]`) is the output the model is asked to produce. The routes accept a JSON reply directly or inside a ```` ```json ```` fence (`analyze.ts` and `analyze-video.ts` both match that fence), parse it, and re-key it to snake_case for the Swift `AnalysisResponse` and `VideoAnalysisResponse` decoders ([lesson workflow](../app/lesson-workflow.md)).
 
-## Product tone is a prompt requirement
+The guidelines require the model to use the exact technique `ID` as `techniqueId`. The app matches evaluations to techniques by that ID, and `TechniqueEvaluation.techniqueName` falls back to the ID when there is no match. Techniques come from the app's [frameworks and techniques](../app/frameworks-and-techniques.md); the backend treats them as opaque input (at most 20).
 
-Templates tell the model to use warm, factual language, avoid superlatives and exclamation points, and (chat) cite `[MM:SS]` timestamps, keep replies under ~300 words and use only light Markdown (the app's `MarkdownText` renders a limited subset). This is how the "coaching, not evaluation" rule from [architecture overview](../architecture/overview.md) is enforced on model output - keep it when editing.
+## Coaching, not evaluation: the wording requirement
+
+Coaching-not-evaluation is a product requirement ([architecture overview](../architecture/overview.md)), and the prompt templates are where it is enforced on model output:
+
+- The system and guideline templates ask for warm, factual language, avoid superlatives and exclamation points, and describe how the teacher used specific techniques.
+- The rating scale rates how fully a technique was carried out when it came up, not how often it came up, and uses coaching labels (`Emerging` through `Extending`) rather than evaluation-system labels.
+- The chat template asks the model to cite specific timestamps as evidence, keep replies under 300 words unless more detail is requested, and use only light Markdown (no headings, tables or horizontal rules), which the app's `MarkdownText` renders.
+
+The enforcement point is `CloudRunBackend/tests/prompt-wording.test.ts`. It builds one analysis, video and chat prompt and fails if any contains "evaluate the teacher", `Techniques to Evaluate`, `techniques evaluated` or `session's effectiveness`. It requires the phrase `describe how the teacher used specific teaching techniques`, the `## Techniques to Look For` heading in both analysis prompts, and the chat sentence naming the analyzed techniques. It also checks the rating labels in order and that the rating scale avoids evaluation-system and superlative labels. Keep this test passing when editing any template. Route tests use fake Gemini replies and do not validate wording, so review a rendered prompt when you change a template.
 
 ## Change guidance
 
-- Escaping change (`insideTag`, `processTemplate`, or a new data tag): run `cd CloudRunBackend && bun test tests/prompt-builder.test.ts`. Its suites `analysis prompt` and `chat prompt` assert byte-for-byte data arrival with `$`-patterns and placeholders, that a closing tag inside a transcript or field is escaped, that nested closing-tag fragments cannot reassemble, that deeply nested input stays linear, and that a reflection is wrapped in `teacher_reflection`. Keep the tag names in the test in sync with the template tags.
-- Wording change: edit the template; no route change needed. Run `cd CloudRunBackend && bun test tests/prompt-wording.test.ts`. That suite builds one analysis, video and chat prompt and asserts the coaching language: it fails on "evaluate the teacher", `Techniques to Evaluate`, `techniques evaluated`, or `session's effectiveness`, and requires `describe how the teacher used specific teaching techniques`, the `## Techniques to Look For` heading, and the chat sentence naming the analyzed techniques. Route tests use fake Gemini replies, so they do not validate wording; review the rendered prompt by calling the builder when you change the templates.
-- Schema change (new field): update both `RESPONSE_SCHEMA_*`, the route mappers in `analyze.ts`/`analyze-video.ts`, the Swift Codable response structs and the `Analysis`/`TechniqueEvaluation` SwiftData models (a SwiftData schema change that fails to open the store is handled by the set-aside path in [persistent store](../app/persistent-store.md)).
-- Do not change the `../../../shared` import paths or Dockerfile `COPY shared` lines without updating both: the root `Dockerfile` (the only Dockerfile in the repository) puts `shared/` at `/app/shared` and the backend at `/app/CloudRunBackend`, which is what the relative imports resolve against (see [deployment](../operations/deployment-and-release.md)).
-- No client-side prompt copy: the Swift app has no prompt builder. `AnalysisService.performAnalysis` posts the raw transcript, techniques and pause data to `/analyze` (`AnalysisRequest`, `PauseDataRequest`), so `shared/prompts` is the only place prompts are assembled. Do not add prompt text to the app.
+- **Escaping change** (`insideTag`, `processTemplate`, or a new data tag): run `cd CloudRunBackend && bun test tests/prompt-builder.test.ts`. Its `analysis prompt` and `chat prompt` suites assert that data arrives byte-for-byte (including `$`-patterns and placeholders), that a closing tag inside a transcript or field is escaped, that nested closing-tag fragments cannot reassemble, that deeply nested input is processed in linear time, and that a reflection is wrapped in `teacher_reflection`. Keep the tag names in the test in sync with the template tags.
+- **Wording change**: edit the template; no route change is needed. Run `cd CloudRunBackend && bun test tests/prompt-wording.test.ts`.
+- **Schema change** (new field): update both `RESPONSE_SCHEMA_*` templates, the route mappers in `analyze.ts` and `analyze-video.ts`, the Swift Codable response structs, and the `Analysis` and `TechniqueEvaluation` SwiftData models. A SwiftData schema change that fails to open the store is handled by the set-aside path in [persistent store](../app/persistent-store.md).
+- **Import path or Dockerfile change**: see the hard constraint above. Do not change the `../../../shared` import paths or the Dockerfile `COPY shared/` line on their own.
+- **No client-side prompt copy**: the Swift app has no prompt builder. `AnalysisService.performAnalysis` posts the raw transcript, techniques and pause data to `/analyze`, so `shared/prompts` is the only place prompts are assembled. Do not add prompt text to the app.
+
+## Validation
+
+Run the focused suites from `CloudRunBackend/` with `bun test`. The CI gate and broader backend validation are described in [build, test and CI](../operations/build-test-ci.md).
