@@ -248,12 +248,29 @@ run_cmd "Granting Vertex AI access (roles/aiplatform.user)" \
 
 # Bucket names are global, so a bucket with this name may belong to another
 # project. Only reuse one that this project owns, and re-apply the settings
-# the create branch sets in case it was made without them.
-if [ "$DRY_RUN" != true ] && BUCKET_PROJECT_NUMBER="$(gcloud storage buckets describe "gs://$VIDEO_BUCKET" --raw --format='value(projectNumber)' 2>/dev/null)"; then
+# the create branch sets in case it was made without them. Create the bucket
+# only when describe says it doesn't exist (404); stop on any other error.
+BUCKET_STATE=absent
+if [ "$DRY_RUN" != true ]; then
+  DESCRIBE_ERR="$(mktemp)"
+  # --raw returns the API's own fields; the standardized output has no project number
+  if BUCKET_PROJECT_NUMBER="$(gcloud storage buckets describe "gs://$VIDEO_BUCKET" --raw --format='value(projectNumber)' 2>"$DESCRIBE_ERR")"; then
+    BUCKET_STATE=exists
+  elif ! grep -q '404' "$DESCRIBE_ERR"; then
+    print_error "Could not check bucket gs://$VIDEO_BUCKET:"
+    cat "$DESCRIBE_ERR" >&2
+    rm -f "$DESCRIBE_ERR"
+    exit 1
+  fi
+  rm -f "$DESCRIBE_ERR"
+fi
+
+if [ "$BUCKET_STATE" = exists ]; then
   PROJECT_NUMBER="$(gcloud projects describe "$GCP_PROJECT" --format='value(projectNumber)')"
   if [ -z "$BUCKET_PROJECT_NUMBER" ] || [ "$BUCKET_PROJECT_NUMBER" != "$PROJECT_NUMBER" ]; then
     print_error "Bucket gs://$VIDEO_BUCKET exists but is not owned by project $GCP_PROJECT."
     print_error "Lesson videos must not go to another project's bucket. Stopping."
+    print_error "The bucket name comes from the project ID, so deploy to a project with a different ID."
     exit 1
   fi
   print_success "Bucket gs://$VIDEO_BUCKET exists in project $GCP_PROJECT"

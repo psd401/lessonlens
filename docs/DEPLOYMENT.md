@@ -98,6 +98,8 @@ gcloud services enable \
 The backend calls Gemini on Vertex AI as its own service account, so there is no API key to create or rotate. Videos are uploaded to a temporary bucket, analyzed, and deleted.
 
 > If you'll use the setup script (Phase 2, Option A), skip this step — the script does it for you.
+>
+> Bucket names are global. If `$PROJECT-video-tmp` is already taken by another project, `create` below fails; the setup script also stops rather than reuse it. Use a project with a different ID.
 
 ```bash
 PROJECT=YOUR_PROJECT_ID
