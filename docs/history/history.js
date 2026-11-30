@@ -130,7 +130,7 @@ window.LESSONLENS_HISTORY = {
         {
           date: "2026-11-30",
           title: "Tighter limits on sign-in and requests",
-          body: "The server now turns away oversized sign-in requests before reading them, checks that the wait-time numbers sent for analysis really are numbers, and reads the AI's replies in a way that unusual output can't stall. A sign-in now always ends when the district's session limit is reached, and the teacher then signs in with Google again. Teachers get these changes without updating the app.",
+          body: "The server now refuses sign-in requests that are far too large, checks the wait-time details the app sends before using them, and can no longer be slowed down by an oddly formatted AI reply. A sign-in now always ends when the district's time limit is reached, and the teacher signs in with Google again. Teachers get these changes without updating the app.",
           tags: ["security"]
         },
         {
