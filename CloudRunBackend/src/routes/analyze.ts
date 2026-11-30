@@ -2,7 +2,8 @@ import { Hono } from 'hono';
 import { verifySession } from './auth';
 import { describeGeminiError, logUnusableGeminiResponse, logUnparseableGeminiText, readGeminiJson } from '../gemini-error';
 import { env, gemini, checkRateLimit, getRateLimitStatus } from '../index';
-import { checkTechniques, checkPauseText } from '../input-limits';
+import { checkTechniques, checkPauseData } from '../input-limits';
+import { parseModelJson } from '../model-json';
 import { buildAnalysisPrompt, type TechniqueDefinition, type PauseData, type GeminiGenerateResponse } from '../../../shared/prompts';
 
 export const analyzeRoutes = new Hono();
@@ -72,7 +73,7 @@ analyzeRoutes.post('/', async (c) => {
     return c.json({ error: 'Too many pauses', maxPauses: MAX_PAUSES }, 400);
   }
 
-  const limitError = checkTechniques(techniques) ?? checkPauseText(pauseData);
+  const limitError = checkTechniques(techniques) ?? checkPauseData(pauseData);
   if (limitError) {
     return c.json(limitError, 400);
   }
@@ -131,13 +132,7 @@ analyzeRoutes.post('/', async (c) => {
     // Parse Gemini's JSON response
     let analysisResult;
     try {
-      // Try to extract JSON from the response (handle potential markdown code blocks)
-      let jsonText = analysisText;
-      const jsonMatch = analysisText.match(/```json\s*([\s\S]*?)\s*```/);
-      if (jsonMatch) {
-        jsonText = jsonMatch[1];
-      }
-      analysisResult = JSON.parse(jsonText);
+      analysisResult = parseModelJson(analysisText);
     } catch (parseErr) {
       // Log error details server-side only (redact transcript content)
       logUnparseableGeminiText(parseErr, analysisText.length);
