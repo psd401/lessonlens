@@ -3,6 +3,7 @@ import { verifySession } from './auth';
 import { describeGeminiError, logUnusableGeminiResponse, logUnparseableGeminiText, readGeminiJson } from '../gemini-error';
 import { VIDEO_EXTENSIONS } from '../video-storage';
 import { checkTechniques } from '../input-limits';
+import { parseModelJson } from '../model-json';
 import { env, gemini, videoStorage, checkRateLimit, getRateLimitStatus } from '../index';
 import { buildVideoAnalysisPrompt, type TechniqueDefinition, type GeminiGenerateResponse } from '../../../shared/prompts';
 import type { Context } from 'hono';
@@ -187,12 +188,7 @@ function formatVideoAnalysis(c: Context, geminiResponse: GeminiGenerateResponse 
 
   let analysisResult;
   try {
-    let jsonText = analysisText;
-    const jsonMatch = analysisText.match(/```json\s*([\s\S]*?)\s*```/);
-    if (jsonMatch) {
-      jsonText = jsonMatch[1];
-    }
-    analysisResult = JSON.parse(jsonText);
+    analysisResult = parseModelJson(analysisText);
   } catch (parseErr) {
     // Log error details server-side only (avoid logging video analysis content)
     logUnparseableGeminiText(parseErr, analysisText.length);

@@ -5,7 +5,7 @@
 import { afterEach, beforeEach, describe, expect, test } from 'bun:test';
 import './test-env';
 import * as jose from 'jose';
-import { LIMITS, MAX_BODY_BYTES } from '../src/input-limits';
+import { AUTH_MAX_BODY_BYTES, LIMITS, MAX_BODY_BYTES } from '../src/input-limits';
 
 const { default: server, videoStorage } = await import('../src/index');
 
@@ -102,6 +102,43 @@ describe('/analyze field caps', () => {
     expect(geminiCalls).toBe(0);
   });
 
+  const pauseData = (overrides: { summary?: object; pause?: object } = {}) => ({
+    pauses: [{ startTime: 0, endTime: 4, duration: 4, precedingText: 'ok', followingText: 'ok', ...overrides.pause }],
+    summary: { count: 1, averageDuration: 4, maxDuration: 4, totalPauseTime: 4, ...overrides.summary },
+  });
+
+  test('well-formed pause data is accepted', async () => {
+    const res = await post('/analyze', { transcript: 'Hi.', techniques: [technique()], pauseData: pauseData() });
+    expect(res.status).toBe(200);
+    expect(geminiCalls).toBe(1);
+  });
+
+  test('a string pause count is rejected before Gemini', async () => {
+    const res = await post('/analyze', { transcript: 'Hi.', techniques: [technique()], pauseData: pauseData({ summary: { count: s(10_000) } }) });
+    expect(res.status).toBe(400);
+    expect(await res.json()).toMatchObject({ field: 'pauseData.summary.count' });
+    expect(geminiCalls).toBe(0);
+  });
+
+  test('a list pause count is rejected', async () => {
+    const res = await post('/analyze', { transcript: 'Hi.', techniques: [technique()], pauseData: pauseData({ summary: { count: ['a', 'b'] } }) });
+    expect(res.status).toBe(400);
+    expect(geminiCalls).toBe(0);
+  });
+
+  test('a missing pause summary is rejected', async () => {
+    const res = await post('/analyze', { transcript: 'Hi.', techniques: [technique()], pauseData: { pauses: [] } });
+    expect(res.status).toBe(400);
+    expect(await res.json()).toMatchObject({ field: 'pauseData.summary' });
+  });
+
+  test('a non-number pause duration is rejected', async () => {
+    const res = await post('/analyze', { transcript: 'Hi.', techniques: [technique()], pauseData: pauseData({ pause: { duration: '4' } }) });
+    expect(res.status).toBe(400);
+    expect(await res.json()).toMatchObject({ field: 'pauseData.pauses[0].duration' });
+    expect(geminiCalls).toBe(0);
+  });
+
   test('20 techniques at every cap are accepted', async () => {
     const maxed = technique({
       id: s(LIMITS.techniqueId),
@@ -165,6 +202,39 @@ describe('/chat field caps', () => {
     }));
     expect(res.status).toBe(200);
     expect(geminiCalls).toBe(1);
+  });
+});
+
+describe('/auth body cap', () => {
+  test('a body over the cap gets 413 on /auth/validate and /auth/refresh', async () => {
+    for (const path of ['/auth/validate', '/auth/refresh']) {
+      const res = await server.fetch(
+        new Request(`http://localhost${path}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id_token: s(AUTH_MAX_BODY_BYTES), refresh_token: 'x' }),
+        })
+      );
+      expect(res.status).toBe(413);
+    }
+  });
+
+  test('a token-sized body still reaches the handler', async () => {
+    const res = await server.fetch(
+      new Request('http://localhost/auth/refresh', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ refresh_token: s(4_000) }),
+      })
+    );
+    expect(res.status).toBe(401);
+  });
+});
+
+describe('server body cap', () => {
+  test('Bun is given a body cap above the route caps', () => {
+    expect(server.maxRequestBodySize).toBeGreaterThan(MAX_BODY_BYTES);
+    expect(server.maxRequestBodySize).toBeLessThan(128 * 1024 * 1024);
   });
 });
 

@@ -41,6 +41,20 @@ export const LIMITS = {
 /** Total request body cap for /analyze and /chat; the field caps above total well under this. */
 export const MAX_BODY_BYTES = 2 * 1024 * 1024;
 
+/**
+ * Body cap for the unauthenticated /auth routes. Their bodies hold one token
+ * (a Google ID token or a refresh token, each a few KB).
+ */
+export const AUTH_MAX_BODY_BYTES = 16 * 1024;
+
+/**
+ * Bun's own cap on any request body, which also covers routes without a
+ * bodyLimit. Set above MAX_BODY_BYTES so the routes' bodyLimit answers first
+ * with its JSON 413; no route takes a larger body (videos go straight to
+ * Cloud Storage).
+ */
+export const SERVER_MAX_BODY_BYTES = 2 * MAX_BODY_BYTES;
+
 /** Error body in the routes' existing shape, or null when the input fits. */
 export type LimitError = { error: string; field: string; maxLength?: number; maxItems?: number };
 
@@ -86,13 +100,45 @@ export function checkTechniques(techniques: TechniqueDefinition[]): LimitError |
   return null;
 }
 
-export function checkPauseText(pauseData: PauseData | undefined): LimitError | null {
-  const pauses = pauseData?.pauses ?? [];
+function checkNumber(value: unknown, field: string): LimitError | null {
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    return { error: 'Field must be a number', field };
+  }
+  return null;
+}
+
+/**
+ * Checks pause data before it goes into the /analyze prompt. The prompt
+ * builder calls .toString() and .toFixed() on the numeric fields, so a
+ * string there (which .toString() passes through unchanged) would put
+ * uncapped text into the prompt; a non-number elsewhere would throw.
+ */
+export function checkPauseData(pauseData: PauseData | undefined): LimitError | null {
+  if (pauseData === undefined || pauseData === null) return null;
+  if (typeof pauseData !== 'object') {
+    return { error: 'Field must be an object', field: 'pauseData' };
+  }
+  const summary = pauseData.summary as Record<string, unknown> | undefined;
+  if (typeof summary !== 'object' || summary === null) {
+    return { error: 'Field must be an object', field: 'pauseData.summary' };
+  }
+  for (const key of ['count', 'averageDuration', 'maxDuration', 'totalPauseTime']) {
+    const err = checkNumber(summary[key], `pauseData.summary.${key}`);
+    if (err) return err;
+  }
+  if (!Array.isArray(pauseData.pauses)) {
+    return { error: 'Field must be a list', field: 'pauseData.pauses' };
+  }
+  const pauses = pauseData.pauses;
   for (let i = 0; i < pauses.length; i++) {
     const at = `pauseData.pauses[${i}]`;
+    const p = (pauses[i] ?? {}) as unknown as Record<string, unknown>;
     const err =
-      checkString(pauses[i]?.precedingText, `${at}.precedingText`, LIMITS.pauseText) ??
-      checkString(pauses[i]?.followingText, `${at}.followingText`, LIMITS.pauseText);
+      checkNumber(p.startTime, `${at}.startTime`) ??
+      checkNumber(p.endTime, `${at}.endTime`) ??
+      checkNumber(p.duration, `${at}.duration`) ??
+      checkString(p.precedingText, `${at}.precedingText`, LIMITS.pauseText) ??
+      checkString(p.followingText, `${at}.followingText`, LIMITS.pauseText);
     if (err) return err;
   }
   return null;

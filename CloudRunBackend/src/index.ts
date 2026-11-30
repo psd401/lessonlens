@@ -9,7 +9,7 @@ import { chatRoutes } from './routes/chat';
 import { createGeminiClient } from './gemini-client';
 import { createMetadataAuth } from './gcp-auth';
 import { createVideoStorage } from './video-storage';
-import { MAX_BODY_BYTES } from './input-limits';
+import { AUTH_MAX_BODY_BYTES, MAX_BODY_BYTES, SERVER_MAX_BODY_BYTES } from './input-limits';
 
 // Environment configuration
 export interface Env {
@@ -154,6 +154,12 @@ for (const path of ['/analyze/*', '/chat/*']) {
   }));
 }
 
+// /auth is unauthenticated, so cap its bodies before the handlers parse them
+app.use('/auth/*', bodyLimit({
+  maxSize: AUTH_MAX_BODY_BYTES,
+  onError: (c) => c.json({ error: 'Request body too large', maxBytes: AUTH_MAX_BODY_BYTES }, 413),
+}));
+
 // Mount routes
 app.route('/auth', authRoutes);
 app.route('/analyze', analyzeRoutes);
@@ -184,4 +190,6 @@ console.log(`Starting server on port ${port}...`);
 export default {
   port,
   fetch: app.fetch,
+  // Bun's default is 128 MB; no route needs more than this
+  maxRequestBodySize: SERVER_MAX_BODY_BYTES,
 };
