@@ -24,10 +24,11 @@ describe('parseModelJson', () => {
   });
 
   test('a fence followed by a long whitespace run with no closing fence fails fast', () => {
-    // The old regex took ~0.4s at 2,000 spaces and grew cubically
-    const text = '```json' + ' '.repeat(200_000) + 'x';
+    // The old regex took ~0.4s at 2,000 spaces and grew cubically, so it would
+    // need hours here. The bound is loose so a busy CI runner can't flake it.
+    const text = '```json' + ' '.repeat(1_000_000) + 'x';
     const start = performance.now();
     expect(() => parseModelJson(text)).toThrow();
-    expect(performance.now() - start).toBeLessThan(200);
+    expect(performance.now() - start).toBeLessThan(2_000);
   });
 });

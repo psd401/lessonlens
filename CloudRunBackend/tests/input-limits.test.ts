@@ -216,6 +216,7 @@ describe('/auth body cap', () => {
         })
       );
       expect(res.status).toBe(413);
+      expect(await res.json()).toEqual({ error: 'Request body too large', maxBytes: AUTH_MAX_BODY_BYTES });
     }
   });
 
@@ -235,6 +236,20 @@ describe('server body cap', () => {
   test('Bun is given a body cap above the route caps', () => {
     expect(server.maxRequestBodySize).toBeGreaterThan(MAX_BODY_BYTES);
     expect(server.maxRequestBodySize).toBeLessThan(128 * 1024 * 1024);
+  });
+
+  test('Bun.serve with the exported config rejects a body over the cap on a route with no bodyLimit', async () => {
+    const live = Bun.serve({ ...server, port: 0 });
+    try {
+      const res = await realFetch(`http://localhost:${live.port}/upload/initiate/gcs`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: s(server.maxRequestBodySize + 1024),
+      });
+      expect(res.status).toBe(413);
+    } finally {
+      live.stop(true);
+    }
   });
 });
 
