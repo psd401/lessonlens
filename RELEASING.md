@@ -57,6 +57,16 @@ then published as a GitHub Release. PSD IT's AutoPkg recipe picks up
 
 ## Released
 
+- **v1.3.1** — 2026-11-30, built from `4dd7a8c` (main). Links in coaching
+  chat replies and growth-pattern insights render as plain text (#126), so
+  model-written text can't open an outside URL or another app with one
+  click. Ships after server v1.4.7 (revision `lessonlens-api-00022-dtf`,
+  same day), which needs no app change. Archive already Developer ID with
+  the hardened runtime, so not re-signed; entitlements exactly
+  `com.apple.security.device.audio-input` (matches
+  `expected-entitlements.txt`), unsandboxed on purpose. Config check passed;
+  app and pkg notarized (Accepted) and stapled; `releases/latest` resolves
+  to v1.3.1. Not checked by hand in the signed app.
 - **v1.3.0** — 2026-10-23, built from `9a8b19a` (main, after the 2026-10-23
   history rewrite). Data safety: the store is set aside instead of deleted and
   moves into `com.peninsula.lessonlens/LessonLens.store` on first launch;
