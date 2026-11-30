@@ -55,11 +55,22 @@ export function tokenTypeOf(payload: jose.JWTPayload): TokenType | undefined {
   return payload.exp - payload.iat <= ACCESS_TOKEN_TTL_SECONDS ? 'access' : undefined;
 }
 
+/** Unix time (seconds) when a session that signed in with Google at authTime ends. */
+function sessionEnd(authTime: number): number {
+  return authTime + env.MAX_SESSION_DAYS * 24 * 60 * 60;
+}
+
 /**
  * Signs an access + refresh token pair. auth_time is when the teacher last
  * signed in with Google; /auth/refresh carries it forward unchanged so a
  * session can't be extended past MAX_SESSION_DAYS without a fresh Google
  * sign-in, which re-checks the account's domain.
+ *
+ * Neither token outlives the session: each expires at its normal lifetime or
+ * at auth_time + MAX_SESSION_DAYS, whichever comes first, so a refresh just
+ * before the cap can't buy a further full-length access token. The access
+ * token also carries auth_time so verifySession applies the cap as it is
+ * now configured, including to tokens issued before it was lowered.
  */
 export async function issueTokens(
   subject: string,
@@ -68,22 +79,24 @@ export async function issueTokens(
 ): Promise<{ access_token: string; refresh_token: string; expires_in: number }> {
   const secret = new TextEncoder().encode(env.JWT_SECRET);
   const now = Math.floor(Date.now() / 1000);
+  const end = sessionEnd(authTime);
+  const accessExp = Math.min(now + ACCESS_TOKEN_TTL_SECONDS, end);
 
-  const accessToken = await new jose.SignJWT({ ...accessClaims, token_type: 'access' })
+  const accessToken = await new jose.SignJWT({ ...accessClaims, token_type: 'access', auth_time: authTime })
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt(now)
-    .setExpirationTime(now + ACCESS_TOKEN_TTL_SECONDS)
+    .setExpirationTime(accessExp)
     .setSubject(subject)
     .sign(secret);
 
   const refreshToken = await new jose.SignJWT({ token_type: 'refresh', auth_time: authTime })
     .setProtectedHeader({ alg: 'HS256' })
     .setIssuedAt(now)
-    .setExpirationTime(now + REFRESH_TOKEN_TTL_SECONDS)
+    .setExpirationTime(Math.min(now + REFRESH_TOKEN_TTL_SECONDS, end))
     .setSubject(subject)
     .sign(secret);
 
-  return { access_token: accessToken, refresh_token: refreshToken, expires_in: ACCESS_TOKEN_TTL_SECONDS };
+  return { access_token: accessToken, refresh_token: refreshToken, expires_in: accessExp - now };
 }
 
 /**
@@ -189,7 +202,7 @@ authRoutes.post('/refresh', async (c) => {
     }
 
     const now = Math.floor(Date.now() / 1000);
-    if (now - authTime > env.MAX_SESSION_DAYS * 24 * 60 * 60) {
+    if (now >= sessionEnd(authTime)) {
       return c.json({ error: 'Session expired, sign in again' }, 401);
     }
 
@@ -221,6 +234,16 @@ export async function verifySession(
   try {
     const { payload } = await jose.jwtVerify(token, secret);
     if (tokenTypeOf(payload) !== 'access' || !payload.sub) {
+      return { valid: false, error: 'Invalid or expired token' };
+    }
+    // Access tokens issued before auth_time was added have none; they expire
+    // within ACCESS_TOKEN_TTL_SECONDS of that deploy. A present auth_time
+    // must be a number within the session cap.
+    const authTime = payload.auth_time;
+    if (
+      authTime !== undefined &&
+      (typeof authTime !== 'number' || Math.floor(Date.now() / 1000) >= sessionEnd(authTime))
+    ) {
       return { valid: false, error: 'Invalid or expired token' };
     }
     return { valid: true, userId: payload.sub };
