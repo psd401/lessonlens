@@ -246,8 +246,20 @@ run_cmd "Granting Vertex AI access (roles/aiplatform.user)" \
   gcloud projects add-iam-policy-binding "$GCP_PROJECT" \
     --member="serviceAccount:$SA_EMAIL" --role="roles/aiplatform.user" --condition=None --quiet
 
-if [ "$DRY_RUN" != true ] && gcloud storage buckets describe "gs://$VIDEO_BUCKET" &>/dev/null; then
-  print_success "Bucket gs://$VIDEO_BUCKET exists"
+# Bucket names are global, so a bucket with this name may belong to another
+# project. Only reuse one that this project owns, and re-apply the settings
+# the create branch sets in case it was made without them.
+if [ "$DRY_RUN" != true ] && BUCKET_PROJECT_NUMBER="$(gcloud storage buckets describe "gs://$VIDEO_BUCKET" --raw --format='value(projectNumber)' 2>/dev/null)"; then
+  PROJECT_NUMBER="$(gcloud projects describe "$GCP_PROJECT" --format='value(projectNumber)')"
+  if [ -z "$BUCKET_PROJECT_NUMBER" ] || [ "$BUCKET_PROJECT_NUMBER" != "$PROJECT_NUMBER" ]; then
+    print_error "Bucket gs://$VIDEO_BUCKET exists but is not owned by project $GCP_PROJECT."
+    print_error "Lesson videos must not go to another project's bucket. Stopping."
+    exit 1
+  fi
+  print_success "Bucket gs://$VIDEO_BUCKET exists in project $GCP_PROJECT"
+  run_cmd "Enforcing uniform access, public access prevention and no soft delete on the video bucket" \
+    gcloud storage buckets update "gs://$VIDEO_BUCKET" \
+      --uniform-bucket-level-access --public-access-prevention --soft-delete-duration=0
 else
   run_cmd "Creating video bucket gs://$VIDEO_BUCKET" \
     gcloud storage buckets create "gs://$VIDEO_BUCKET" --project "$GCP_PROJECT" --location "$GCP_REGION" \
