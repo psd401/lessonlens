@@ -1,50 +1,54 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:7d39d8bfc222f128a9425a26da820fd8928c3bf9ef91dd51cb7ef3722edcdf4d",
+  "pageVersion": "sha256:e4eeba8c1c519df10c4305310681bd78d86717bbccf23d26c13427fbf7964663",
   "claims": [
     {
       "id": "claim_7979694740c541a183a71f1f5042c5b7",
-      "statement": "The Cloud Run backend stores no user data: it keeps no database or persistent session store, sessions are self-contained signed JWTs, and its only in-process state is the rate-limit Map.",
+      "statement": "The Cloud Run backend stores no user data: it keeps no database or persistent session store, sessions are self-contained signed JWTs, and its in-process state is the rate-limit Map plus the cached Cloud Run project ID and runtime access token in gcp-auth.ts, which hold no user content.",
       "evidence": [
         {
           "resource": "repo://AGENTS.md",
           "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
         },
         {
+          "resource": "repo://CloudRunBackend/src/gcp-auth.ts",
+          "version": "repo-file-v1:sha256:a33924fba176dc64444411e1eb2357c3837eeab13e34f53723ccf54587e48f2a"
+        },
+        {
           "resource": "repo://CloudRunBackend/src/index.ts",
-          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
         },
         {
           "resource": "repo://CloudRunBackend/src/routes/auth.ts",
-          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+          "version": "repo-file-v1:sha256:bfee7e80b107f85502a4c1ca17190eae96dc1cb50ca2d348f5efb963a97526d9"
         }
       ]
     },
     {
       "id": "claim_60cc4c9471fd4d6e82cf594d62cf4365",
-      "statement": "Session tokens are HS256 JWTs signed with JWT_SECRET in two types: an access token (7-day lifetime, token_type 'access', carries the user object) and a refresh token (30-day lifetime, token_type 'refresh', carries auth_time), both with sub set to the Google subject.",
+      "statement": "Session tokens are HS256 JWTs signed with JWT_SECRET in two types, both with sub set to the Google subject: an access token (token_type 'access', 7-day lifetime, carries auth_time, and on /auth/validate also the user object) and a refresh token (token_type 'refresh', 30-day lifetime, carries auth_time). Each token's expiry is the earlier of its normal lifetime and auth_time plus MAX_SESSION_DAYS.",
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/routes/auth.ts",
-          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+          "version": "repo-file-v1:sha256:bfee7e80b107f85502a4c1ca17190eae96dc1cb50ca2d348f5efb963a97526d9"
         }
       ]
     },
     {
       "id": "claim_ce23ef11fb9b4cbc80001088596709b1",
-      "statement": "verifySession accepts only access-typed tokens with a non-empty sub, so refresh tokens are rejected on every protected route that calls it.",
+      "statement": "verifySession accepts only access-typed tokens with a non-empty sub, and rejects a present auth_time that is not a number or whose session end has passed; refresh tokens are therefore rejected on every protected route that calls it.",
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
-          "version": "repo-file-v1:sha256:af0133b8e8cd641a527117ed4848dcd2debb58665fd6cc063a8a38bc3368a717"
+          "version": "repo-file-v1:sha256:cf11556c63b9d860090c3959aea76e0cb16d39acb4852ca80d61310455b20ebb"
         },
         {
           "resource": "repo://CloudRunBackend/src/routes/auth.ts",
-          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+          "version": "repo-file-v1:sha256:bfee7e80b107f85502a4c1ca17190eae96dc1cb50ca2d348f5efb963a97526d9"
         },
         {
           "resource": "repo://CloudRunBackend/tests/auth.test.ts",
-          "version": "repo-file-v1:sha256:5068caa259671ec41f297b38ba32625ee00a92ed9e97615e0bd929a0096b2ff9"
+          "version": "repo-file-v1:sha256:d643b619c0108f9bc313d98510c8a9992bbaab474375fd63205546e1e63e7b4c"
         }
       ]
     },
@@ -54,31 +58,31 @@
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/routes/auth.ts",
-          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+          "version": "repo-file-v1:sha256:bfee7e80b107f85502a4c1ca17190eae96dc1cb50ca2d348f5efb963a97526d9"
         },
         {
           "resource": "repo://CloudRunBackend/tests/auth.test.ts",
-          "version": "repo-file-v1:sha256:5068caa259671ec41f297b38ba32625ee00a92ed9e97615e0bd929a0096b2ff9"
+          "version": "repo-file-v1:sha256:d643b619c0108f9bc313d98510c8a9992bbaab474375fd63205546e1e63e7b4c"
         }
       ]
     },
     {
       "id": "claim_12d2ac2312204f208739f23d5d81b636",
-      "statement": "/auth/validate verifies the Google ID token against Google's JWKS with issuer accounts.google.com and audience GOOGLE_CLIENT_ID, then requires hd and the email domain to equal ALLOWED_DOMAIN and email_verified to be true, returning 403 on domain or verification failure.",
+      "statement": "/auth/validate verifies the Google ID token against Google's JWKS with issuer https://accounts.google.com or accounts.google.com and audience GOOGLE_CLIENT_ID (401 on verification failure), then requires hd and the email domain to equal ALLOWED_DOMAIN and email_verified to be true, returning 403 on domain or verification-flag failure.",
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/routes/auth.ts",
-          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+          "version": "repo-file-v1:sha256:bfee7e80b107f85502a4c1ca17190eae96dc1cb50ca2d348f5efb963a97526d9"
         }
       ]
     },
     {
       "id": "claim_aae710edd0104fadab3979fc7819b2de",
-      "statement": "/auth/refresh requires a typed refresh token with sub and a numeric auth_time, refuses with 401 once now minus auth_time exceeds MAX_SESSION_DAYS, carries auth_time forward unchanged, performs no domain recheck or database lookup, keeps no denylist, and returns no user field.",
+      "statement": "/auth/refresh requires a typed refresh token with sub and a numeric auth_time, refuses with 401 once now reaches auth_time plus MAX_SESSION_DAYS, carries auth_time forward unchanged, performs no domain recheck or database lookup, keeps no denylist, and returns only access_token, refresh_token and expires_in (no user field).",
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/routes/auth.ts",
-          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+          "version": "repo-file-v1:sha256:bfee7e80b107f85502a4c1ca17190eae96dc1cb50ca2d348f5efb963a97526d9"
         }
       ]
     },
@@ -88,7 +92,7 @@
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/index.ts",
-          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
         }
       ]
     },
@@ -98,7 +102,7 @@
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/tests/auth.test.ts",
-          "version": "repo-file-v1:sha256:5068caa259671ec41f297b38ba32625ee00a92ed9e97615e0bd929a0096b2ff9"
+          "version": "repo-file-v1:sha256:d643b619c0108f9bc313d98510c8a9992bbaab474375fd63205546e1e63e7b4c"
         },
         {
           "resource": "repo://CloudRunBackend/tests/index.test.ts",
@@ -116,7 +120,7 @@
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/index.ts",
-          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
         }
       ]
     },
@@ -126,21 +130,21 @@
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/index.ts",
-          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
         }
       ]
     },
     {
       "id": "claim_05d33f4a8ff84e63bb6c46ca6519a4a3",
-      "statement": "The GET rate-limit endpoints report quota state through getRateLimitStatus without consuming quota, and clients should use them rather than response headers.",
+      "statement": "The GET rate-limit endpoints for text, video and chat report quota state through getRateLimitStatus without consuming quota.",
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/index.ts",
-          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
         },
         {
           "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
-          "version": "repo-file-v1:sha256:af0133b8e8cd641a527117ed4848dcd2debb58665fd6cc063a8a38bc3368a717"
+          "version": "repo-file-v1:sha256:cf11556c63b9d860090c3959aea76e0cb16d39acb4852ca80d61310455b20ebb"
         },
         {
           "resource": "repo://CloudRunBackend/src/routes/chat.ts",
@@ -158,7 +162,7 @@
         },
         {
           "resource": "repo://CloudRunBackend/src/index.ts",
-          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
         }
       ]
     },
@@ -198,19 +202,19 @@
     },
     {
       "id": "claim_d1bc85df5c59488d9847eef68b37d302",
-      "statement": "Authentication is a per-route verifySession call rather than shared middleware: the analyze, analyze-video, chat and upload routes each invoke it, and the only app-wide body guard is a 2 MiB bodyLimit on /analyze/* and /chat/* that returns 413.",
+      "statement": "Authentication is a per-route verifySession call rather than shared middleware: the analyze, analyze-video, chat and upload routes each invoke it. The app-wide body guards are a 2 MiB bodyLimit on /analyze/* and /chat/* and a 16 KiB bodyLimit on /auth/*, both returning 413.",
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/index.ts",
-          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
         },
         {
           "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts",
-          "version": "repo-file-v1:sha256:54f076632a964f0a8e210011e67f7057e15cf8f5433719f51dbad149b9cd8a00"
+          "version": "repo-file-v1:sha256:4734df98a8a763addaa081ddeb41345202fabe3ec449333d331439bcfbd4b2ef"
         },
         {
           "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
-          "version": "repo-file-v1:sha256:af0133b8e8cd641a527117ed4848dcd2debb58665fd6cc063a8a38bc3368a717"
+          "version": "repo-file-v1:sha256:cf11556c63b9d860090c3959aea76e0cb16d39acb4852ca80d61310455b20ebb"
         },
         {
           "resource": "repo://CloudRunBackend/src/routes/chat.ts",
@@ -232,7 +236,7 @@
         },
         {
           "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
-          "version": "repo-file-v1:sha256:af0133b8e8cd641a527117ed4848dcd2debb58665fd6cc063a8a38bc3368a717"
+          "version": "repo-file-v1:sha256:cf11556c63b9d860090c3959aea76e0cb16d39acb4852ca80d61310455b20ebb"
         },
         {
           "resource": "repo://CloudRunBackend/tests/gemini-logging.test.ts",
@@ -246,17 +250,55 @@
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
-          "version": "repo-file-v1:sha256:af0133b8e8cd641a527117ed4848dcd2debb58665fd6cc063a8a38bc3368a717"
+          "version": "repo-file-v1:sha256:cf11556c63b9d860090c3959aea76e0cb16d39acb4852ca80d61310455b20ebb"
         },
         {
           "resource": "repo://CloudRunBackend/src/routes/chat.ts",
           "version": "repo-file-v1:sha256:85bc494177b176a69d4a4f3c01d31156c018a68a23bd8667845e4b601295310f"
         }
       ]
+    },
+    {
+      "id": "claim_738d07d5dd4145d2ab2e6ee4986218b4",
+      "statement": "Rate-limit quota is consumed before request validation and the Gemini call: checkRateLimit runs right after verifySession and before the JSON body is parsed, so a request later rejected with 400 or failing at Gemini still uses a slot.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
+          "version": "repo-file-v1:sha256:cf11556c63b9d860090c3959aea76e0cb16d39acb4852ca80d61310455b20ebb"
+        }
+      ]
+    },
+    {
+      "id": "claim_7b8ea73e9510494eaf35f7d6498562cd",
+      "statement": "POST /upload/initiate/gcs authenticates the caller and returns 503 when VIDEO_BUCKET is unset, but it performs no rate-limit check before starting a resumable Cloud Storage upload.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/upload.ts",
+          "version": "repo-file-v1:sha256:fa751e3e2a55a4501143764f38ef94455e9d0a588369d935b702fdeef23409da"
+        }
+      ]
+    },
+    {
+      "id": "claim_403364bac37149839f93b9a6676fad21",
+      "statement": "Bun's server-level maxRequestBodySize is set to 4 MiB (twice the 2 MiB route cap), so routes without a bodyLimit, including /upload, still have a total body ceiling.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/input-limits.ts",
+          "version": "repo-file-v1:sha256:4bbfe3baec1cd45de4e278b0c9168b147ab77575c15b7e9c3d72da03f7ae8a20"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:10:20.767Z"
+    "at": "2026-12-07T08:09:23.742Z"
   }
 }

@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:801804f99fb7e9916e65efd84ae10dc1b87d3ecf28fb48103b82c12556c6b79e",
+  "claims": [
+    {
+      "id": "claim_faaa1c8101794d61840c7c2629af7960",
+      "statement": "LIMITS caps the strings in prompt-bound requests: technique id and name at 100 characters, technique description at 1,500, up to 12 look-fors or exemplar phrases of 300 characters each, pause preceding and following text at 300, chat message content at 16,000, chat analysis and technique-evaluation summaries at 40,000, reflection summary at 20,000, and up to 20 technique names of 100 characters.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/input-limits.ts",
+          "version": "repo-file-v1:sha256:4bbfe3baec1cd45de4e278b0c9168b147ab77575c15b7e9c3d72da03f7ae8a20"
+        }
+      ]
+    },
+    {
+      "id": "claim_cb6ee92e64f04ddfb43c2d0cddf92711",
+      "statement": "Field checkers reject rather than truncate: each checker returns null when input fits or a LimitError with error, field path and maxLength or maxItems, and the comparisons are inclusive so a value exactly at its cap is accepted.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/input-limits.ts",
+          "version": "repo-file-v1:sha256:4bbfe3baec1cd45de4e278b0c9168b147ab77575c15b7e9c3d72da03f7ae8a20"
+        }
+      ]
+    },
+    {
+      "id": "claim_b90bd42298db400093a76d898e8522ce",
+      "statement": "The 2 MiB MAX_BODY_BYTES cap is Hono bodyLimit middleware on /analyze/* and /chat/* registered in src/index.ts before the routes are mounted; an oversized body receives a 413 JSON response before the handler's auth and rate-limit logic runs.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
+          "version": "repo-file-v1:sha256:cf11556c63b9d860090c3959aea76e0cb16d39acb4852ca80d61310455b20ebb"
+        }
+      ]
+    },
+    {
+      "id": "claim_4907de7977c44466b431ba355a16f8ae",
+      "statement": "AUTH_MAX_BODY_BYTES caps unauthenticated /auth/* request bodies at 16 KiB through a bodyLimit middleware in src/index.ts that returns 413 with the same JSON error shape.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/input-limits.ts",
+          "version": "repo-file-v1:sha256:4bbfe3baec1cd45de4e278b0c9168b147ab77575c15b7e9c3d72da03f7ae8a20"
+        }
+      ]
+    },
+    {
+      "id": "claim_5023c213a0e440d1ad9206fe82ed8549",
+      "statement": "SERVER_MAX_BODY_BYTES is 2 times MAX_BODY_BYTES (4 MiB) and is exported as the Bun server maxRequestBodySize, so it bounds every route including routes without a bodyLimit such as /upload, and it is set above the route cap so the route bodyLimit answers first.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/input-limits.ts",
+          "version": "repo-file-v1:sha256:4bbfe3baec1cd45de4e278b0c9168b147ab77575c15b7e9c3d72da03f7ae8a20"
+        }
+      ]
+    },
+    {
+      "id": "claim_9852da2abff04946a08caf09488ebef3",
+      "statement": "Transcript length (100,000 characters), the technique count (20) and the pause count (100) for /analyze, the transcript length and 50-message count for /chat, and the 20-technique count for /analyze/video are literal constants in the route handlers, not entries in LIMITS, so changing LIMITS does not change them.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts",
+          "version": "repo-file-v1:sha256:4734df98a8a763addaa081ddeb41345202fabe3ec449333d331439bcfbd4b2ef"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
+          "version": "repo-file-v1:sha256:cf11556c63b9d860090c3959aea76e0cb16d39acb4852ca80d61310455b20ebb"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts",
+          "version": "repo-file-v1:sha256:85bc494177b176a69d4a4f3c01d31156c018a68a23bd8667845e4b601295310f"
+        }
+      ]
+    },
+    {
+      "id": "claim_29ad91e41872406a9c68b0260757bcf8",
+      "statement": "POST /analyze validates techniques with checkTechniques and pauseData with checkPauseData; checkPauseData requires a summary object and a pauses list and type-checks the numeric summary and pause fields, so a string in a numeric slot cannot carry uncapped text into the prompt.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/input-limits.ts",
+          "version": "repo-file-v1:sha256:4bbfe3baec1cd45de4e278b0c9168b147ab77575c15b7e9c3d72da03f7ae8a20"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
+          "version": "repo-file-v1:sha256:cf11556c63b9d860090c3959aea76e0cb16d39acb4852ca80d61310455b20ebb"
+        }
+      ]
+    },
+    {
+      "id": "claim_243b0714db6441beb8e91c77f2af9538",
+      "statement": "POST /analyze/video runs only the technique count check and checkTechniques, and does so after the video storage configuration check and the gcsObject ownership check, so the video path has no transcript or pause-data validation.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts",
+          "version": "repo-file-v1:sha256:4734df98a8a763addaa081ddeb41345202fabe3ec449333d331439bcfbd4b2ef"
+        }
+      ]
+    },
+    {
+      "id": "claim_5da75b3d3ae24ff6a1268f180c186be9",
+      "statement": "POST /chat runs checkChatFields over analysis_summary, technique_evaluations_summary, reflection_summary, technique_names and each messages[i].content; the message role string is not validated by the checker.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/input-limits.ts",
+          "version": "repo-file-v1:sha256:4bbfe3baec1cd45de4e278b0c9168b147ab77575c15b7e9c3d72da03f7ae8a20"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts",
+          "version": "repo-file-v1:sha256:85bc494177b176a69d4a4f3c01d31156c018a68a23bd8667845e4b601295310f"
+        }
+      ]
+    },
+    {
+      "id": "claim_ea154d4bd58747b58e7839abfee002db",
+      "statement": "The transcript in /analyze and /chat is checked only by a length comparison in the handler and is not passed through checkString, so a non-string transcript skips the type check applied to other capped fields.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
+          "version": "repo-file-v1:sha256:cf11556c63b9d860090c3959aea76e0cb16d39acb4852ca80d61310455b20ebb"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts",
+          "version": "repo-file-v1:sha256:85bc494177b176a69d4a4f3c01d31156c018a68a23bd8667845e4b601295310f"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ee1562ca4834d0c96d0fedcbeb0ff2f",
+      "statement": "Rate limiting runs before JSON parsing and field validation in each prompt handler, so a request rejected by a field or count cap has already consumed a rate-limit slot.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts",
+          "version": "repo-file-v1:sha256:4734df98a8a763addaa081ddeb41345202fabe3ec449333d331439bcfbd4b2ef"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
+          "version": "repo-file-v1:sha256:cf11556c63b9d860090c3959aea76e0cb16d39acb4852ca80d61310455b20ebb"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts",
+          "version": "repo-file-v1:sha256:85bc494177b176a69d4a4f3c01d31156c018a68a23bd8667845e4b601295310f"
+        }
+      ]
+    },
+    {
+      "id": "claim_4ef163abd9114ec18d5875961383ed6c",
+      "statement": "input-limits.test.ts asserts that rejected field-cap requests on /analyze, /analyze/video and /chat make zero fake Gemini calls, and it checks the returned field path for the description, name, pause text, summary, reflection and message rejections.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/tests/input-limits.test.ts",
+          "version": "repo-file-v1:sha256:4be9891cf04a94ad06b32f48c2167041c07cb05a402f90e73f30930e33fa5587"
+        }
+      ]
+    },
+    {
+      "id": "claim_802968e9022848e3b46e7bb5a1218116",
+      "statement": "input-limits.test.ts covers the total body cap with a 413 on /analyze and /chat, the /auth body cap with a 413 on /auth/validate and /auth/refresh while a token-sized body reaches the handler, and the server body cap with a live Bun.serve returning 413 on /upload/initiate/gcs.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/tests/input-limits.test.ts",
+          "version": "repo-file-v1:sha256:4be9891cf04a94ad06b32f48c2167041c07cb05a402f90e73f30930e33fa5587"
+        }
+      ]
+    },
+    {
+      "id": "claim_d21db33032fe45a082d74123aa8392b6",
+      "statement": "input-limits.test.ts has no rejection case for the transcript length, technique count, pause count, message count, technique-evaluation summary or technique-name list caps; those limits are exercised only by at-cap acceptance cases.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/tests/input-limits.test.ts",
+          "version": "repo-file-v1:sha256:4be9891cf04a94ad06b32f48c2167041c07cb05a402f90e73f30930e33fa5587"
+        }
+      ]
+    },
+    {
+      "id": "claim_f4b51b3c172b467e8e06110a07f838b4",
+      "statement": "The backend rejects video uploads whose fileSize exceeds its 2 GB MAX_FILE_SIZE with a 400 in POST /upload/initiate/gcs, a cap that is outside LIMITS and the body caps.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/upload.ts",
+          "version": "repo-file-v1:sha256:fa751e3e2a55a4501143764f38ef94455e9d0a588369d935b702fdeef23409da"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T08:09:23.742Z"
+  }
+}

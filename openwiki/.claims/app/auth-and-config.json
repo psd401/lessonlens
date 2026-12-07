@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ad39d03f139b7bc15b8361dec65fc8adb61fff5dcfbc9cb295eb52c19ed0e9b5",
+  "pageVersion": "sha256:935c2f2e6c27ebea2af33e405c7dd7bd0ed0116e42eba969969beb8ba4fdfa7a",
   "claims": [
     {
       "id": "claim_069d46e92502438f9543e9645bea20d8",
@@ -42,7 +42,7 @@
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/routes/auth.ts",
-          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+          "version": "repo-file-v1:sha256:bfee7e80b107f85502a4c1ca17190eae96dc1cb50ca2d348f5efb963a97526d9"
         }
       ]
     },
@@ -58,11 +58,11 @@
     },
     {
       "id": "claim_43f8fea66ea04765b9d7b2f215212da5",
-      "statement": "The backend issues an HS256-signed access token (token_type access, 7-day lifetime) and a refresh token (token_type refresh, 30-day lifetime, auth_time claim) from JWT_SECRET, and /auth/validate returns access_token, refresh_token, expires_in and user.",
+      "statement": "The backend issues an HS256-signed access token (token_type access, 7-day lifetime, sub and auth_time claims) and a refresh token (token_type refresh, 30-day lifetime, sub and auth_time claims) from JWT_SECRET; /auth/validate returns access_token, refresh_token, expires_in and user, while /auth/refresh returns access_token, refresh_token and expires_in without user.",
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/routes/auth.ts",
-          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+          "version": "repo-file-v1:sha256:bfee7e80b107f85502a4c1ca17190eae96dc1cb50ca2d348f5efb963a97526d9"
         }
       ]
     },
@@ -72,11 +72,11 @@
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/routes/auth.ts",
-          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+          "version": "repo-file-v1:sha256:bfee7e80b107f85502a4c1ca17190eae96dc1cb50ca2d348f5efb963a97526d9"
         },
         {
           "resource": "repo://CloudRunBackend/tests/auth.test.ts",
-          "version": "repo-file-v1:sha256:5068caa259671ec41f297b38ba32625ee00a92ed9e97615e0bd929a0096b2ff9"
+          "version": "repo-file-v1:sha256:d643b619c0108f9bc313d98510c8a9992bbaab474375fd63205546e1e63e7b4c"
         }
       ]
     },
@@ -86,11 +86,11 @@
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/routes/auth.ts",
-          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+          "version": "repo-file-v1:sha256:bfee7e80b107f85502a4c1ca17190eae96dc1cb50ca2d348f5efb963a97526d9"
         },
         {
           "resource": "repo://CloudRunBackend/tests/auth.test.ts",
-          "version": "repo-file-v1:sha256:5068caa259671ec41f297b38ba32625ee00a92ed9e97615e0bd929a0096b2ff9"
+          "version": "repo-file-v1:sha256:d643b619c0108f9bc313d98510c8a9992bbaab474375fd63205546e1e63e7b4c"
         }
       ]
     },
@@ -100,7 +100,7 @@
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/routes/auth.ts",
-          "version": "repo-file-v1:sha256:7255452b4650921397717d1674394c591cdd013c139e35e9641cc87bddf4ec81"
+          "version": "repo-file-v1:sha256:bfee7e80b107f85502a4c1ca17190eae96dc1cb50ca2d348f5efb963a97526d9"
         },
         {
           "resource": "repo://LessonLens/LessonLens/Features/Authentication/AuthService.swift",
@@ -210,7 +210,7 @@
         },
         {
           "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj",
-          "version": "repo-file-v1:sha256:1cdef056b2e945fda35601f8f1dce32e3383bfb767f2dcdd53021d82dec280d5"
+          "version": "repo-file-v1:sha256:1d0d49c591b92f9b519c2c4169547a5a0ccc58f4052d9cc680b04614ab4d0acb"
         },
         {
           "resource": "repo://LessonLens/LessonLens/Resources/Info.plist",
@@ -274,7 +274,7 @@
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/index.ts",
-          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
         }
       ]
     },
@@ -308,17 +308,97 @@
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/tests/auth.test.ts",
-          "version": "repo-file-v1:sha256:5068caa259671ec41f297b38ba32625ee00a92ed9e97615e0bd929a0096b2ff9"
+          "version": "repo-file-v1:sha256:d643b619c0108f9bc313d98510c8a9992bbaab474375fd63205546e1e63e7b4c"
         },
         {
           "resource": "repo://LessonLens/LessonLens/Features/Authentication/AuthService.swift",
           "version": "repo-file-v1:sha256:b8ad759a06e8be863dcb697c4528c9225c670386ff7d6246f03d0de7981c7cf6"
         }
       ]
+    },
+    {
+      "id": "claim_f9042512a9894b6da5faea13d2306de9",
+      "statement": "Both backend session tokens expire at the earlier of their normal lifetime and auth_time plus MAX_SESSION_DAYS, so a refresh close to the session cap yields an access token that ends at the cap rather than a full 7-day token; MAX_SESSION_DAYS defaults to 30 days.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts",
+          "version": "repo-file-v1:sha256:bfee7e80b107f85502a4c1ca17190eae96dc1cb50ca2d348f5efb963a97526d9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/auth.test.ts",
+          "version": "repo-file-v1:sha256:d643b619c0108f9bc313d98510c8a9992bbaab474375fd63205546e1e63e7b4c"
+        }
+      ]
+    },
+    {
+      "id": "claim_2ae0e036c9b54598b70cdcadc2b17b4e",
+      "statement": "The backend verifySession also enforces the session cap: a present auth_time must be a number and the session must still be within MAX_SESSION_DAYS, so an access token whose session has passed the cap is rejected even if its own exp is later, while a typed access token without auth_time is still accepted.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts",
+          "version": "repo-file-v1:sha256:bfee7e80b107f85502a4c1ca17190eae96dc1cb50ca2d348f5efb963a97526d9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/auth.test.ts",
+          "version": "repo-file-v1:sha256:d643b619c0108f9bc313d98510c8a9992bbaab474375fd63205546e1e63e7b4c"
+        }
+      ]
+    },
+    {
+      "id": "claim_8548a9eee4c34c499a3d9537ccc3c192",
+      "statement": "The backend index module throws at startup unless JWT_SECRET is at least 32 characters, GOOGLE_CLIENT_ID is non-empty, and MAX_SESSION_DAYS is a whole number of at least 1; the GOOGLE_CLIENT_ID check exists because without a client ID the audience check would be skipped and any Google client's ID tokens would be accepted.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/auth.test.ts",
+          "version": "repo-file-v1:sha256:d643b619c0108f9bc313d98510c8a9992bbaab474375fd63205546e1e63e7b4c"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/index.test.ts",
+          "version": "repo-file-v1:sha256:a3cdd959701a4e51b06d5020434607e3f446b14f4ea67be0df5156e027829a86"
+        }
+      ]
+    },
+    {
+      "id": "claim_704fd7a449b940e8828c3838ac99c534",
+      "statement": "The district name appears in several app files besides LoginView.swift (SettingsView.swift, TermsAndPrivacyView.swift, PDFPageView.swift, TeachingFramework.swift) and in the copyright lines of Info.plist and project.pbxproj; configure-app.sh rewrites only the LoginView.swift occurrence, so rebranding is incomplete after running it.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj",
+          "version": "repo-file-v1:sha256:1d0d49c591b92f9b519c2c4169547a5a0ccc58f4052d9cc680b04614ab4d0acb"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Export/PDF/PDFPageView.swift",
+          "version": "repo-file-v1:sha256:833b7f597c8727da0ebff8ceea15ac38802df65d4a3c714202e62a541728afea"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Legal/TermsAndPrivacyView.swift",
+          "version": "repo-file-v1:sha256:03c36b079da4aef95fab78855753773fa3c9c92509f3ad1f091599bbb949e0a3"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Settings/SettingsView.swift",
+          "version": "repo-file-v1:sha256:e609c2f559b8133d9f2199576909a4adc434e031b9d4bd56718d0150bf24279b"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Resources/Info.plist",
+          "version": "repo-file-v1:sha256:8b292324c74051f05746b84b97bc84ad2c6e8426305d403f4f67e6ff48ee81d9"
+        },
+        {
+          "resource": "repo://scripts/configure-app.sh",
+          "version": "repo-file-v1:sha256:12f0329e0b5a6a01201c8ddd57622ceb243bf83d6d17f007643d11f55b9df432"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:10:20.767Z"
+    "at": "2026-12-07T08:09:23.742Z"
   }
 }

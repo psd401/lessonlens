@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:08269184c6ab54723116f02a50fae307f2f08d923b8a1d7aefcd068e72952942",
+  "pageVersion": "sha256:8cc2192d539b47943bb9318e5e65d4baa680a4cdca9c9bc564838f7c1eabb35f",
   "claims": [
     {
       "id": "claim_d8a4a7690e654ae6aa84ad1939023c6f",
@@ -46,7 +46,7 @@
     },
     {
       "id": "claim_139892ffa5b349ae8e3d7e75843c2439",
-      "statement": "Text analysis sets analyzing once a session token is obtained; success clears reflection and chat sessions, stores the analysis with its framework id, and sets complete, while cancellation or any error reverts the recording to transcribed.",
+      "statement": "Text analysis sets the recording to analyzing as soon as the analysis starts, before the session token is requested; success clears reflection and chat sessions, stores the analysis with its framework id, and sets complete, while cancellation or any error reverts the recording to transcribed.",
       "evidence": [
         {
           "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L244-L290",
@@ -211,7 +211,7 @@
       "statement": "Video Analysis compresses the video to a 720p copy, rejects copies over 2 GB, uploads the copy to a Cloud Storage URL issued by the backend, then calls /analyze/video with a 600-second timeout; the backend deletes the uploaded object in a finally block and the client deletes its local compressed copy.",
       "evidence": [
         {
-          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L154-L158",
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L155-L159",
           "version": "repo-lines-v1:sha256:4af82dfdaaeeeb954c0723ca95e0fb99982ce5a58713d7537ef67fda65c0fe44:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZiOWFiZjBiYTJlMWI5MWM3ZDg3YTI4MzY0MTcxNTU3NTY2MjJiMGVmOWNjMTM2YWVhNjg1ZTc0YjNiMTgyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWI2OTI5YTQwMDAyOTBmZTA4NmMwOTAzZGIwNzFmMDBkNDQ1OTlmNWU1NTNiNmQxMDJkNmU0ZWExNjZkZTllZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzc5MjllOTFlMGY5OWMzZTgyNWRlNjliNDM1ZmI2NDg0ZDFiMGExZGYyZjQ2NTYxYWJmMWEyOWYwNDE4OGI4OCJ9"
         },
         {
@@ -290,7 +290,7 @@
     },
     {
       "id": "claim_334e02d1d871459a93fbc6fae9013cfb",
-      "statement": "Deleting a session removes its audio and video files only after the deletion saves successfully, and removeUnreferencedMedia never removes a file still used by another recording or with an unsafe name.",
+      "statement": "Deleting a session removes its audio and video files only after the deletion saves successfully; if the save fails the delete is rolled back and no file is removed. removeUnreferencedMedia never removes a file still used by another recording or with an unsafe name.",
       "evidence": [
         {
           "resource": "repo://LessonLens/LessonLens/Core/Models/Recording.swift#L203-L260",
@@ -323,10 +323,24 @@
           "version": "repo-file-v1:sha256:dfd2da213086a609ca1a15aa54242f42d52df646d134756887bcd8f4909115b4"
         }
       ]
+    },
+    {
+      "id": "claim_2c442ab7da614efea1308f00c2a2ae5d",
+      "statement": "The live recorder stops itself when the 90-minute maximum is reached, and NewRecordingView then saves the session as recorded, just as the Stop button does.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/NewRecordingView.swift#L133-L140",
+          "version": "repo-lines-v1:sha256:365fa7ddea4b5445b5a67e5bfd60c16b581e5b3aa4665fe662d3a4111a17cc80:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ1M2U2YWU5OGViZDkwZTdlN2I1OGIyMDUwN2MwNTI1MjU1Yzk5ZjFjMDVlMmMzOTQzY2I2ZGNhMDIzOTVjZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZiMDQ0OTE0Njk3MjJlODM2M2E5NGU0MDQ0NTM4ZTAxM2EyYTIxN2UzNmIxZTU2OGJhNjBhY2I3YjRjOGYyZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjExZDcyOGI4MTk2YzBmMzA0YzA0MTgzY2Q1ZDQ5MGVkNTg1M2Y0YWJjMDVmYTM5ZjAwMWI0ODBjMDBlNTMwYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTU4ZjViZTA3M2VkM2U2MDc1NzAzZTAxYWQxM2M1NTBiNDBkZWIzZWUyZDViMzA1OTRlODA1YjA2NmQ5OGNkZCJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingService.swift#L175-L190",
+          "version": "repo-lines-v1:sha256:6ce2236fe47490fa78a364707f59ec7647e641e96c6e61a74be17c18cea25919:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExZDE5NTMyYmMzYmQxNWFkMjM5NGQzYzZmY2Y2NjE4MDUyY2FhZWUyZmVhMjZkYTQ2Y2E5MzA4Y2Q2YmQzYzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzNTdmOWVmNmEwOTZlNWMzOTBkMTIyOGJiMGEzY2U4NjNhZjQyYzk1NDFkNThkMTY3Y2JhZjY1N2JiNTJhNzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA2MzJjZWQzM2Y2MTM2YmFkMmQ2MDkxYjJmZmEyMTczODM0N2MxYjA3NWVlYWJmZTU0ZThkNGRhYWUwODI3MjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4MWQ5ZWNhMTFlZWRkM2VlNWNlZjZhZDVjNDhmNjU4MDI2OGM2YmYyYjY4MTYyYjBmZTliNzc1OGY5ZDE3ZGIifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:10:20.767Z"
+    "at": "2026-12-07T08:09:23.742Z"
   }
 }

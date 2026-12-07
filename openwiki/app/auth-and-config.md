@@ -29,7 +29,7 @@ openwiki:
     - bash scripts/check-app-config.sh /path/to/LessonLens.app
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:10:20.767Z
+    at: 2026-12-07T08:09:23.742Z
 sources:
   - id: openwiki-source-ea70eb6c045047448e446296
     resource: repo://.gitignore
@@ -41,6 +41,8 @@ sources:
     resource: repo://CloudRunBackend/src/routes/auth.ts
   - id: openwiki-source-e019ebd836e0a5533f2beb8e
     resource: repo://CloudRunBackend/tests/auth.test.ts
+  - id: openwiki-source-cbbd32a59e5e6c9b25c71885
+    resource: repo://CloudRunBackend/tests/index.test.ts
   - id: openwiki-source-ed4b8217a96a62ba1aa9fe85
     resource: repo://LessonLens/Config/Local.example.xcconfig
   - id: openwiki-source-eb4fcaf4d35ddd88be1711f3
@@ -63,8 +65,14 @@ sources:
     resource: repo://LessonLens/LessonLens/Features/Chat/ChatPanelView.swift
   - id: openwiki-source-fff11b7beb03c0dbfeb74159
     resource: repo://LessonLens/LessonLens/Features/Chat/ChatService.swift
+  - id: openwiki-source-8cc3c686893545d2a427f0d2
+    resource: repo://LessonLens/LessonLens/Features/Export/PDF/PDFPageView.swift
+  - id: openwiki-source-35b931922426bb9666739ed8
+    resource: repo://LessonLens/LessonLens/Features/Legal/TermsAndPrivacyView.swift
   - id: openwiki-source-eb5e472ac00cdf98f93e270d
     resource: repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift
+  - id: openwiki-source-76a285fb541eb8d7547ecc88
+    resource: repo://LessonLens/LessonLens/Features/Settings/SettingsView.swift
   - id: openwiki-source-dbbbcbbd0da072da8b621e30
     resource: repo://LessonLens/LessonLens/Resources/Info.plist
   - id: openwiki-source-8e71275e2a8c5f4dfc9698f8
@@ -75,7 +83,7 @@ sources:
     resource: repo://scripts/package.sh
   - id: openwiki-source-f316b2ce8fd90722feb564a8
     resource: repo://scripts/sign-and-package.sh
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
 ---
 
 # Authentication, sessions and district configuration
@@ -121,10 +129,11 @@ On success the app builds a `SessionToken` (`accessToken`, `refreshToken`, `expi
 
 Token shape and lifetime are set by the backend. `issueTokens` signs both tokens with HS256 using `JWT_SECRET`:
 
-- Access token: `token_type: 'access'`, 7-day lifetime, `sub` set to the Google subject, plus the `user` object on validate.
-- Refresh token: `token_type: 'refresh'`, 30-day lifetime, and an `auth_time` claim recording the last Google sign-in.
+- Access token: `token_type: 'access'`, 7-day lifetime, `sub` set to the Google subject, and an `auth_time` claim. `/auth/validate` also returns the `user` object.
+- Refresh token: `token_type: 'refresh'`, 30-day lifetime, `sub`, and an `auth_time` claim recording the last Google sign-in.
+- Both tokens expire at the earlier of their normal lifetime and `auth_time + MAX_SESSION_DAYS`. A refresh close to the cap therefore yields an access token that ends at the cap, not a full 7-day token.
 
-`/auth/refresh` accepts only a typed refresh token with `sub` and `auth_time`. It rejects a refresh older than `MAX_SESSION_DAYS` measured from `auth_time`, so a chain of refreshes cannot extend a session past that cap without a new Google sign-in. The service is stateless, so an old refresh token stays valid until it expires; there is no server-side revocation list.
+`/auth/refresh` accepts only a typed refresh token with `sub` and `auth_time`. It rejects a refresh once `now` reaches the session end, `auth_time + MAX_SESSION_DAYS`, so a chain of refreshes cannot extend a session past that cap without a new Google sign-in. Each refresh carries `auth_time` forward unchanged. The service is stateless, so an old refresh token stays valid until it expires; there is no server-side revocation list.
 
 `AuthService.getValidSession(updating:)` is the app's recovery path. It tries three steps in order:
 
@@ -142,7 +151,7 @@ Who calls this path:
 - A `AuthError.cancelled` from these callers is treated as a silent revert rather than an error. See [lesson workflow](lesson-workflow.md).
 - `AuthService.refreshSessionIfNeeded()` (refresh when under an hour remains) has no callers in the app today.
 
-Backend token checks: `verifySession` (used by the analyze, video, chat and upload routes) accepts only tokens typed `access` with a non-empty `sub`. A refresh token presented as a bearer token is rejected. Untyped tokens are accepted only if they are access-length (7 days or less) for the transition period; untyped 30-day refresh tokens are never accepted.
+Backend token checks: `verifySession` (used by the analyze, video, chat and upload routes) accepts only tokens typed `access` with a non-empty `sub`. A refresh token presented as a bearer token is rejected. Untyped tokens are accepted only if they are access-length (7 days or less) for the transition period; untyped 30-day refresh tokens are never accepted. A present `auth_time` must be a number and the session must still be inside `MAX_SESSION_DAYS`, so an access token whose session has passed the cap is rejected even if its own `exp` is later. A typed access token without `auth_time` is still accepted.
 
 ### Storage and sign-out
 
@@ -153,7 +162,7 @@ Backend token checks: `verifySession` (used by the analyze, video, chat and uplo
 
 ## District configuration
 
-Per-district values are never in source. The chain is:
+Per-district values are never in source. They live only in the git-ignored `LessonLens/Config/Local.xcconfig`; this page names the keys and the flow, not their values. The chain is:
 
 ```mermaid
 flowchart LR
@@ -164,8 +173,8 @@ flowchart LR
 ```
 
 1. `LessonLens/Config/Local.xcconfig` holds the district values. It is git-ignored and is written by `scripts/configure-app.sh`. The template is `Local.example.xcconfig`, which must be copied if the script is not used.
-2. `Shared.xcconfig` declares the `LL_*` defaults and then `#include? "Local.xcconfig"`, so values in `Local.xcconfig` override the defaults. The project-level build configurations use `Shared.xcconfig` as their base configuration. The shipped defaults are `LL_BUNDLE_ID = com.example.lessonlens` and empty values for the other keys.
-3. `Info.plist` maps the values to `LLBackendHost` (`$(LL_BACKEND_HOST)`), `LLAllowedDomain` (`$(LL_ALLOWED_DOMAIN)`), `LLGoogleClientIDPrefix` (`$(LL_GOOGLE_CLIENT_ID_PREFIX)`), and the `com.googleusercontent.apps.$(LL_GOOGLE_CLIENT_ID_PREFIX)` URL scheme. The bundle identifier comes from `PRODUCT_BUNDLE_IDENTIFIER`, which the project sets to `$(LL_BUNDLE_ID)` (and `$(LL_BUNDLE_ID).tests` for tests). Signing uses `LL_DEVELOPMENT_TEAM`.
+2. `Shared.xcconfig` declares the `LL_*` defaults and then `#include? "Local.xcconfig"`, so values in `Local.xcconfig` override the defaults. The project's build configurations use `Shared.xcconfig` as their base configuration. The shipped defaults are `LL_BUNDLE_ID = com.example.lessonlens` and empty values for the other keys.
+3. `Info.plist` maps the values to `LLBackendHost` (`$(LL_BACKEND_HOST)`), `LLAllowedDomain` (`$(LL_ALLOWED_DOMAIN)`), `LLGoogleClientIDPrefix` (`$(LL_GOOGLE_CLIENT_ID_PREFIX)`), and the `com.googleusercontent.apps.$(LL_GOOGLE_CLIENT_ID_PREFIX)` URL scheme. The bundle identifier comes from `PRODUCT_BUNDLE_IDENTIFIER`, which `project.pbxproj` sets to `$(LL_BUNDLE_ID)` (and `$(LL_BUNDLE_ID).tests` for tests). Signing uses `LL_DEVELOPMENT_TEAM` through `DEVELOPMENT_TEAM`.
 4. `AppConfiguration.load()` reads the three `LL*` keys at startup through `ServiceContainer`. A missing or empty host becomes `backend-not-configured.invalid`. The OAuth client ID is rebuilt as `<prefix>.apps.googleusercontent.com`, and an empty prefix produces an empty client ID, which is what makes sign-in fail.
 
 | xcconfig key | Meaning |
@@ -176,20 +185,30 @@ flowchart LR
 | `LL_GOOGLE_CLIENT_ID_PREFIX` | OAuth client id without `.apps.googleusercontent.com` |
 | `LL_ALLOWED_DOMAIN` | must equal backend `ALLOWED_DOMAIN` |
 
-`configure-app.sh` prompts for these values, derives the host (stripping the scheme and path) and the client-ID prefix, and writes `Local.xcconfig`. It refuses to overwrite an existing file without confirmation. Its optional branding step replaces the literal "Peninsula School District" heading in `LoginView.swift`; that string is otherwise shipped in source, and the Info.plist copyright line also names the district.
+`configure-app.sh` prompts for these values, derives the host (stripping the scheme and path) and the client-ID prefix, and writes `Local.xcconfig`. It asks before overwriting an existing file. Its optional branding step replaces the district name in `LoginView.swift` only. The same name also appears in `SettingsView.swift`, `TermsAndPrivacyView.swift`, `PDFPageView.swift`, `TeachingFramework.swift`, and the copyright lines in `Info.plist` and `project.pbxproj`; the script does not rewrite those.
 
 ### Missing Local.xcconfig
 
-A checkout without `Local.xcconfig` still builds, because the shipped defaults are empty placeholders. It cannot sign in: `AuthService` throws `AuthError.missingClientID`, and the login screen shows the message "Set LL_GOOGLE_CLIENT_ID_PREFIX in LessonLens/Config/Local.xcconfig." The login screen's domain line is empty too, and the backend host falls back to `backend-not-configured.invalid`.
+A checkout without `Local.xcconfig` still builds, because the shipped defaults are empty placeholders. It cannot sign in: `AuthService` throws `AuthError.missingClientID`, and the login screen shows the message "Set LL_GOOGLE_CLIENT_ID_PREFIX in LessonLens/Config/Local.xcconfig." The login screen's domain line reads "Sign in with your @ account" with the domain empty, and the backend host falls back to `backend-not-configured.invalid`.
 
 Release packaging is blocked. `scripts/check-app-config.sh <app>` reads the built app's `Info.plist` and fails if `LLBackendHost`, `LLGoogleClientIDPrefix` or `LLAllowedDomain` is empty, or if `CFBundleIdentifier` is still `com.example.lessonlens`. It skips apps that have no `LLBackendHost` key at all, which means it does not catch builds made before the xcconfig change. `scripts/sign-and-package.sh` and `scripts/package.sh` run it before packaging. The `psd-sign` release path archives with `xcodebuild` directly and does not call these scripts, so run the check manually on the archived app before signing ([deployment and release](../operations/deployment-and-release.md)).
 
+## Backend configuration and startup checks
+
 The backend has its own domain setting: `ALLOWED_DOMAIN` defaults to `psd401.net` in `CloudRunBackend/src/index.ts` when the environment variable is unset. That default must match the app's `LL_ALLOWED_DOMAIN` for the district, so a Cloud Run deployment that omits the variable enforces the default domain rather than failing closed.
+
+`index.ts` also validates critical settings when the module loads, and the process refuses to start otherwise:
+
+- `JWT_SECRET` must be at least 32 characters.
+- `GOOGLE_CLIENT_ID` must be non-empty. Without it the audience check would be skipped, so `/auth/validate` would accept Google ID tokens issued to any OAuth client.
+- `MAX_SESSION_DAYS` must be a whole number of 1 or more. It defaults to 30. A non-numeric value would make the session-cap comparison always false, so refresh would never force a new Google sign-in.
+
+`tests/auth.test.ts` checks the `MAX_SESSION_DAYS` refusal in a subprocess, and `tests/index.test.ts` also spawns a subprocess for a startup refusal.
 
 ## Rules: no hardcoded identifiers, no dev bypass
 
 - Infrastructure identifiers (backend URL or project number, OAuth client ID, Apple Team ID) must not be written into source, `Info.plist`, or `project.pbxproj`. They belong in `Local.xcconfig`. The repository is public, and `AGENTS.md` states this as a guardrail.
-- Dev auth bypasses are not allowed. The auth code path in `AuthService` has no bypass branch, and `AGENTS.md` forbids reintroducing one.
+- Dev auth bypasses are not allowed. The dev auth bypass was removed in March 2026. The auth code path in `AuthService` has no bypass branch, and `AGENTS.md` forbids reintroducing one.
 - History: the dev bypass and script identifiers were removed in March 2026. App-source identifiers stayed in place until the September 2026 change that moved them into xcconfig. Earlier versions are in git history, not in the working tree.
 
 ## Change guidance
@@ -197,6 +216,6 @@ The backend has its own domain setting: `ALLOWED_DOMAIN` defaults to `psd401.net
 - Never reintroduce dev auth bypasses or hardcode client id, host or team values.
 - Adding a configuration value means touching several places: add the `LL_*` key to `Shared.xcconfig` and `Local.example.xcconfig`, add an Info.plist key that references it, read it in `AppConfiguration.load()`, check it in `scripts/check-app-config.sh`, and prompt for it in `scripts/configure-app.sh`.
 - Changing token shape or lifetime requires updating `routes/auth.ts` and `AuthService` (`AuthResponse`, `SessionToken`) together. This includes the refresh gap above; any fix should make the refresh response and `AuthResponse` agree on `user`.
-- Backend rules are pinned by `CloudRunBackend/tests/auth.test.ts`, which covers type separation, subject presence, the untyped-token transition, the `auth_time` cap, and refresh behavior. `CloudRunBackend/tests/index.test.ts` covers unauthenticated rejection.
+- Backend rules are pinned by `CloudRunBackend/tests/auth.test.ts`, which covers type separation, subject presence, the untyped-token transition, the `auth_time` cap on refresh and on `verifySession`, and refresh behavior. `CloudRunBackend/tests/index.test.ts` covers unauthenticated rejection.
 - No automated tests cover `AuthService` or the Keychain code in Swift. The app's sign-in must be checked manually after any change to this path. The Swift app is not in CI ([build, test and CI](../operations/build-test-ci.md)).
 - For first-time setup, see the [quickstart](../quickstart.md).

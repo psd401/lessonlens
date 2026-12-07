@@ -12,7 +12,7 @@ openwiki:
     - AGENTS.md
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:10:20.767Z
+    at: 2026-12-07T08:09:23.742Z
 sources:
   - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
     resource: repo://.github/workflows/openwiki-update.yml
@@ -28,13 +28,19 @@ sources:
     resource: repo://Dockerfile
   - id: openwiki-source-46d01876d1fa34d1c533cbac
     resource: repo://docs/help/help-steps.js
+  - id: openwiki-source-bc62655db0132b82f5ac6883
+    resource: repo://docs/help/index.html
   - id: openwiki-source-9ac2136e2bfdf697ada8e6ff
     resource: repo://docs/history/history.js
+  - id: openwiki-source-9392894c427523127ec1953b
+    resource: repo://docs/history/index.html
   - id: openwiki-source-c71d7631e5709fb8c265365c
     resource: repo://LessonLens/LessonLensTests/IdleUnloaderTests.swift
   - id: openwiki-source-72bc5e02e8c1b6197aebfa32
     resource: repo://LessonLens/Package.swift
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
+  - id: openwiki-source-23775c3de52f3ab95a13cb8b
+    resource: repo://README.md
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
 ---
 
 # LessonLens wiki quickstart
@@ -45,10 +51,10 @@ generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
 
 - `LessonLens/` - the macOS app. `LessonLens/LessonLens.xcodeproj` builds the app from `LessonLens/LessonLens/` (`App/`, `Core/`, `Features/`, `Resources/`). Unit tests live in `LessonLens/LessonLensTests/` (the `LessonLensTests` target, hosted by the app and run by the shared scheme). `LessonLens/Config/` holds the git-ignored `Local.xcconfig` (see [Auth and district config](app/auth-and-config.md)).
 - `LessonLens/Package.swift` - a **legacy** SwiftPM manifest. The Xcode build does not use it and the project file does not reference it; do not treat it as the build definition.
-- `CloudRunBackend/` - the Bun + Hono backend for Cloud Run (`src/`, `tests/`). The only Dockerfile is the root `Dockerfile`; `cloudbuild.yaml` and `gcloud run deploy --source .` build from the repository root.
+- `CloudRunBackend/` - the Bun + Hono backend for Cloud Run (`src/`, `tests/`). The only Dockerfile is the root `Dockerfile`. `cloudbuild.yaml` builds it from the repository root and pushes the image under a version tag and a `latest` tag; it does not deploy. `gcloud run deploy --source .` also builds from the root and is a separate, manual step (see [Deployment and release](operations/deployment-and-release.md)).
 - `shared/prompts/` - prompt builders imported by the backend via `../../../shared`. The Dockerfile copies `shared/` so those relative paths resolve; do not change them. The Cloudflare alternative was removed (see [Cloudflare Worker (removed)](backend/cloudflare-worker.md)).
 - `scripts/` - setup, app-config, sign, package and notarize helpers, plus [Vertex AI usage report](operations/vertex-usage-report.md) (`vertex-usage-report/`, an Apps Script project).
-- `docs/` - public-facing and deployment documents. `docs/help/` and `docs/history/` are the GitHub Pages teacher tutorial and project timeline (routine copy lives in `help-steps.js` and `history.js`, not in the HTML). `docs/DEPLOYMENT.md` and `docs/DEPLOYMENT_CHECKLIST.md` are deployment guides. `docs/TERMS_AND_PRIVACY_DRAFT.md` is the terms and privacy text the README links to.
+- `docs/` - public-facing and deployment documents. `docs/help/` and `docs/history/` are the GitHub Pages teacher tutorial and project timeline. Routine copy lives in `help-steps.js` and `history.js`, not in the HTML; each page loads its data file by script tag. The data files carry the version markers: `appVersion` (currently 1.3.1) in `help-steps.js`, and `currentVersions` (currently App v1.3.1, Server v1.4.7) in `history.js`. `docs/DEPLOYMENT.md` and `docs/DEPLOYMENT_CHECKLIST.md` are deployment guides. `docs/TERMS_AND_PRIVACY_DRAFT.md` is the terms and privacy text the README links to.
 - Root `RELEASING.md`, `THIRD-PARTY-LICENSES.md`, and `.github/workflows/` (CI gate and OpenWiki refresh).
 
 **Draft collateral.** Files named `*-draft.md` (and `press-kit-draft/`) are productization or communications collateral, not app code. `.openwikiignore` keeps them out of wiki reading; the one allowed exception is `docs/TERMS_AND_PRIVACY_DRAFT.md`, which is re-included because the app and README point to it. Do not infer app behavior from other draft files.
@@ -99,6 +105,7 @@ Run commands from the repository root. Backend checks use bun (`bun test`, optio
 
 - A wire-contract change (request/response key, new field) spans: template in `shared/prompts/templates/components.ts` -> route mapper -> Swift Codable structs -> SwiftData model. A new request field that reaches a prompt also needs a size cap in `CloudRunBackend/src/input-limits.ts` (see [input size limits](backend/input-limits.md)). Verify with backend tests plus the Swift `VideoAnalysisServiceTests`; there is no automated end-to-end test, so smoke-test against a dev backend when the contract changes.
 - The shipped surface for the backend is the Docker image built from the repo root (`shared/` must be copied); a change that typechecks inside `CloudRunBackend/` can still break the image if the `../../../shared` layout moves. Conditional check: `cd CloudRunBackend && bun run build`.
+- A backend version bump is a multi-file change: the image version tag in `cloudbuild.yaml` and the `Server` version shown in `docs/history/history.js` (`currentVersions`) are maintained by hand, and the public history update checklist in `AGENTS.md` applies. Confirm both match the release before merging.
 - The macOS app's real consumer-facing configuration comes from `Local.xcconfig` -> `Info.plist` -> `AppConfiguration.load()`; a feature that "works in tests" can still fail sign-in if the keys are empty.
 
 ## Backlog

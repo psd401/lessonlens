@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:98ba8306a71335ece069d723ef390fc3e7809cc8c1ab34debfa5aeb9dd801291",
+  "pageVersion": "sha256:d558a16c406f2f4b10292d53e857c74ac6929785fd75efa9a502c6c43996c344",
   "claims": [
     {
       "id": "claim_4dd7f2b68a844fa0b004ad471dde75ae",
@@ -267,10 +267,64 @@
           "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
         }
       ]
+    },
+    {
+      "id": "claim_fd4942f3f38a4df3827a7d400ec106f3",
+      "statement": "scripts/setup.sh is an interactive gcloud wizard that deploys the Cloud Run backend to a Google Cloud project; it is not a local development setup, does not run bun install, bun run build, or bun test, and is not invoked by any CI workflow. Its --dry-run mode prints each gcloud command instead of executing it.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/psd-ci-jobs.yml",
+          "version": "repo-file-v1:sha256:e16b22f11e3d5acaebc0014a2eb939e07dd110250b38cac1e986c78752b34554"
+        },
+        {
+          "resource": "repo://scripts/setup.sh",
+          "version": "repo-file-v1:sha256:787427eafb2e09d0a92a890feab6b999ab05788b5c0bc10315e821ef71a813e2"
+        }
+      ]
+    },
+    {
+      "id": "claim_357179bb683846e49b934a38ff3234b3",
+      "statement": "scripts/setup.sh stops before any change when gcloud is missing or no gcloud account is authenticated, while a missing bun only produces a warning because bun is needed for local development rather than the Cloud Run deploy.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/setup.sh",
+          "version": "repo-file-v1:sha256:787427eafb2e09d0a92a890feab6b999ab05788b5c0bc10315e821ef71a813e2"
+        }
+      ]
+    },
+    {
+      "id": "claim_1ce0051437a04da39e9daaed5afa9b82",
+      "statement": "Outside dry-run, scripts/setup.sh enables the required Google APIs, creates the lessonlens-runtime service account with roles/aiplatform.user, creates or reuses a <project>-video-tmp bucket with uniform access, public access prevention, and a 1-day delete lifecycle, stores a freshly generated jwt-secret and google-client-id in Secret Manager, and runs gcloud run deploy from the repository root with those secrets and environment variables.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/setup.sh",
+          "version": "repo-file-v1:sha256:787427eafb2e09d0a92a890feab6b999ab05788b5c0bc10315e821ef71a813e2"
+        }
+      ]
+    },
+    {
+      "id": "claim_d4a77fb7e599401180e276abfda78473",
+      "statement": "scripts/setup.sh reuses an existing video bucket only when its project number matches the target GCP project and otherwise stops with an error, so lesson videos are never staged in another project's bucket.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/setup.sh",
+          "version": "repo-file-v1:sha256:787427eafb2e09d0a92a890feab6b999ab05788b5c0bc10315e821ef71a813e2"
+        }
+      ]
+    },
+    {
+      "id": "claim_6a07efe49cdf41a7a4861b6a5cdc4214",
+      "statement": "After deploying, scripts/setup.sh runs a health check and creates monitoring resources (an email notification channel, an error log-based metric, an error alert policy, a /health uptime check, and a downtime alert policy); several monitoring steps print a warning and continue on failure rather than aborting the script.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/setup.sh",
+          "version": "repo-file-v1:sha256:787427eafb2e09d0a92a890feab6b999ab05788b5c0bc10315e821ef71a813e2"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:10:20.767Z"
+    "at": "2026-12-07T08:09:23.742Z"
   }
 }

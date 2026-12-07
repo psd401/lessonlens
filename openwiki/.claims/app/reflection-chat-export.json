@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:490f0ec70a98e626c19b9ffcdb7a6efa7bcbc888ed17eb95b6cb2ec133298d44",
+  "pageVersion": "sha256:ae2eeb36d0986c61a12943b7553b46b150f51bcf7aee7e7ab27a16ee6c6c2c29",
   "claims": [
     {
       "id": "claim_9dfe3d243da64606baae708afe01e753",
@@ -128,19 +128,19 @@
     },
     {
       "id": "claim_bb098bfefb98490da4138b853809ca07",
-      "statement": "Over-cap chat input is rejected with 400 rather than truncated: transcript over 100,000 characters, more than 50 messages, analysis and evaluation summaries over 40,000 characters, reflection over 20,000, a message over 16,000 characters, or more than 20 technique names over 100 characters each; the total request body is capped at 2 MiB and returns 413.",
+      "statement": "Over-cap chat input is rejected with 400 rather than truncated: transcript over 100,000 characters or more than 50 messages are checked inline in the /chat route, and analysis and evaluation summaries over 40,000 characters, reflection over 20,000, a message over 16,000 characters, or more than 20 technique names over 100 characters each are rejected by checkChatFields using the LIMITS constants; the total request body is capped at 2 MiB by the /chat/* bodyLimit middleware and returns 413 before the route runs.",
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/index.ts#L148-L156",
-          "version": "repo-lines-v1:sha256:77c94bf9771fb0f38c932368ea4149ace66d5a7477252795572175fd57d2c9ef:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzdhMDM5ODc5M2I0MmRkMjI2YTAyNzZkY2I3N2FjNTBjMTRkNTM0Yzk0ZWYzM2Y4ZWI4NzhmNjk3YjA4YzY1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWRhMmM4ZWY0MDYxZTcxN2ZkZmU2NTExMGMzZDUwZDljMTJhYTg4MDQyZDIzZjU0ZWJhNzNlZjRjZTkwNTEwMiJ9"
+          "version": "repo-lines-v1:sha256:77c94bf9771fb0f38c932368ea4149ace66d5a7477252795572175fd57d2c9ef:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzdhMDM5ODc5M2I0MmRkMjI2YTAyNzZkY2I3N2FjNTBjMTRkNTM0Yzk0ZWYzM2Y4ZWI4NzhmNjk3YjA4YzY1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTg2NDUyZGY3MGI1Y2M1YzU4YzMxMDQxZjM1YTE4MjgzN2JkNzc0MjdmMmU2M2FlYWU2NDA4OTQxNTBiZDE2ZCJ9"
         },
         {
-          "resource": "repo://CloudRunBackend/src/input-limits.ts#L1-L70",
-          "version": "repo-lines-v1:sha256:6cc2066b55abaa5872837cc12fe20c5c7eb88c0b8df7466e2d8bdd6cf5ef8eef:eyJzZWxlY3RlZExpbmVDb3VudCI6NzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5ZjFiZmNiZGUyMzdhMTIxNDEyMDUyNDRhOWNhNDAzM2I4OGVkYzAwNTlmNmQ1YzAzM2U0MTcxMmRhYTEyMWIifQ"
+          "resource": "repo://CloudRunBackend/src/input-limits.ts#L147-L169",
+          "version": "repo-lines-v1:sha256:510c648920052a12f85260c57aaa9be10d3bda8703426f024fd7cdd549b7f525:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdiMjY1ZjQwNjVlZmQ3Y2NlZmViMzg5YzYzMGFlOTU5MGU0NzhhNjAyOGUzZWEzMGNjZThjOTM0ZDE0MzBlOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZjFiZmNiZGUyMzdhMTIxNDEyMDUyNDRhOWNhNDAzM2I4OGVkYzAwNTlmNmQ1YzAzM2U0MTcxMmRhYTEyMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://CloudRunBackend/src/input-limits.ts#L95-L123",
-          "version": "repo-lines-v1:sha256:9a9d10153d74480fabb564f6fd7565f06a7973db1d4353faed4aa58601f8f8f9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlZmYwMWJjYmZkOTFkYzk0OTFhNzQyMWY3NWNkMjM5ZWQ1YjE1OGE3MzY3ZWUzM2NlNTY2YTdlNGMyNGM5MWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI4OTI4ZTE5OTQ2NmQ5NzEyZDhlZGVjZTllNzk5Y2M4N2I1NDE0ZWI5ZjgwOTFiZTI0OGNmZmI3Yzc2N2JiMjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://CloudRunBackend/src/input-limits.ts#L26-L42",
+          "version": "repo-lines-v1:sha256:fad0e04695a467c6d6cee05cfa08c480cffb83c3a1988dabd1932b3b931c572f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkYWU0NzkwZDQyZDdkOTMxOGU0MjUwMGQ5MmI2YWU5NTdlMjdhMWFiYTI4ZWYxMTQxMjA5Njk5YTFiNDk0Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NDJlY2VmNjlhYzhjODc5MmU4OWM0MmExNzlkN2YzODBhZTE3ZjUxN2UxMTVkMTI5YTZjMDEzNGE0ZjRkYzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhNWYzOGJiMzUwNzQ5YmQ5ODc1MTkyNzY5MmIwOTllZjFkY2M0Yjg1MTMzMzk5YjU0ZGUzMWM0ZTNmYjhlZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2ZThhYWEwYzgxYThmYjk4YzMyMDI1MzVjNTk2MTIxMWYzZDdmZmMwNGIyMWJlNmIyNjNlNWJjNTdhNDI3MzkifQ"
         },
         {
           "resource": "repo://CloudRunBackend/src/routes/chat.ts#L58-L80",
@@ -260,21 +260,89 @@
     },
     {
       "id": "claim_d96533a2092f48869d92b835c12d9ad1",
-      "statement": "The backend input-limits test suite covers the /chat field caps (oversized message, non-list messages, oversized summary or reflection), accepts a request at every cap including 50 messages, and verifies the 413 body limit; no Swift test covers reflection, chat or export, and only MarkdownParserTests applies in this area.",
+      "statement": "The backend input-limits test suite covers the /chat field caps (oversized message, non-list messages, oversized summary or reflection), accepts a request at every cap including 50 messages with one Gemini call, and verifies the 413 total body limit for /chat; no Swift test covers reflection, chat or export, and MarkdownParserTests is the only Swift test in this area.",
       "evidence": [
         {
-          "resource": "repo://CloudRunBackend/tests/input-limits.test.ts#L125-L178",
-          "version": "repo-lines-v1:sha256:875c1bc0ec10b2b865cbf446a0a2f00acead257e9be8ff3a38ffdb08dbea9f17:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE1ZWFmZDk0NjUyYTZjOTNhZTc2MzU4ZDBlYWY2OTU2YmE1MjZmYTllNzUyY2Y0MWVlNzYyNTE0ZDZlZTg2ODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIwN2NmZGEwYzJlOWFkYTU2MWI3ZGJiMzA1YWEzZTE0YWNmN2M2MGMwMDMzYWM1YjliMjE3Y2I4ZjQ4OWNkMTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://CloudRunBackend/tests/input-limits.test.ts#L167-L207",
+          "version": "repo-lines-v1:sha256:2ca0442ee08b2cb3a0e4d61757674793902973235ffdc05067149a28488362a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NDEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4MWI2Y2I2OTRkODU0MzIxNjExNjU3Y2NlMGVkYTAyZGMwNGRlODZjMDYyMzZmZjQ4ZGEyZWJlYjQzN2JlM2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkOTA5NjlmMDcyZGM0Y2JkYTM3ZjhiMjQ3ZjRiMTUxYjBiOTY2YzkyOWExOTBkOTUxZDMyNjk2YmEyZWI3NmMifQ"
         },
         {
-          "resource": "repo://LessonLens/LessonLensTests/MarkdownParserTests.swift",
-          "version": "repo-file-v1:sha256:45442c37907862c3f878107465fc97d16e0b4e864a7a654efdc2619f0b3c662f"
+          "resource": "repo://CloudRunBackend/tests/input-limits.test.ts#L257-L263",
+          "version": "repo-lines-v1:sha256:6d422079734f2df250aefd50382205137bc7f208d67a311f08bf75399515a972:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDMzZThmYTk3YThiNmRmNDdlOTI5ZmM0MmQwNTVlNGU1MzZhOWE3YjVjYmI3NGFkZWVmNThiYjZmODkwYzVlZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWI1NzAzYzMyMWNkNWIyNjZjMzhiNGU3ZDlmNGU2YWQ5MTNmODU5ZDg2YWY0ZDY4ZDc4YWM3MWEwMWQyOGZmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/MarkdownParserTests.swift#L1-L102",
+          "version": "repo-lines-v1:sha256:c7926574c37edfe30c56fed6d76b603e86b4edfd987be8a55415ce3882e29791:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAyLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI0YWE0MTQ0YjUwYzA0MjdjZGQ2N2Q4ODZlMzQ1MTljOGVjMDY3OTkzMjZlZGEwNTllMTU4NTBhZDc3ZWRhNzE2IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI0MTJjYTM0NWNjZjc1YmY5YzA4MDZiY2U2OTViZThkZTgwOGI3OTk4NDI1MWE3YTU0ZDIwMmNmNjEwMWRkNDUxIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
+        }
+      ]
+    },
+    {
+      "id": "claim_c9264811a5e04a92b76f9e596b8b24c6",
+      "statement": "MarkdownParser.blocks splits chat reply text line by line into paragraph, heading, bullet and numbered blocks: headings need one to six # markers followed by whitespace, bullets use *, - or + followed by whitespace, numbered items use one to three digits followed by . or ), a marker without following whitespace stays paragraph text, horizontal rules are dropped, nesting depth is the indentation divided by two (capped at three), and an indented line directly after a list item continues that item; MarkdownParserTests pins these cases.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/MarkdownText.swift#L15-L63",
+          "version": "repo-lines-v1:sha256:31868d95a4d7829a0359a539f08c11c731911bb1306db160941097d546ea5e8a:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmOTM1YjNjYmZkMjZmM2Y0ZTljNzdmZmY5MTc5MDMzYmYyNDY1NjQxYWY5ZTM2MDQzZGQ1NTk5MmUyMTg2YTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhY2ExZGNhNzcwZDMzOTU2MDc1NGI3ZmNmNDlhZTNkMjYxZjljNjc2MGU3YjU3YjIyYWY2MTMxM2FjZGVmNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJjNTBhNzJiOWEzNmU5MGQzMDc4NWMxMWQ5ZDJlOGJmMThiZWI0Mjk1OWE2ODBmM2Y1MjU3OTJjYWUwNDE3NzMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxZDAxZjI0OWJjYzU0ZGRkNGM3YWQ5MjhhNzU4NmJmZDMwZWEwNGZhM2MyYzBkNDJhM2M1Njg1NTgxYjYwMWUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/MarkdownText.swift#L93-L94",
+          "version": "repo-lines-v1:sha256:150818f61102a1bf8642a3d58c2f3b756a1f18e50f28756e3cf509023bc50545:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOThjNDg2ZjZlYWNhZjY2OWRiOTY5NjdhNzA2ZWY1YmEzOTQxOGJlY2E3OTM3Y2NlZTkxMWE5YmQwMWI0YTQ1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTNkYjgyMTYzNmQ2MmEzYTkwNzBiNDRkZTkzZTIzMTAxYjA0Y2RhMDM1YjE5Mzk2MGY2ZWU1OTFiZmFmMGVjZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmRiZGU4ZWMzYmYzODZiMmM3ZmQzZjBhZmMzYzZjMGMyMzA4Yzk4ZDUyM2I2YzA3ZGIwNjU4ZGU0ZDNhODBlMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzZkZjY5Y2VjMGNmOWQxODBjYjkyMWIzMTUyYjJhZjMyYmQ5N2FhZjY0OTNlMTY2ZTM1M2FiMzYzNDAxNGUyMiJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/MarkdownParserTests.swift#L1-L56",
+          "version": "repo-lines-v1:sha256:08deb0633cfcfb804ba11f704d7408bfc0710a654947fab01a071a03048ab97f:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhYTQxNDRiNTBjMDQyN2NkZDY3ZDg4NmUzNDUxOWM4ZWMwNjc5OTMyNmVkYTA1OWUxNTg1MGFkNzdlZGE3MTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ3YjMyZWI2YmIzODM1ZTUxYjI0ZGNhODg1NGEzZDAyMTkyNGY5YTRlYzkyZDgwYmM4ZGQ2MGI1Nzk4NmE5ODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ccfade39e4904a5ea8f242f5bc7b02e8",
+      "statement": "MarkdownParser.inline parses inline-only Markdown with partial-parse recovery and falls back to the literal text when parsing fails, and it removes link targets from every run so that [text](url), autolinks and non-web schemes such as smb://, file:// or custom app schemes render as plain text without a link attribute, a deliberate safety choice because reply text is model output derived from transcripts anyone in the room can speak into.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/MarkdownText.swift#L66-L81",
+          "version": "repo-lines-v1:sha256:d83105f05e70d3bd5d5bf30bfaba8777693cfa3921ef8a417e17aa0d1a16c611:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdkYmE5M2UyNjBjNDMwOTYxYTYwODU5NmI2YzczOTNhYTU4ZTQ2ZjNlOTAyZGZmMWJjZTRhYWU1ZjBmZDgwMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxYzY2MzhmNDBhZGY1ODA3NGVkNTNkODZiZTJhMmVkYTZkNjIzYzQ2MDZkMDUyZTcwYmIwYmQ2MzUxYjViNjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1MjJhNzdjNmE5M2ExNGY0ZDRlYzEzN2FlZGY2ODE1YWE0NTY3ZmFiODZmYTc1ODAxZTg2M2ZkOWVhODNkZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1MjIxY2IxNDVjYTQ2MGE3ZmU4Y2Q5YjdhMThmZGI0N2EyOWMwYzMxODcwMDRhZmVjZWRiZmYwNzgyOGZkNzUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/MarkdownParserTests.swift#L58-L86",
+          "version": "repo-lines-v1:sha256:2788c68070cc6d51e26e9ad0dd894941f174e8e53d12e8ab37b572e89e351bc9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzNDI5ODY1MDA0NTUxNmY0NTU5Njg3OTYxMWJmZGY5OTRhZWIxMzE4NDlkOWY0MDM4ZWMyZGFhNGI5YTkyNTUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI0ODE2ZDk0YTdiODlkYzRmZmVkZTY5NDgxNGQ4YTlhNzMwNWExZTU3OGIxNGIzMTc0MjBkNTg0ZDE3NDM3ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkZmIwM2Q3Y2JmNWU3YTE2ZTczOGU2ZjU4MDNiNDE0MGMxN2EwYjFjZDE2MDg2NmFlNTg2NGMyYzQ5Njc3OGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2N2E0NTUxNTg5NzFlNzZlODU0ZTlmNDUyNmNiZDA3NDM4ZDJiMmExMDc2MzE3NDdlNmExY2IzMTc4NmRhNWEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c848d734499c48608688494064d69a75",
+      "statement": "The chat system prompt constrains reply formatting to short paragraphs, \"- \" bullets, numbered lists only for ordered steps, and sparing **bold**, and it forbids headings, tables and horizontal rules, so the model's output stays within the subset MarkdownText renders.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Chat/MarkdownText.swift#L108-L147",
+          "version": "repo-lines-v1:sha256:f090ab028290776251191a62ba79d115aeb423c8cb780af839ed70e27beaf144:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI0YTM2NWE5MGVjMTFlOTA0MzI3NTJjZjkzNzZlYzVlZDM2YjgwYmE1ZThlNjg1NGZjZjk4OTcwZDMwNDQ0NjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://shared/prompts/templates/chat.ts#L1-L54",
+          "version": "repo-lines-v1:sha256:a91e8a1dd0b61adad15690a494dc0d0279fff5416c113cd4236d39eb3c775818:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNmVkMDU3MDI1ZWYyMjIyYWY4ODIzMGI2MzVmZTg3ZjlmOTI4MmM1N2MzOWY3ZWI4NjM1YjE5MjE4ZjQxYTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8db867f8961e44a5b9726d26447ff83d",
+      "statement": "buildChatPrompt has dedicated backend test coverage: prompt-builder.test.ts includes a chat prompt describe block and prompt-wording.test.ts pins the chat prompt wording and the named analyzed techniques, while the /chat Gemini error responses (502 for no candidates or empty text) are exercised by gemini-logging.test.ts.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/tests/gemini-logging.test.ts#L97-L121",
+          "version": "repo-lines-v1:sha256:b3e801b9477a6802ddf57bfbffe3df1e9185f13b9687979c93459b2da228e04b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAwYmFjM2NlNDU1YmU3OTUxY2ZiMzMwY2IyYTZkNWVlZjE1OWE3NGM3ODEwMGJiMGU3YmFkZWVhMzExNjdhMDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwY2E2YWEwMWY3ZDZjNWVhZjZkOWFkY2JkZWM3OTVjNzVhYmMyMjI4MzZhMTgwZDBlMDVkMzExMDk2MmFmNTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjZTNlYjJlMTc2ODk1MDJlNTdlYTE5NDczNGU4MzlmYmRlY2MxZmJlZGRmYzY0MzkzMWE2NjI4MGY1NDlkNGEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwODdlNDNhNWNkMmZhNTAyNGMzMTRjMDkyYjI0ODNiYTY5MmQ0MjZjMGI3MGZkOTZhMDk4ZGJhYTNmMjMyYmMifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/prompt-builder.test.ts#L77-L90",
+          "version": "repo-lines-v1:sha256:2991c7ffdfe573fb13a6f7265309fd23039957cb3205571535f8e388d53709fa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2NjAxMjQyZmM1NGY1MDY2NThhYWUyZDg4YmZiMGMwNzU1NmE0ZjFkZTQ5N2FlNDlkZTE0NGJjNDVjOGFmMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYwNjY1MGFhMTQzNDFlODk0OWM5NGE2NGQ3NmZiYzdhMTcyOTE3MTVmYzE5YTY1YjRiZDQzZGRlMzY3MjBjMzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjUyMGYyYTgxYjY1N2NkYWI1OWJjOTRjNTZhMzQxNDAwMTY3MjE4ZDNhZmM2ODViZmQwZmU0MzNmMjYxODI5MWQifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/prompt-wording.test.ts#L24-L51",
+          "version": "repo-lines-v1:sha256:886b6a703dbddf0c45d76254ea7ddfeaa58ecbfb58568056002decef3d3b791c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZjRhYmQ0ZDdkZjFhMTVkNWY2NzE0NjNiNjc4ZTk3MmVhMDlmMmJjOTM1NTVmNGFkYTFmOGYyYTNmOGRjMmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyYTdkMGNmZjljOGUxMzIxOTczN2EyN2IyZmZlNjM4YTJiZGRlYTBlMTYwODdhNGQ3NWJmY2U5MGMyM2QxYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYyYTQzM2E5ZjQ1NjIyZmI3NWEwNWNkNTE4MzRmNGNhZDcyZjMyMWFmZDFlM2MwMjgzNjdlMWRhZTE1YWY0OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3NzlkMTE4ZDZlM2NiZjQ1MDUzOTc0OGRlZTdhNDMwN2FjYmU2NDQ2Y2JhMjk3ZjI3NjBmYTVkMGJiYTFiYzIifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:10:20.767Z"
+    "at": "2026-12-07T08:09:23.742Z"
   }
 }

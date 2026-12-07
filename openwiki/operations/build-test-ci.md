@@ -1,7 +1,7 @@
 ---
 type: Runbook
 title: Build, test and CI commands
-description: Verified commands for building and testing the Cloud Run backend (bun, frozen lockfile) and the macOS app (xcodebuild build and test, Debug launch check for dyld errors), what CI covers (the backend gate only), the rule against weakening CI gates, and which checks are conditional.
+description: Verified commands for building and testing the Cloud Run backend (bun, frozen lockfile) and the macOS app (xcodebuild build and test, Debug launch check for dyld errors), what CI covers (the backend gate only), the scripts/setup.sh deployment wizard's scope, the rule against weakening CI gates, and which checks are conditional.
 tags: [build, test, ci, bun, xcodebuild, github-actions]
 openwiki:
   roles: [testing, operations, delivery]
@@ -14,6 +14,7 @@ openwiki:
     - .github/workflows/openwiki-update.yml
     - .github/workflows/dependabot-auto-merge.yml
     - .github/dependabot.yml
+    - scripts/setup.sh
     - CloudRunBackend/package.json
     - CloudRunBackend/tests/test-env.ts
     - LessonLens/LessonLensTests
@@ -33,7 +34,7 @@ openwiki:
     - xcodebuild -project LessonLens/LessonLens.xcodeproj -scheme LessonLens -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:10:20.767Z
+    at: 2026-12-07T08:09:23.742Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -75,9 +76,11 @@ sources:
     resource: repo://LessonLens/LessonLens.xcodeproj/project.pbxproj
   - id: openwiki-source-eddfb15e13b4b881856c547a
     resource: repo://LessonLens/LessonLens.xcodeproj/xcshareddata/xcschemes/LessonLens.xcscheme
+  - id: openwiki-source-065a385f7d3d5b82b1dcf653
+    resource: repo://scripts/setup.sh
   - id: openwiki-source-f683739dc51217d126fec597
     resource: repo://scripts/vertex-usage-report/report.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
 ---
 
 # Build, test and CI commands
@@ -112,6 +115,7 @@ Suites, and the behaviour each one owns:
 - `video-storage.test.ts`: `object names` and `Cloud Storage requests`.
 - `video-routes.test.ts`: `POST /upload/initiate/gcs` and `POST /analyze/video with gcsObject`.
 - `prompt-wording.test.ts`: `prompt wording stays coaching, not evaluation` and `rating scale describes the technique, not the teacher`. It imports the builders from `shared/prompts` directly (not through a route) and uses no fake fetch. Run it alone after editing prompt templates.
+- `model-json.test.ts`: `parseModelJson`, the parser for JSON returned by model calls.
 - `prompt-builder.test.ts`: `analysis prompt`, `chat prompt`. It pins escaping of user content inside data tags (see [shared prompts](../backend/shared-prompts.md)); it also imports the builders directly.
 - `input-limits.test.ts`: `/analyze field caps`, `/analyze/video field caps`, `/chat field caps`, `total body cap`. These send real requests through the server and assert 400/413 responses with zero Gemini calls; see [input size limits](../backend/input-limits.md).
 
@@ -126,6 +130,17 @@ The app is verified locally on a Mac with Xcode. Nothing in CI builds or tests i
 - Existing test classes: `InterruptedProcessingTests`, `InterruptedRecordingTests`, `PauseDetectionTests`, `PauseBackfillTests`, `IdleUnloaderTests` (WhisperKit model residency, see [lesson workflow](../app/lesson-workflow.md#model-residency-idle-unloading)), `VideoAnalysisServiceTests`, `MarkdownParserTests`, `PersistentStoreTests`, and `MediaCleanupTests`. See [app overview](../app/overview.md) for the invariants they pin and [persistent store](../app/persistent-store.md) for the store-recovery suite.
 - Signing config: the app needs `LessonLens/Config/Local.xcconfig` to sign in at runtime, not to compile; see [auth and config](../app/auth-and-config.md).
 - **Dependency pins:** WhisperKit is a Swift package declared in the Xcode project, and the `Package.resolved` lockfile is committed. Do not run "Update to Latest Package Versions" or re-resolve without a clean build and launch test. swift-collections 1.7.0 crashed launch on macOS 26.7 / Xcode 27.0 (dyld `_swift_initBorrow`); 1.3.0 works. `LessonLens/Package.swift` is a legacy manifest that the Xcode build does not use.
+
+## Setup script (`scripts/setup.sh`)
+
+`scripts/setup.sh` is an interactive wizard that deploys the Cloud Run backend to a Google Cloud project with `gcloud`. It is not a local development setup: it does not run `bun install`, `bun run build`, or `bun test`, and CI does not run it. Run `bash scripts/setup.sh --dry-run` to preview the steps; in dry-run mode `run_cmd` prints each `gcloud` command instead of executing it, and the prompts show placeholder or default values.
+
+- Prerequisites: the script stops if `gcloud` is missing or no account is authenticated. A missing `bun` only produces a warning, because bun is needed for local development rather than for the Cloud Run deploy. The `CloudRunBackend/` directory must exist.
+- Configuration: it prompts for the GCP project ID, region, allowed email domain, Vertex AI location (default `us`), Google OAuth client ID, text and video rate limits, and an alert email, then asks for confirmation before any change.
+- Side effects (outside dry-run): it enables the required Google APIs; creates the `lessonlens-runtime` service account with `roles/aiplatform.user`; creates or reuses the `<project>-video-tmp` bucket with uniform access, public access prevention, and a 1-day delete lifecycle rule; stores `jwt-secret` (a freshly generated random value) and `google-client-id` in Secret Manager; and runs `gcloud run deploy` from the repository root with those secrets and environment variables.
+- Bucket guard: if the video bucket name already exists, the script reuses it only when its project number matches the target project, and stops otherwise, so videos never go to another project's bucket.
+- Monitoring: after deploy it runs a health check against the service URL and, when a URL is found, creates an email notification channel, an error log-based metric, an error alert policy, a `/health` uptime check, and a downtime alert policy. Several of these steps print a warning and continue on failure, so the script can finish without monitoring.
+- Next steps: the script points to `scripts/configure-app.sh` for writing the app configuration. For the deployment flow and guardrails, see [deployment and release](deployment-and-release.md).
 
 ## CI
 

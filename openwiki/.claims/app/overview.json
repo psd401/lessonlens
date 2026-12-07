@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:6cdaa13b68e1a029b298aa7bb8b3f1f213e63a19b52d818e2de8aece7878367a",
+  "pageVersion": "sha256:16879479aa197dc2c0ca89e664758b4249b00e65e7f82d311ce67752b9c39660",
   "claims": [
     {
       "id": "claim_cac3a1a4deb6491ea5e553c92c2d4f17",
@@ -206,11 +206,11 @@
     },
     {
       "id": "claim_4d0a097645a54831ac8d6e81ce03dd40",
-      "statement": "Release entitlements omit the app sandbox key, so release builds run unsandboxed to keep existing data in Application Support visible, while the Debug entitlements enable com.apple.security.app-sandbox.",
+      "statement": "The app target's Debug and Release configurations differ in signing: Release (8005) uses LessonLens-Release.entitlements, which omits com.apple.security.app-sandbox and keeps only audio-input, with ENABLE_HARDENED_RUNTIME = YES, so release builds run unsandboxed and existing data in Application Support stays visible; Debug (8004) uses LessonLens.entitlements, which enables the app sandbox, with the hardened runtime off.",
       "evidence": [
         {
-          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L836-L880",
-          "version": "repo-lines-v1:sha256:37f6e28ae3b972015f98389b17b1ac7d0aeae6c28267963203320ea578ab4a03:eyJzZWxlY3RlZExpbmVDb3VudCI6NDUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjODU0OTQwYzE5ZmIxMDA2YTE3NmQxYTQwMmY3MWQyNGE4ZDUwZWRmMDlkMzY1NDIxNmFiYjhjZWNmZWQ1ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg2NzNhZDRiMGRmY2MzYzM5MjY0MWUyYTI3NDU4NDZmZDY3M2FjMmJlNGQ0OWNmZmM2ODI1MDY0ZGNkZTljZWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlZjkzMDUwNmY5ODBmMjBkOGUxNDIyNzU2NjczZDc0Y2I3Y2Y0OTI1ZjE0YmJmMTIwNmRjZmNiNGQwNDZjM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIyOTVhYjk5OWQzOTE4NGE3Yjk5ZjY3ZDgyZGZmMzI2ZGM3YjFlZDRkNDYxNGRkNGQ1MDk0NDEzNzRmMWUxZGMifQ"
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L836-L885",
+          "version": "repo-lines-v1:sha256:263f849a184adb81c415eb9718bff942638b9d8ed679851303331123f8097d78:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjODU0OTQwYzE5ZmIxMDA2YTE3NmQxYTQwMmY3MWQyNGE4ZDUwZWRmMDlkMzY1NDIxNmFiYjhjZWNmZWQ1ZjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4M2NjMTA3MjY5Y2M5YzQ0ODg0YTU4Y2ZkNmU1NjE1YTZlNzFmOTMxMjJkNDQyNGJjM2NlN2MwMWQ0N2IwZTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlZjkzMDUwNmY5ODBmMjBkOGUxNDIyNzU2NjczZDc0Y2I3Y2Y0OTI1ZjE0YmJmMTIwNmRjZmNiNGQwNDZjM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMyZTA5ODAzNGM0MzM0NDAzY2Q2ZDhjZDk3MjlmMGE0MTA3Y2I3MWE2NDY4YzZlMjAyNDI3OGY3YzAxZDdhODgifQ"
         },
         {
           "resource": "repo://LessonLens/LessonLens/Resources/LessonLens-Release.entitlements",
@@ -245,10 +245,50 @@
           "version": "repo-lines-v1:sha256:23f4f00e38ab94b509da9b996e462002c11999d84b47f018abe2ef51d4db4a82:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllOGJhZjNlY2NhZThiYWEzMmU4NmU0MGY5MjFkMjZhMTMwYmE3NGMyM2YwMjE5YTdkMjZlZGY3N2MyZDVhYTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1YWQzMzFmM2JkYWFjMWU1ZWE2ZjUxMmNhNTgyNDg4ZTVlMmMzZTAyNTJmZmZlNDJlNWExYWQwNTE1NTEyYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhMTQ2YjBkMWE1YjVjMWU2NTYzMjY5MjM0NjA0YzJiMjg3NTRmNmZjMTQ1ZTA0NGViMjRkOTgzYWY1YTQ3MWEifQ"
         }
       ]
+    },
+    {
+      "id": "claim_54988b3c2a9e4b7a8f5a3946e88a6c20",
+      "statement": "Target file membership is split between explicit and synchronized mechanisms: the LessonLens target's Sources phase lists app Swift files individually, while the Core/Models folder is a file-system-synchronized group attached to that target and the LessonLensTests folder is a synchronized group attached to the test target whose Sources phase is empty, so files added to those folders join their target without editing project.pbxproj.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L183-L186",
+          "version": "repo-lines-v1:sha256:fcfaaef40e099698ad77f035cde87eee5a5a7d00617112850768cc2deeb79c33:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTkxMzNkM2U1Y2RmYzgwOTU3OWE0ZTg3NDRmM2M1NGYyMTE5Nzk4YTg1ZTExYTYzMzEzMzEyN2M1ZDFjODc3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjFlNjViY2UyMjE4NGY3MTMwNjdmZjc0MzQ1ZTA0MTJmZjVhNmVjZmIzYjQ4Y2QwOGY0ZDZhOTNkZDdhZDQ3NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjk0YWM3NzlmYTc4MjNlNDFkNjQ1OTIwNmZiNjA0ZjMyODU0MTBjNDc1N2ZlYmFjMWU1YmQ5ZjAxOTZjZGI5NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjg4NjIzZWYwMjJjYjgzZjU4NjkxNjk2Yzk4OGY3YzE4ZWNhYWVmMmU4NjEwNTViNDg1MmVjNDg0N2ZhYjJmMCJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L515-L558",
+          "version": "repo-lines-v1:sha256:a0aaecdffe461163527dc4459a7addeeffe0418c097cf9a47eb1771f32407138:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZjdlOWUwYTc4ZGIzMzNmNWRmYmMxZDY1MjgyZjY1MTQ3ODZiNmRjYzE4NTc1MTJiMjU4MmM0ODUzZDRjMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MGI4OGEwNWQ1YjUzODQ3NjAyMjliZTYwNTcyZmU2MmIxYzI5Y2RjNTdlZGI1ZTY5NTFkYWE0ZmQ0NmM4MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiNzdiODlmYzMxMTdkMDBhNTcyMWU0Y2ViYTY5ZTE3MWQxYzUyN2Q2M2U1NDVjYWRiMTUwZTAxMDg2MDYyNTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIyMzI2NjY2NjhkZmRkYjAxNjZjMjFlM2FiM2JiZWI3ZmZlOTgxZDhkZTY2NTQxYWY2MWNkNTllNDBkNDQ4NjYifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L601-L623",
+          "version": "repo-lines-v1:sha256:66ffda6bbf4096c999566439226c797a9567dfc55ffce0de6f42e76ff5e21e3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI1MTU3OTgzZTQ1NjJkMTZlM2EzNTcwOTAzOTI5YWIxYjdlOWYyOWI4YjA2N2ZlNDVmZWRlOGRiN2RmYTM5MmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2ODg0OWMxYjdjN2M5ZDY2NTliYjU5ZDM1YTM1YWFiYWE0NGVkOWVmMDdiOTAwYTIwOWZjOGMyZjkzMTc0MjYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJkZTU0NGI5MGYxYjNmMTEzYTRhYTZmMDY0MjhlOTBlMGQ5NTUyNDViNGI5NjdhNDg4ZmQxM2VlNTk3NWQ5OTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwZjFkYzU3NzQyZTZiMjFiMGE2OGE0Y2M1NzVhOTNmMDgxODg2NWM4ZjBkMGYzYTI2OTY2NzQ0YmY0NTllYmMifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L626-L700",
+          "version": "repo-lines-v1:sha256:61c51aea14d96a8e46a080035dafe9c7fd0d7780d27fdcfc94ce7530a845df65:eyJzZWxlY3RlZExpbmVDb3VudCI6NzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZGE1Mjk1OTFkOTBkYmU4MmIwYWE4MjU4MTAxY2UzOTQ2ZTJiNzhhMTdkMDBmNjViODQwM2M0Yjg4MWIxYzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM2MGI4OGEwNWQ1YjUzODQ3NjAyMjliZTYwNTcyZmU2MmIxYzI5Y2RjNTdlZGI1ZTY5NTFkYWE0ZmQ0NmM4MDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQyY2Q3YzViNGI4NDk1OGYzNmU4ZjRiNDViYTc0ODhmMjEzZThkZGQ3YTY0ODZkOGI2ODg5MTBmMmIyZWYzMTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhN2M5Yzg2YmJkNDNiOTliNTRjZTBmYzAzZWZkMGU2YzA0MWE4YTdhMmI1MzhjZGViNDMyZjkyNWI5N2UxNmQifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L701-L704",
+          "version": "repo-lines-v1:sha256:a530e9a0b4fa5089eac562c3cf79bf7777f5ea349efc6654cc65b80a6871fa24:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNjZkOTE1NGFiODVjNmY5OTgzOTk4ZmY3YWJkYzBkMDg2YzY5NTg4OWVmOWQzOGYzMjY4YjlhOGI3YTk0ZDdhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODY0YzQ4N2VjNTQ2ODkyZjFiOTg1ZWFmZGVlODY0Mzg2YTNiNmVmNzQyMjRlNWFjYjdiY2Y1ODc5YjllZWJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDU0ZjY2OWExZjAxMWJiZjFmYmFkMTRiYWNjODI2M2IzNmJkZDc4ZDJlOTdiMjI0NjViM2ExNjNiNGFkZjRlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDU0ZjY2OWExZjAxMWJiZjFmYmFkMTRiYWNjODI2M2IzNmJkZDc4ZDJlOTdiMjI0NjViM2ExNjNiNGFkZjRlYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_718e1de90cef4de1971dd34dd91d40e4",
+      "statement": "The shared LessonLens scheme's Run action sets DEV_USE_BUNDLED_MODEL=1, which AppConfiguration.load reads to enable the bundled-model development path, so Xcode runs of the app use that path by default while release and other launches do not.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/xcshareddata/xcschemes/LessonLens.xcscheme",
+          "version": "repo-file-v1:sha256:6278bbbdf0b1aa6605588eb4ede0ca966ead6aa5c7d6c48002782b72ad7b4d6a"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/App/ServiceContainer.swift#L51-L76",
+          "version": "repo-lines-v1:sha256:e4b7605813b783b8d68fd1713065f8f2575bdb54b89ac155c363c37fb4e8c9ea:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI4YzJiOWJmMTljYzMwY2MxZTk5NTc5OGNhYWY2ZWFjMTA4ODE3MmJkMWIzYWQzOWI4YWViMzYyZWZlOWE1Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRmM2Q3NjJmZTM5MjExYTAwMTAxNDMyYWNiMTc4NGNiM2FiMjI2ZDhhYTkwYWI0ZDJlNmY5MTUxMmFjNTRmODYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ2Mzc1MGU1ZjExY2U5MWY5MDk0MGZiYjU2ODk3NjRjYTEzYjFkNTc1NGIxZmIyNDdhZDZmYWMwYzU1OWRlOTkifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:10:20.767Z"
+    "at": "2026-12-07T08:09:23.742Z"
   }
 }

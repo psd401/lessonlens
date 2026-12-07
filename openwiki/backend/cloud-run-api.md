@@ -17,6 +17,7 @@ openwiki:
     - CloudRunBackend/src/gcp-auth.ts
     - CloudRunBackend/src/gemini-error.ts
     - CloudRunBackend/src/input-limits.ts
+    - CloudRunBackend/src/video-storage.ts
   symbols: [env, checkRateLimit, getRateLimitStatus, verifySession, issueTokens, tokenTypeOf, createGeminiClient, createMetadataAuth, describeGeminiError, readGeminiJson, logUnusableGeminiResponse, logUnparseableGeminiText]
   test_paths:
     - CloudRunBackend/tests/auth.test.ts
@@ -28,7 +29,7 @@ openwiki:
     - cd CloudRunBackend && bun test
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:10:20.767Z
+    at: 2026-12-07T08:09:23.742Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -42,6 +43,8 @@ sources:
     resource: repo://CloudRunBackend/src/gemini-error.ts
   - id: openwiki-source-a554f64fb1647626a1a446c1
     resource: repo://CloudRunBackend/src/index.ts
+  - id: openwiki-source-d7d92599d8053b2c0c4ba2ac
+    resource: repo://CloudRunBackend/src/input-limits.ts
   - id: openwiki-source-b4e27e927e55e72a82bedbeb
     resource: repo://CloudRunBackend/src/routes/analyze-video.ts
   - id: openwiki-source-7697fd184e612d891a1d2779
@@ -60,14 +63,14 @@ sources:
     resource: repo://CloudRunBackend/tests/index.test.ts
   - id: openwiki-source-1456f4b039efedcce7f858df
     resource: repo://CloudRunBackend/tests/test-env.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
 ---
 
 # Cloud Run API
 
 A stateless proxy between the macOS app and Google's Gemini models. It authenticates the teacher, throttles requests, builds prompts from [shared prompt templates](shared-prompts.md), forwards them to Gemini on Vertex AI, and reshapes the reply.
 
-The backend **stores no user data**: no transcripts, analysis results or sessions. Its only in-process state is the rate-limit `Map` described below, and sessions are self-contained signed JWTs. Video handling uses a temporary Cloud Storage object that is handled in [video analysis pipeline](video-analysis-pipeline.md); the privacy invariants are set out in the [architecture overview](../architecture/overview.md). This is the only backend in the repository; the former Cloudflare variant is recorded as removed in [Cloudflare Worker (removed)](cloudflare-worker.md).
+The backend **stores no user data**: no transcripts, analysis results or sessions. Its in-process state is the rate-limit `Map` described below plus a cache of the Cloud Run project ID and runtime access token in `gcp-auth.ts`; neither holds user content, and sessions are self-contained signed JWTs. Video handling uses a temporary Cloud Storage object that is handled in [video analysis pipeline](video-analysis-pipeline.md); the privacy invariants are set out in the [architecture overview](../architecture/overview.md). This is the only backend in the repository; the former Cloudflare variant is recorded as removed in [Cloudflare Worker (removed)](cloudflare-worker.md).
 
 **Consult this page when** adding/changing an endpoint, changing sign-in rules, rate limits, model selection, startup checks or environment variables.
 
@@ -76,22 +79,32 @@ The backend **stores no user data**: no transcripts, analysis results or session
 ```mermaid
 sequenceDiagram
     participant App as macOS app
-    participant API as Hono app (src/index.ts)
+    participant API as Hono app
     participant Auth as verifySession
     participant RL as checkRateLimit
     participant G as gemini client
-    App->>API: POST /analyze (Bearer session JWT)
+    participant MD as Metadata server
+    participant V as Vertex AI
+    App->>API: POST /analyze with Bearer session JWT
     API->>Auth: verify HS256 JWT with JWT_SECRET
-    Auth-->>API: userId (sub)
+    Auth-->>API: userId from sub
     API->>RL: key rate:text:userId
-    RL-->>API: allowed or 429
-    API->>API: validate sizes, buildAnalysisPrompt
+    RL-->>API: allowed, or 429 when the limit is reached
+    API->>API: parse JSON, validate sizes, build analysis prompt
     API->>G: generateContent(model, body)
-    G-->>API: Gemini JSON (Vertex AI)
+    G->>MD: project ID and access token, cached in memory
+    MD-->>G: values
+    G->>V: POST publishers/google/models/model:generateContent
+    V-->>G: Gemini JSON
+    G-->>API: response
     API-->>App: snake_case analysis JSON
 ```
 
-Every protected route repeats the same sequence: `verifySession(Authorization)` -> `checkRateLimit` (bumps the counter at check time) -> parse JSON -> size validation (per-field caps and the 2 MiB body cap in [input size limits](input-limits.md)) -> prompt build -> `gemini.generateContent` -> response shaping. There is no shared middleware for auth; each route calls `verifySession` itself. The only app-wide body guard is the 2 MiB `bodyLimit` on `/analyze/*` and `/chat/*`, which returns 413.
+Caption: an authenticated text analysis request, from session check and quota check through the Vertex AI call made with the runtime service account.
+
+The text, video and chat routes follow the same order: `verifySession(Authorization)` -> `checkRateLimit` -> parse JSON -> size validation (per-field caps in [input size limits](input-limits.md)) -> prompt build -> `gemini.generateContent` -> response shaping. The video route also checks that the bucket is configured and that the object belongs to the caller before it calls Gemini. `checkRateLimit` runs before the body is parsed, so a request that is later rejected with 400 or fails at Gemini has already used a slot. The upload initiation route authenticates but has no quota check, and the `GET .../rate-limit` routes only verify the caller and read the counter.
+
+There is no shared auth middleware; each route calls `verifySession` itself. The body caps are path-scoped and app-wide: a 2 MiB `bodyLimit` on `/analyze/*` (which includes `/analyze/video`) and `/chat/*` returns 413, and a 16 KiB `bodyLimit` on `/auth/*` returns 413 because those routes are unauthenticated. Bun's server-level `maxRequestBodySize` (4 MiB, twice the 2 MiB cap) covers every other route, including `/upload`.
 
 ## Endpoints
 
@@ -99,21 +112,21 @@ Every protected route repeats the same sequence: `verifySession(Authorization)` 
 |---|---|---|
 | `GET /` | `src/index.ts` | health payload (`name`, `version`, `status`, `runtime: "Cloud Run"`) |
 | `POST /auth/validate` | `routes/auth.ts` | Google ID token -> access JWT (7d) + refresh JWT (30d) |
-| `POST /auth/refresh` | `routes/auth.ts` | refresh JWT -> new access JWT + refresh JWT with the same `auth_time`; refused (401) once `auth_time` is older than `MAX_SESSION_DAYS` |
+| `POST /auth/refresh` | `routes/auth.ts` | refresh JWT -> new access JWT + refresh JWT with the same `auth_time`; refused (401) once `now` reaches `auth_time` + `MAX_SESSION_DAYS` |
 | `POST /analyze`, `GET /analyze/rate-limit` | `routes/analyze.ts` | transcript analysis; limits: transcript 100,000 chars, 20 techniques, 100 pauses; temperature 0.4, 8192 output tokens, JSON mime type |
 | `POST /analyze/video`, `GET /analyze/video/rate-limit` | `routes/analyze-video.ts` | see [video pipeline](video-analysis-pipeline.md) |
-| `POST /upload/initiate/gcs` | `routes/upload.ts` | starts a Cloud Storage resumable upload; returns 503 when `VIDEO_BUCKET` is unset; see [video pipeline](video-analysis-pipeline.md) |
+| `POST /upload/initiate/gcs` | `routes/upload.ts` | starts a Cloud Storage resumable upload; returns 503 when `VIDEO_BUCKET` is unset; no quota check; see [video pipeline](video-analysis-pipeline.md) |
 | `POST /chat`, `GET /chat/rate-limit` | `routes/chat.ts` | coaching chat; max 50 messages, 100,000-char transcript; temperature 0.7, 2048 output tokens; the system prompt goes in `systemInstruction` |
 
 Responses use snake_case (`overall_summary`, `technique_evaluations`, `model_used`, `usage`); the Swift decoders in `AnalysisService`/`VideoAnalysisService` map these via `CodingKeys` (see [lesson workflow](../app/lesson-workflow.md)). Gemini failures return 502 with only `{error, status}` - `describeGeminiError` deliberately logs enum-style status/reason fields, never `error.message` or the body, because those can echo transcript text. The same redaction rule covers the other log paths in `src/gemini-error.ts`: `logUnusableGeminiResponse` logs candidate counts and `finishReason`/`blockReason` enums for replies with no usable text, `readGeminiJson` logs only the parse-error name and reply length when a 200 envelope is not JSON, and `logUnparseableGeminiText` does the same for an unparseable candidate. `tests/gemini-logging.test.ts` (`unusable Gemini replies are logged without their content`) injects a marker string into each kind of bad reply and asserts it never reaches `console.error`; keep that test passing when adding a log line.
 
 ## Authentication (`routes/auth.ts`)
 
-- `/auth/validate` verifies the Google ID token with `jose` against Google's JWKS, issuer `accounts.google.com`, **audience = `GOOGLE_CLIENT_ID`**. It then requires `hd === ALLOWED_DOMAIN`, an email whose domain equals `ALLOWED_DOMAIN`, and `email_verified` (defense in depth; failures are 403 and log only the domain, not the email).
-- Tokens are HS256 JWTs signed with `JWT_SECRET` (`issueTokens`). Both carry `sub` = Google `sub` and a `token_type` claim: the access token (7d) has `token_type: 'access'` and the `user` object; the refresh token (30d) has `token_type: 'refresh'` and `auth_time` (the time of the last Google sign-in).
-- `verifySession` accepts only `token_type: 'access'` with a non-empty `sub`, so a refresh token is rejected on every protected route. It returns `{valid, userId}` from `payload.sub`.
+- `/auth/validate` verifies the Google ID token with `jose` against Google's JWKS, with issuer `https://accounts.google.com` or `accounts.google.com` and **audience = `GOOGLE_CLIENT_ID`**. A token that fails verification returns 401 `Invalid token`. A verified token must then have `hd === ALLOWED_DOMAIN`, an email whose domain equals `ALLOWED_DOMAIN`, and `email_verified` set. Domain and verification-flag failures return 403 (defense in depth), and the domain-rejection logs record only the domain, not the email.
+- Tokens are HS256 JWTs signed with `JWT_SECRET` (`issueTokens`), and both carry `sub` = Google `sub`. The access token has `token_type: 'access'`, `auth_time`, and expires after 7 days; `/auth/validate` also embeds the `user` object in it. The refresh token has `token_type: 'refresh'`, `auth_time` (the time of the last Google sign-in) and a 30-day lifetime. Neither outlives the session: each expiry is the earlier of its normal lifetime and `auth_time + MAX_SESSION_DAYS`, so a refresh near the cap yields an access token that ends at the cap.
+- `verifySession` accepts only `token_type: 'access'` with a non-empty `sub`, so a refresh token is rejected on every protected route. If an `auth_time` claim is present it must be a number, and the session it names must not have ended. It returns `{valid, userId}` from `payload.sub`; every failure except a missing header returns the same generic `Invalid or expired token`.
 - Legacy tokens: `tokenTypeOf` treats an untyped token as an access token only when its lifetime (`exp - iat`) is 7 days or less, which keeps pre-`token_type` access tokens working until they expire. Untyped refresh tokens (30-day lifetime) are rejected. Remove this fallback once those tokens have expired.
-- `/auth/refresh` does not re-check the domain or hit a database. It requires a `token_type: 'refresh'` token with `sub` and a numeric `auth_time`, then refuses (401 "Session expired, sign in again") when `now - auth_time > MAX_SESSION_DAYS`. Because `auth_time` is carried forward unchanged, refreshes cannot extend a session past the cap without a new Google sign-in, which re-checks the domain. The service is stateless, so the old refresh token stays valid until its own expiry; there is no denylist. The response has no `user` field (the Swift `AuthResponse` in `AuthService.swift` declares `user` as required - see [auth and config](../app/auth-and-config.md)).
+- `/auth/refresh` does not re-check the domain or hit a database. It requires a `token_type: 'refresh'` token with `sub` and a numeric `auth_time`, then refuses (401 "Session expired, sign in again") once `now` reaches `auth_time + MAX_SESSION_DAYS`. Because `auth_time` is carried forward unchanged, refreshes cannot extend a session past the cap without a new Google sign-in, which re-checks the domain. The service is stateless, so the old refresh token stays valid until its own expiry; there is no denylist. The response is `access_token`, `refresh_token` and `expires_in`, with no `user` field (the Swift `AuthResponse` in `AuthService.swift` declares `user` as required - see [auth and config](../app/auth-and-config.md)).
 
 ## Startup validation (`src/index.ts`)
 
@@ -130,6 +143,7 @@ Coverage: `tests/index.test.ts` spawns a subprocess to check the `GOOGLE_CLIENT_
 The comment block above `rateLimitStore` in `src/index.ts` is the source of truth for the design, and the in-memory limiter is intentional. `rateLimitStore` is an in-process `Map` keyed `rate:text|video|chat:<userId>`, with a fixed one-hour window and per-user defaults of 20 / 5 / 50 set by `RATE_LIMIT_PER_HOUR`, `VIDEO_RATE_LIMIT_PER_HOUR` and `CHAT_RATE_LIMIT_PER_HOUR`.
 
 - `checkRateLimit` increments the counter only when a request is allowed. A blocked request returns 429 without incrementing, and the window resets once `resetTime` has passed.
+- Because the check happens before body validation and the Gemini call, a request that then fails validation or Gemini still uses a slot.
 - State resets on container restart and is not shared across instances. The comment records this as acceptable for a low-traffic, domain-restricted internal tool.
 - The comment calls the limiter "courtesy throttling", not abuse protection. Its stated real protections are auth, Gemini API quotas and Cloud Run limits. The comment refers to an "auth middleware", but in the code auth is the per-route `verifySession` call described above.
 - The stated migration path, if scaling requires it, is Cloud Memorystore (Redis). Read the comment block before changing the limiter.
@@ -173,8 +187,8 @@ The Gemini Developer API (AI Studio, API-key) path was removed in #57 and must n
 
 ## Validation
 
-- Narrow: `cd CloudRunBackend && bun test` (tests: `auth.test.ts` session-token rules, the refresh cap and the `MAX_SESSION_DAYS` startup check; `index.test.ts` HTTP surface, rate limiter and the `GOOGLE_CLIENT_ID` startup check, spawned in a subprocess; `gemini-client.test.ts` Vertex endpoint URL and metadata auth; `gemini-logging.test.ts` log redaction for bad Gemini replies; `input-limits.test.ts` field caps and the 413 body cap; `prompt-builder.test.ts` prompt escaping; `video-routes.test.ts`, `video-storage.test.ts`).
+- Narrow: `cd CloudRunBackend && bun test` (tests: `auth.test.ts` session-token rules, the access-token session cap, the refresh cap and the `MAX_SESSION_DAYS` startup check; `index.test.ts` HTTP surface, rate limiter and the `GOOGLE_CLIENT_ID` startup check, spawned in a subprocess; `gemini-client.test.ts` Vertex endpoint URL and metadata auth; `gemini-logging.test.ts` log redaction for bad Gemini replies; `input-limits.test.ts` field caps and the 413 body caps on `/auth`, `/analyze` and `/chat`; `prompt-builder.test.ts` prompt escaping; `video-routes.test.ts`, `video-storage.test.ts`).
 - Log-output change (any new `console.error` that touches a Gemini reply): `cd CloudRunBackend && bun test tests/gemini-logging.test.ts`.
-- Auth-only focused check: `cd CloudRunBackend && bun test tests/auth.test.ts`. Its behavior matrix: `describe('verifySession')` covers access acceptance, refresh and untyped rejection, unknown `token_type`, and the 7-day untyped fallback; `describe('POST /auth/refresh')` covers the pair issuance with unchanged `auth_time`, the session-cap 401, and rejection of access, untyped, subject-less and foreign-secret tokens; `describe('MAX_SESSION_DAYS startup validation')` spawns a subprocess to check the non-numeric refusal.
+- Auth-only focused check: `cd CloudRunBackend && bun test tests/auth.test.ts`. Its behavior matrix: `describe('verifySession')` covers access acceptance, refresh and untyped rejection, unknown `token_type`, and the 7-day untyped fallback; `describe('POST /auth/refresh')` covers the pair issuance with unchanged `auth_time`, the session-cap 401, and rejection of access, untyped, subject-less and foreign-secret tokens; `describe('session cap on access tokens')` covers access tokens that end at the cap and the rejection of an access token whose session has ended; `describe('MAX_SESSION_DAYS startup validation')` spawns a subprocess to check the non-numeric refusal.
 - Conditional: `bun run build` (`bun build src/index.ts --outdir=dist --target=bun`) when imports of `../../../shared` or packaging change; CI runs the org gate per backend dir (see [build, test and CI](../operations/build-test-ci.md)).
 - Do not hand-edit `dist/`; there is no committed build output.

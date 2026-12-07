@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:79c2c37238d94bfe0ce65d3748568325f65e3a5c07775ecb6b1b91e0958bc3b7",
+  "pageVersion": "sha256:708152eb4baabd0c1be6f22f360e0b73145b02d8f492fe7027a34ff8c75687db",
   "claims": [
     {
       "id": "claim_b53b8777ab3049b6b5f3bf3036ce7842",
@@ -232,11 +232,11 @@
     },
     {
       "id": "claim_ae9765b2e0f2408bb084a9e23472663d",
-      "statement": "The backend analysis route rejects requests with more than 20 techniques, transcripts over 100,000 characters or more than 100 pauses with HTTP 400, so the app's enabled technique list must stay within that cap.",
+      "statement": "The /analyze route rejects a request with HTTP 400 when it has more than 20 techniques, a transcript over 100,000 characters, or more than 100 pauses, so an analysis request can carry at most 20 techniques and the app's enabled technique list for one framework must stay within that cap.",
       "evidence": [
         {
-          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
-          "version": "repo-file-v1:sha256:af0133b8e8cd641a527117ed4848dcd2debb58665fd6cc063a8a38bc3368a717"
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts#L57-L76",
+          "version": "repo-lines-v1:sha256:b6109ca8d6bfb878aa47e8608bb6ea3a5905d320ddd185f57a42b53175b111e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZGZlYTdhMWU1NGY5NDBiMjExNmU4MmIwZDA1NTY0OWYwNjdiN2ZlMDk5NjU3NGU0NmVhNzg2YjVhZGNlNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwZjg4MDU2MDM5M2IxMTk3YWY4OTM4NzI4OTVkMzYwYjc5NDMwMDFjNDUwYTE3M2YwNDdmYTFkNTI5OTk5ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3OGMxZTQxYjk3YTNhMzAwMjgzODVlMjQzYWNhMGUyYWI4OGJlNDkzMTgxNjMzOTk2YWIxNDIzZGEwZGM2MWQifQ"
         }
       ]
     },
@@ -249,10 +249,112 @@
           "version": "repo-file-v1:sha256:2680ab7b9ae83e784ef157cac3ab7d31ca5e2c989057acdd7fcc8ccb3edde034"
         }
       ]
+    },
+    {
+      "id": "claim_34db010ecacd45298985043755a37033",
+      "statement": "After the route-level counts, checkTechniques and checkPauseData in input-limits.ts reject over-long technique id (100 characters), name (100), description (1,500), any look-for or exemplar list with more than 12 items or an item over 300 characters, and pause text over 300 characters, each with HTTP 400 naming the offending field; over-cap input is rejected, never truncated.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/input-limits.ts#L26-L40",
+          "version": "repo-lines-v1:sha256:92350bd5dae568eaa25ce37aec55d57e06d02b6e5cdb050a1403ba8f308547da:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkYWU0NzkwZDQyZDdkOTMxOGU0MjUwMGQ5MmI2YWU5NTdlMjdhMWFiYTI4ZWYxMTQxMjA5Njk5YTFiNDk0Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhNWYzOGJiMzUwNzQ5YmQ5ODc1MTkyNzY5MmIwOTllZjFkY2M0Yjg1MTMzMzk5YjU0ZGUzMWM0ZTNmYjhlZDQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1MzIxNTFmYWNiNDJmZTg0NjU2YTdjOTQxM2FmMGE0Y2UyNTljN2NkZjRhZGM3YjkwZmViOGNmYjlkN2Y5OWUifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/input-limits.ts#L88-L99",
+          "version": "repo-lines-v1:sha256:8c75627aa2fae9f81cce7ce7115ecac7996a56690fafec56eb40ece14b759ffa:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5YjhkNzE2NzA1NjkxMjM1NjFiOWJkYjkyZGYwYzFjZjM2MmExY2Y4YmRkODFkMGEyNjViZDU0ZjM1YjA2NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5ZjFiZmNiZGUyMzdhMTIxNDEyMDUyNDRhOWNhNDAzM2I4OGVkYzAwNTlmNmQ1YzAzM2U0MTcxMmRhYTEyMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5ZjFiZmNiZGUyMzdhMTIxNDEyMDUyNDRhOWNhNDAzM2I4OGVkYzAwNTlmNmQ1YzAzM2U0MTcxMmRhYTEyMWIifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts#L57-L76",
+          "version": "repo-lines-v1:sha256:b6109ca8d6bfb878aa47e8608bb6ea3a5905d320ddd185f57a42b53175b111e0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgxZGZlYTdhMWU1NGY5NDBiMjExNmU4MmIwZDA1NTY0OWYwNjdiN2ZlMDk5NjU3NGU0NmVhNzg2YjVhZGNlNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwZjg4MDU2MDM5M2IxMTk3YWY4OTM4NzI4OTVkMzYwYjc5NDMwMDFjNDUwYTE3M2YwNDdmYTFkNTI5OTk5ZTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc3OGMxZTQxYjk3YTNhMzAwMjgzODVlMjQzYWNhMGUyYWI4OGJlNDkzMTgxNjMzOTk2YWIxNDIzZGEwZGM2MWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f95ddfe7df514842ba4068b30a60c008",
+      "statement": "The bundled catalog holds 58 techniques across the seven frameworks, with at most 10 techniques in any one framework (AVID 5, Behavior Support 10, Danielson 9, National Board 8, PSD Essentials 6, Rosenshine 10, TLAC 10), so enabling every technique of one framework stays under the 20-technique request cap.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Techniques/Frameworks/AVIDTechniques.swift",
+          "version": "repo-file-v1:sha256:3147e600212ec81a078ef1743f071c807e97a5c9aa93600e45d15cf1cf0e636d"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Techniques/Frameworks/BehaviorSupportTechniques.swift",
+          "version": "repo-file-v1:sha256:77847e944aa3c86d77e94713df7214088f3980c508039f82222653fe4253d82b"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Techniques/Frameworks/DanielsonTechniques.swift",
+          "version": "repo-file-v1:sha256:5aa7c4e91a352145899e7a7288c2b367defb2275d562de83f2e95200ccdb96f4"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Techniques/Frameworks/NationalBoardTechniques.swift",
+          "version": "repo-file-v1:sha256:1e87e96a5714675067f4e50589b435a5f5c95dbc1e10e31be2ba888ad016ac3c"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Techniques/Frameworks/PSDEssentialsTechniques.swift",
+          "version": "repo-file-v1:sha256:6758774f966df436e6c877cc5888e498dd8d0609cb85ed7924bc3b8a92600280"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Techniques/Frameworks/RosenshineTechniques.swift",
+          "version": "repo-file-v1:sha256:b7fc004d5989f57deb969c9e39c4b85d7f60398bfabebf18ee59664ffee832a2"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Techniques/Frameworks/TLACTechniques.swift",
+          "version": "repo-file-v1:sha256:e8e360470599612e053f2e1290e927c17398190f87c5eed59b639cba79fc77e9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9209a80916de42d8b6567cb993c8b9b5",
+      "statement": "A framework's enabled technique selection comes from UserSettings: an empty saved selection falls back to all registry ids for that framework, and TechniqueService.getEnabledTechniques filters the registry list by those ids, so ids that match no registry technique are dropped before any request is built and never reach the backend.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/UserSettings.swift#L72-L85",
+          "version": "repo-lines-v1:sha256:2fd09ddc905b611c9ec920a4e3c06505828f1e9dd542cec70fd4b1c8b3abb127:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzY2QzOGMxMWM1MGFjZWQ1NzFiMzE2ZjE0NzZmOTcxNmRhYjgxYWI5ZGNiNGU4MWVmOWE3NWIwOWEwYjZlY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNGMxOWQ5MmRlOTVlNTRiOWZmMTRmNDliOTVjZjlhMzE5MjIzZTE4ODhjNzg1ODliYTBjZDc0MjZlYThmY2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg4M2ZkN2U4MDNhYWI4YmY0N2QwN2ExNjc4ZWMzMTk4Y2UzMmQ2NDkyMmY1MGExNDZhMGQ0YjYyZWM2NWFlZmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU5MDVhOGRhNWQxMzNhNDg5YzM4MGNlZjVmYjFhMzBmYjdiZjA0MWU0N2Y0NmYxZDc3NTdmNDRlZDliMzMxZGIifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Recording/RecordingDetailView.swift#L244-L262",
+          "version": "repo-lines-v1:sha256:5ce833e27b725b83edc13679805bac6ba4f51f4a3d9dfd15f086b2b989532a91:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MjIyNDc1ZTU3MWM0ZGI0YTI2ZjBlMzRkY2IyNDBjOTJjNTQxNDcxOTYzN2Q1Mjk1ODVmOTk5NGM5OGZjYjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQwZGNlZWQzODNmNGZkOGNlYTRlZDE4ZDljZjgxMTgyZjQwYTBjYTU1NGY1NjdhZmI3YjllNGJhNzc1MzM4MTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlYzZhNGU1ODM2ODU3ZDRjZWZmZGFjNzdjMGM0ZjVmZWI4Y2Q5YjA4NjMxMDk5ZTY3ZTRmYWQyYzM0MzhkMDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE0YmI3NzcyMjdlOWE4MWQ0ZGNjYzdjOWQ5ODYyYjE0NTQ2MWVjNThjOWVlMTJlOGFlODY3MGU1MTNkZDJkZmUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Techniques/TechniqueService.swift#L22-L26",
+          "version": "repo-lines-v1:sha256:34de0dedd3325c13b51bed774351e1739dff153d452644902a53a5bc763f40a3:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDg5M2Y0MGUzNzgxZWI4OTZjODJkMDQ2YTA4MDY3YTExZTM1Y2RmMmYxZGZhZjI2ZmVhOTBiOGRiNjY3NjQxMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGQ2Mjg2NmYyNmNiMDNiOTEzNWE5ZjY0M2FlZWI2Njk3NmE2YjYxOGI0Mzk4MDZmNzkxZTNmZjhkY2MzYjIxYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjU0Y2U1NWExNjg2OTliNWM4ODQ2NWIwNzQ2MjdjNmY3YThhMGZkNmVhYTI3YjE5NDRiMDJhYmE0Mjc1M2U4ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a5260e1ebf2540cd94bed8335182472e",
+      "statement": "The app sends each selected technique's Technique.id as the id field of a TechniqueDefinition in the /analyze request; the backend copies each model-returned techniqueId into technique_id without checking it against the request ids, and AnalysisService matches each technique_id to a sent technique to set the display name, falling back to the raw id when no match exists.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts#L150-L157",
+          "version": "repo-lines-v1:sha256:29a2c1075f9d48a037c7731b848b33c778cdc99aeaff425d6bf78f7cf964e821:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmFiZTg0N2ZjMGMzYTc2ODQ0ZTQyMmVhNTlmOWQwNDk2MTE5ZjUzMDYxYTI2ZTMyNGM1MTc2OWIxMzZiMzY5NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGMwNTdkMGZjNjY1NGVkYmRjNDQzOTQyOGQ2ZmYzYjIyNGQ2NmRjOGNmMzI5ODA3ODA1YmExNTYwN2VmM2VjMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmIzOWUzMWUxM2Q1YTc2NzVkYWNhZmVkNzkyMGQ3ZGY1ZWFmODdhMGRlOWRlODZhNzE0OTUzMTZmMjJmMGQwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTk1ZjkzY2JiNGI2YzI0YzQ2ZWY5MTIxYTEyZjc5YjA4NDJmNzJjNDg2YmQ5YmU0NzMwN2IwMDZkNTJkOGRlZSJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/AnalysisService.swift#L131-L142",
+          "version": "repo-lines-v1:sha256:a1d53ce41757bc6871acb474e45b47b6429ae2d6a0737af6119d3ca536711739:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1NTIxNzI5YzI0ZWYzYWY0YzFmOTIyZmE4YmM3MDhlZTY4YWVmMWUxY2NjZDI5MzgxOTE5YjVjNjUxMjQyNTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1MDUxYmE3M2U5MDM3ZDgyOGI0ODM3OWYzZDYwZTQxZDgwZDdjOGMyYmRlODVjNzA3ZjkyMGNhOWViMDZkNGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU3MDNlOWFhNDk2OGRhNjllODM1NDAyNmI4M2U3MDkzNTJkYjIyZDQ0ZTU0ODcwZTY0ZjZiNzkwNTJiN2VlNDMifQ"
+        },
+        {
+          "resource": "repo://shared/prompts/builder.ts",
+          "version": "repo-file-v1:sha256:2794b6bf06119d9c484dc8f29b1d7273af064a1fa35f65b79d560dffca1b0d0e"
+        }
+      ]
+    },
+    {
+      "id": "claim_576a07b002b14569b6f17b97c54696f7",
+      "statement": "Adding a teaching framework has no automated test: the framework catalog and reflection wizard are not covered by unit tests, so a new framework must be verified by building the app and checking it manually in the Framework Explorer and in a real analysis, while backend input caps are covered by CloudRunBackend/tests/input-limits.test.ts.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/tests/input-limits.test.ts#L142-L150",
+          "version": "repo-lines-v1:sha256:37cbd96907575c7ac9ca35c2be763c25e4ec2d4d48334bc63a87ccb1c3de7b28:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTk0NmYxZGZmZTkxOWQ2NDFiMTc5Mjg1MDI4Y2UxMDBhYzhmN2IyNThmZmJkZmM1NjE1YTlhNjE0N2M3MjBlNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI4ODJlMjk3NjczOGQ1NDg5YzlhN2Y0ZTExMzMwMWM2Njc4NGU3NTczMDcyMjU5MTg3MDUyZGNkNzU5ZjU5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODFhYjk0NzBkZDkxYzIwMTFkZDEzMmVhN2ZmNmI1YmQzYWFiM2JhYTc0OTU4OThiZjE3ZDNmNTFiODI3ZTkxZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTkxNzU2MTcyM2EwNDU5OGIxMjBkNDdjMTFmMDQwMTEyNDE0YTVlODUwYzc4MThjNDZhYWRmNDRhOWMwZDk5MSJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Techniques/FrameworkRegistry.swift",
+          "version": "repo-file-v1:sha256:50290949d28a0d658aba1e92ed90a4b481611703c19a60fb4e77615d38769c6d"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:10:20.767Z"
+    "at": "2026-12-07T08:09:23.742Z"
   }
 }
