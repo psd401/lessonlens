@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:85bcfbd90bb3a36c3939fe45c03e8f2c6a756ae3f48f14994c0dc6e354cd0c99",
+  "pageVersion": "sha256:5004677c543834e06f8b95dd490c850b26864feced4665a3e799e6c7593baf96",
   "claims": [
     {
       "id": "claim_a6ab07ae3ded428aab3a4b0d7ec59eec",
@@ -104,7 +104,7 @@
         },
         {
           "resource": "repo://RELEASING.md",
-          "version": "repo-file-v1:sha256:efd67222a585cda99ea199c5bc377d5b72467f62b867875eccc098649442d184"
+          "version": "repo-file-v1:sha256:06f0e878e0b16ef2999efae582a0f3dedc259a9bd5eb751d6d932a6760d88e46"
         }
       ]
     },
@@ -114,7 +114,7 @@
       "evidence": [
         {
           "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj",
-          "version": "repo-file-v1:sha256:1cdef056b2e945fda35601f8f1dce32e3383bfb767f2dcdd53021d82dec280d5"
+          "version": "repo-file-v1:sha256:1d0d49c591b92f9b519c2c4169547a5a0ccc58f4052d9cc680b04614ab4d0acb"
         },
         {
           "resource": "repo://LessonLens/LessonLens/Resources/LessonLens-Release.entitlements",
@@ -126,7 +126,7 @@
         },
         {
           "resource": "repo://RELEASING.md",
-          "version": "repo-file-v1:sha256:efd67222a585cda99ea199c5bc377d5b72467f62b867875eccc098649442d184"
+          "version": "repo-file-v1:sha256:06f0e878e0b16ef2999efae582a0f3dedc259a9bd5eb751d6d932a6760d88e46"
         }
       ]
     },
@@ -144,7 +144,7 @@
         },
         {
           "resource": "repo://RELEASING.md",
-          "version": "repo-file-v1:sha256:efd67222a585cda99ea199c5bc377d5b72467f62b867875eccc098649442d184"
+          "version": "repo-file-v1:sha256:06f0e878e0b16ef2999efae582a0f3dedc259a9bd5eb751d6d932a6760d88e46"
         }
       ]
     },
@@ -193,10 +193,24 @@
           "version": "repo-file-v1:sha256:ef96a3f09d6e573b31cb45570907b6a877734ed7955bfbd5c9c162e0654e1564"
         }
       ]
+    },
+    {
+      "id": "claim_97ea7ed85ced4a1587288ffe18f43019",
+      "statement": "The release checklist's expected-entitlements file lists only com.apple.security.device.audio-input for the signed Release app, and RELEASING.md says psd-sign checks the signed app against it, so a signed Release build that gains an app-sandbox entitlement would fail that check.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/expected-entitlements.txt",
+          "version": "repo-file-v1:sha256:6e89baa09611948e4e0f41939a3a90632b84d16eb49c450f63bad504d6efdc03"
+        },
+        {
+          "resource": "repo://RELEASING.md",
+          "version": "repo-file-v1:sha256:06f0e878e0b16ef2999efae582a0f3dedc259a9bd5eb751d6d932a6760d88e46"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:10:20.767Z"
+    "at": "2026-12-07T08:09:23.742Z"
   }
 }

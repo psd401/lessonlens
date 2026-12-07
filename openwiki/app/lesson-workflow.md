@@ -23,6 +23,7 @@ openwiki:
     - LessonLens/LessonLensTests/IdleUnloaderTests.swift
     - LessonLens/LessonLensTests/VideoAnalysisServiceTests.swift
     - LessonLens/LessonLensTests/InterruptedProcessingTests.swift
+    - LessonLens/LessonLensTests/InterruptedRecordingTests.swift
     - LessonLens/LessonLensTests/MediaCleanupTests.swift
   invariants:
     - Recorded or extracted audio files are never uploaded; transcription stays on-device, and only transcript text (text analysis) or a 720p compressed video copy (Video Analysis) goes to the backend.
@@ -33,7 +34,7 @@ openwiki:
     - xcodebuild -project LessonLens/LessonLens.xcodeproj -scheme LessonLens -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test -only-testing:LessonLensTests/PauseDetectionTests
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:10:20.767Z
+    at: 2026-12-07T08:09:23.742Z
 sources:
   - id: openwiki-source-b4e27e927e55e72a82bedbeb
     resource: repo://CloudRunBackend/src/routes/analyze-video.ts
@@ -73,7 +74,7 @@ sources:
     resource: repo://LessonLens/LessonLensTests/PauseDetectionTests.swift
   - id: openwiki-source-b92153c59c6378d6bcdc477a
     resource: repo://LessonLens/LessonLensTests/VideoAnalysisServiceTests.swift
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
 ---
 
 # Lesson workflow
@@ -88,13 +89,13 @@ The pipeline is orchestrated by `RecordingDetailView` (private methods `startTra
 | Audio import | `AudioImportService.importAudioFile` | m4a/mp3/wav/aiff/caf; same 5-90 minute bounds (`ImportError`) |
 | Video import | `VideoImportService.importVideoFile` | mp4/mov/m4v/webm, `maxFileSize` 10 GB, duration validated; creates `Recording(mediaType: .video, status: .recorded)` reusing the file name for both audio and video paths |
 
-A live session is inserted as a `Recording` with status `recording` when capture starts, becomes `recorded` when the teacher stops, and is deleted if the teacher discards it. Imports are created directly as `recorded`.
+A live session is inserted as a `Recording` with status `recording` when capture starts, becomes `recorded` when the teacher stops, and is deleted if the teacher discards it. The recorder also stops by itself at the 90-minute limit (the duration timer in `RecordingService`); `NewRecordingView` then saves the session as `recorded`, just as the Stop button does. Imports are created directly as `recorded`.
 
 ### Capture, import and result views
 
 The entry points live in `ContentView`'s toolbar **Add** menu: New Recording, Import Audio (`fileImporter` filtered by `AudioImportService.supportedTypes`) and Import Video (a sheet hosting `VideoImportView`). New Recording shows `NewRecordingView` in the detail pane. It drives `services.recordingService` for permission, start, stop and cancel, and reads its published `currentDuration` and `audioLevel`. Its own `minDuration`/`maxDuration` constants (5 and 90 minutes) mirror the service bounds; cancelling mid-recording asks for confirmation first. `VideoImportView` previews the chosen file with `NativeVideoPlayer` and shows a 5-20 minute recommendation, which is advisory; the hard checks run in `VideoImportService.importVideoFile`, which it calls before handing the new `Recording` back to `ContentView`.
 
-Inside `RecordingDetailView`, `VideoPlayerView` plays the recording's video when there is one. Once an `Analysis` exists the detail view renders `AnalysisFeedbackView`: summary, strengths and growth areas, technique evaluations (ratings shown only when `Analysis.ratingsIncluded`), next steps, and a **Coaching Chats** card. That card opens `ChatListView` as a sheet; the chat flow itself is documented in [reflection, chat and export](reflection-chat-export.md).
+Inside `RecordingDetailView`, `VideoPlayerView` plays the recording's video when there is one. Once an `Analysis` exists the detail view renders `AnalysisFeedbackView` as coaching feedback for the teacher alone: summary, strengths and growth areas, technique evaluations (ratings shown only when `Analysis.ratingsIncluded`), next steps, and a **Coaching Chats** card. That card opens `ChatListView` as a sheet; the chat flow itself is documented in [reflection, chat and export](reflection-chat-export.md).
 
 ## Status lifecycle
 
@@ -103,7 +104,9 @@ Inside `RecordingDetailView`, `VideoPlayerView` plays the recording's video when
 ```mermaid
 stateDiagram-v2
     [*] --> recording: capture starts
-    recording --> recorded: stop or import
+    [*] --> recorded: import audio or video
+    [*] --> transcribed: re-analysis copy
+    recording --> recorded: stop or auto-stop at 90 min
     recording --> [*]: discard or missing audio at launch
     recorded --> transcribing: Start Transcription or Audio Only
     transcribing --> transcribed: transcript saved
@@ -118,15 +121,15 @@ stateDiagram-v2
     complete --> [*]
 ```
 
-Caption: Status transitions driven by `RecordingDetailView`, `NewRecordingView` and launch recovery in `Recording.swift`. `recorded` and `transcribed` are the resting states that failures return to.
+Caption: Status transitions driven by `RecordingDetailView`, `NewRecordingView` and launch recovery in `Recording.swift`. `recorded` and `transcribed` are the resting states that failures return to. Launch recovery is not drawn: it moves any `uploading`, `transcribing` or `analyzing` session to its last finished step (see below).
 
 Notes on the transitions:
 
 - **Transcription** (`startTranscription`, `startAudioExtractionAndTranscription`): the status becomes `transcribing`. Success stores the transcript and sets `transcribed`. Any error reverts to `recorded` and reports a transcription error.
-- **Text analysis** (`startAnalysis(of:)`): the status becomes `analyzing` once a session token is obtained. Success clears `reflection` and `chatSessions`, stores the analysis with its `frameworkId`, and sets `complete`. Cancellation (`AuthError.cancelled`) and every other error revert to `transcribed`.
+- **Text analysis** (`startAnalysis(of:)`): the status becomes `analyzing` as soon as the analysis starts, before the session token is requested. Success clears `reflection` and `chatSessions`, stores the analysis with its `frameworkId`, and sets `complete`. Cancellation (`AuthError.cancelled`) and every other error revert to `transcribed`.
 - **Video analysis** (`startVideoAnalysis`): the status becomes `uploading` (the panel shows "Preparing Video..." during compression and "Uploading Video..." during upload). When the upload finishes, `onUploadComplete` moves it to `analyzing`. The analysis is saved and the status set to `complete` without waiting for the transcript, which is attached later on a best-effort basis. Any failure reverts to `recorded`, not `transcribed`, so the teacher picks the method again.
 - **`failed`** is defined, has a display label and a `FailedRecordingView` branch, but no code assigns it. Failure handlers always revert to the last resting state instead.
-- **Launch recovery** runs from `LessonLensApp.init`: `TranscriptionService.backfillMissingPauses`, then `Recording.resetInterruptedProcessing`, then `Recording.finalizeInterruptedRecordings`. Reset maps any processing status to the last finished step: `complete` if an analysis exists, `transcribed` if a transcript exists, otherwise `recorded`. Finalize settles a session still at `recording`: if its audio file exists it becomes `recorded` with the file's duration (0 if the file can't be read), and if the file is gone the session is deleted. Launch recovery never deletes an audio file.
+- **Launch recovery** runs from `LessonLensApp.init`: `TranscriptionService.backfillMissingPauses`, then `Recording.resetInterruptedProcessing`, then `Recording.finalizeInterruptedRecordings` (covered by `InterruptedProcessingTests` and `InterruptedRecordingTests`). Reset maps any processing status to the last finished step: `complete` if an analysis exists, `transcribed` if a transcript exists, otherwise `recorded`. Finalize settles a session still at `recording`: if its audio file exists it becomes `recorded` with the file's duration (0 if the file can't be read), and if the file is gone the session is deleted. Launch recovery never deletes an audio file.
 
 Completed sessions offer **Re-analyze**, which makes a new `Recording` copy titled `"<title> (Re-analysis <date>)"` (sharing the media file and copying `segmentsData`/`pausesData`) so the original feedback, reflection and chats are kept; plain re-analysis of a `transcribed` recording, and any new analysis, clears `reflection` and `chatSessions` on the target recording.
 
@@ -182,7 +185,7 @@ Errors are classified by `VideoAnalysisError`. `offersTranscriptFallback` is tru
 
 A `Recording` stores bare file names (`audioFilePath`, `videoFilePath`) that resolve inside the app's `Recordings` folder (`Recording.recordingsDirectory`, under Application Support). All deletion and audio replacement goes through the "Media File Cleanup" extension in `Core/Models/Recording.swift`, not ad-hoc `FileManager` calls:
 
-- `Recording.deleteWithMedia` runs when the teacher deletes a session (`RecordingDetailView.deleteRecording`). It captures both file names, deletes the recording and saves, and removes the files only after the save succeeds.
+- `Recording.deleteWithMedia` runs when the teacher deletes a session (`RecordingDetailView.deleteRecording`). It captures both file names, deletes the recording and saves, and removes the files only after the save succeeds. If the save fails, the delete is rolled back and no file is removed, so the session stays in the library with its media.
 - `replaceAudioFile(with:in:directory:)` runs after on-device extraction (`RecordingDetailView`, and `ChatPanelView` when chat extracts audio on demand). It points the recording at the new audio, saves, then removes the previous audio file. It never removes the video.
 - `Recording.removeUnreferencedMedia` deletes a named file only when no remaining recording uses it as its audio or video. It skips empty names, names containing `/`, `.` and `..`, so nothing outside the folder can be touched. It returns the names it removed.
 
@@ -190,8 +193,7 @@ A `Recording` stores bare file names (`audioFilePath`, `videoFilePath`) that res
 
 Files left behind by older deletes and re-extractions can be reclaimed from **Settings > General > Remove Unused Files…** (`GeneralSettingsTab.findUnusedFiles`). The flow is deliberately conservative:
 
-<!-- openwiki: broken internal link [persistent-store.md#other-stores-and-unused-file-cleanup] heading anchor "other-stores-and-unused-file-cleanup" does not exist in "persistent-store.md". Fix the href or restore the target, then delete this comment. -->
-1. `PersistentStore.hasOtherStore(appSupport:)` runs first. If a set-aside `LessonLens-backup-*.store` or an unreadable/LessonLens `default.store` exists, or the `com.peninsula.lessonlens` folder cannot be listed, the cleanup refuses with a "can't confirm" message, because sessions in that other store still point at these files. See [persistent store](persistent-store.md#other-stores-and-unused-file-cleanup).
+1. `PersistentStore.hasOtherStore(appSupport:)` runs first. If a set-aside `LessonLens-backup-*.store` or an unreadable/LessonLens `default.store` exists, or the `com.peninsula.lessonlens` folder cannot be listed, the cleanup refuses with a "can't confirm" message, because sessions in that other store still point at these files. See [persistent store](persistent-store.md).
 2. `Recording.unusedMediaFiles(in:directory:now:)` lists regular files in `Recordings/` that no recording uses as audio or video, with their sizes. It skips anything modified or attribute-changed in the last 10 minutes (a recording, import or extraction may still be writing it, or its session is not saved yet), so a freshly copied import whose source had an old modification date is not offered. Folders are skipped. It returns nil when the folder or the recordings cannot be read, and the UI then reports that nothing was removed.
 3. The teacher confirms in an alert. `removeUnusedFiles` then recomputes the unused set and removes only names still unused, through `removeUnreferencedMedia`, so a file that came into use while the dialog was open is kept.
 

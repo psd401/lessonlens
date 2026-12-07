@@ -11,7 +11,7 @@ openwiki:
     - CI runs only the psd-ci-cloudrun-backend job; there is no Cloudflare job.
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:10:20.767Z
+    at: 2026-12-07T08:09:23.742Z
 sources:
   - id: openwiki-source-0df6f5b747e0a9ae30ca1500
     resource: repo://.github/workflows/psd-ci-jobs.yml
@@ -27,11 +27,13 @@ sources:
     resource: repo://CloudRunBackend/src/index.ts
   - id: openwiki-source-7697fd184e612d891a1d2779
     resource: repo://CloudRunBackend/src/routes/analyze.ts
+  - id: openwiki-source-685781d12d1cade200eef27a
+    resource: repo://CloudRunBackend/src/routes/auth.ts
   - id: openwiki-source-f8880910122b5e011b11ed1a
     resource: repo://CloudRunBackend/src/routes/chat.ts
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
 ---
 
 # Cloudflare Worker (removed)
@@ -46,4 +48,4 @@ The repository once held a second implementation of the LessonLens API for Cloud
 
 ## If someone proposes bringing it back
 
-A Cloudflare path would be a new deployment, not a revival of the tree. It would need its own auth, domain-lock, and ownership checks, because the checks in `CloudRunBackend/src/routes/` do not apply to it. It would also need its own CI job and deploy steps, added to [build, test and CI](../operations/build-test-ci.md) and [deployment and release](../operations/deployment-and-release.md). For the current backend, start with the [Cloud Run API](cloud-run-api.md) and the [quickstart](../quickstart.md).
+A Cloudflare path would be a new deployment, not a revival of the tree. It would need its own auth checks. The route handlers in `CloudRunBackend/src/routes/` rely on `verifySession` in `CloudRunBackend/src/routes/auth.ts` to validate the bearer token, and the `@psd401.net` domain allow-list is enforced when Google sign-in is validated in that file. The backend stores no per-user records, so there are no ownership checks to port; per-user rate limits are keyed by the token's subject. None of this carries over to a Cloudflare build automatically. It would also need its own CI job and deploy steps, added to [build, test and CI](../operations/build-test-ci.md) and [deployment and release](../operations/deployment-and-release.md). For the current backend, start with the [Cloud Run API](cloud-run-api.md) and the [quickstart](../quickstart.md).

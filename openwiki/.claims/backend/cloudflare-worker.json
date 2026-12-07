@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:ca0432e1679ad7ab57098790b20a74d704e5e7fc770972afb7b2e20922e19b75",
+  "pageVersion": "sha256:a9655d8495500b20beee4e1ef76e5959c84e43cc8195824aedc945898ca49c15",
   "claims": [
     {
       "id": "claim_7791c25538f344d29f0c76a4de5543ae",
@@ -22,7 +22,7 @@
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/index.ts",
-          "version": "repo-file-v1:sha256:4e57606d873360c627cdc3ce2dded9e4098a12ba3be6488d226258cacc473fbf"
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
         },
         {
           "resource": "repo://README.md",
@@ -60,21 +60,29 @@
     },
     {
       "id": "claim_990d38e2d31c46cab97d95194d03db30",
-      "statement": "The backend routes import prompt builders from shared/prompts via the relative path ../../../shared, so the Cloud Run layout depends on that path; a Cloudflare revival would need its own copy of the auth and ownership checks rather than inheriting them.",
+      "statement": "The backend routes import prompt builders from shared/prompts via the relative path ../../../shared, so the Cloud Run layout depends on that path. Token verification lives in verifySession in routes/auth.ts and is not a per-route ownership check; a Cloudflare revival would need its own copy of the bearer-token verification and sign-in domain allow-list rather than inheriting them.",
       "evidence": [
         {
-          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
-          "version": "repo-file-v1:sha256:af0133b8e8cd641a527117ed4848dcd2debb58665fd6cc063a8a38bc3368a717"
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:cc6e3c0838cc9e8c8b197061fc54086d0e65c1a8777ec62e770b33518f54a072:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MGMwOWNiMjUzYTY1OTljODdiMGFlODIwZmM1NDUyNzk1NGU2ZGZiY2YwZjVjYzQxMmMwNWVkNjQ1YzRjNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJkMTliMDU2OWQ4ZTU3ZDY5NDRiOTQzMjIyOGJlMmRmMDIxZDFkNzQ2MDZiZGQ5NzQyYWMwYWI0NjQzMzZlYWQifQ"
         },
         {
-          "resource": "repo://CloudRunBackend/src/routes/chat.ts",
-          "version": "repo-file-v1:sha256:85bc494177b176a69d4a4f3c01d31156c018a68a23bd8667845e4b601295310f"
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts#L128-L140",
+          "version": "repo-lines-v1:sha256:d37272538a762b83432a763002eaab23d6fc23ead0c4dca6ca99e32967e44972:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYyYWM3M2ZhMjM5NDFhNTY4MTc4MmEzYjVlY2UxMTg0MmNlOWNlNGYwZWE4OTZiMTQ3ODM0MWYzYmIzNWQwY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI5YzdhMjdjNzBlZDQ5NzI0YWE2YWNjYzk0ODg2ZmZlMzRhYzM0YjU0ZTNjZDM2NjE2NTk2NjE5NWE2YzFmZTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEyNTdiZjNiOTJlMTc0YTNmNTMyMjIxOTNmY2VhOTcwMjQxZDZmZGU1YzM1YTEwNjhkYTY2ZTcwOWJmNjAwNDIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU2ZWZlZjAwOTIzMjQ4NjM5YmExZjMwMWVkYThhNzI1NDM3ZDczMDkyMjQ0ZDBhZGIyNWI3ZmE4ZWI0MzU5YzUifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts#L220-L252",
+          "version": "repo-lines-v1:sha256:6a02a63acff8166da9147bf158eb79ead607002107075f1a72ea145ba8d9cf51:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjRlODAyM2EzMzg3YzNiMGU2MDU5MmU5ZTBmNTQwZmM1NmNjYjY1NTUxZjZkYmI4MDFlOWY1ZTI3NjBlMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/chat.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:56281708ec0734e6221fd5eef12442015ecbc514942ea60d4168618f1472332b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MGMwOWNiMjUzYTY1OTljODdiMGFlODIwZmM1NDUyNzk1NGU2ZGZiY2YwZjVjYzQxMmMwNWVkNjQ1YzRjNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVlYzBjZGRmNzc0ODhjOWQ5Y2IxNGM0MGE5ZDczOGJhMWFlZDE3ZjkyODZhMTkxMjU1N2ExODE5YTIwNGZmYjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg5YTVkYzY2YzE1ZmVlMjNmZDVjY2UyNDU1YzhiYzA1MThiOWY0N2U2ODczYmU0NzQ5NmQyNzkzODRiZjBkNTEifQ"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:10:20.767Z"
+    "at": "2026-12-07T08:09:23.742Z"
   }
 }

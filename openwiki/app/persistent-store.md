@@ -12,6 +12,8 @@ openwiki:
     - LessonLens/LessonLens/Features/Settings/SettingsView.swift
     - LessonLens/LessonLens/Resources/LessonLens.entitlements
     - LessonLens/LessonLens/Resources/LessonLens-Release.entitlements
+    - LessonLens/LessonLens.xcodeproj/project.pbxproj
+    - LessonLens/expected-entitlements.txt
     - RELEASING.md
     - AGENTS.md
   symbols: [PersistentStore, PersistentStore.openContainer, PersistentStore.setAside, PersistentStore.isLessonLensStore, PersistentStore.hasOtherStore, PersistentStore.launchIssue, StorageError, LessonLensApp.sharedModelContainer]
@@ -28,10 +30,12 @@ openwiki:
     - xcodebuild -quiet -project LessonLens/LessonLens.xcodeproj -scheme LessonLens -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test -only-testing:LessonLensTests/PersistentStoreTests
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:10:20.767Z
+    at: 2026-12-07T08:09:23.742Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
+  - id: openwiki-source-981b5b2978aa7fc74e0636de
+    resource: repo://LessonLens/expected-entitlements.txt
   - id: openwiki-source-9453ec1150bdb3b2d655ee5b
     resource: repo://LessonLens/LessonLens.xcodeproj/project.pbxproj
   - id: openwiki-source-514c3f5076439762bac03155
@@ -52,7 +56,7 @@ sources:
     resource: repo://LessonLens/LessonLensTests/PersistentStoreTests.swift
   - id: openwiki-source-a040dd20ede532da30b5abc0
     resource: repo://RELEASING.md
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
 ---
 
 # Persistent store location, migration and recovery
@@ -128,8 +132,8 @@ Any change that moves, renames, or rewrites the store path must state this gap i
 
 Release and Debug builds use different entitlements, which decides where a running app's Application Support lookup points.
 
-- **Release** uses `LessonLens/LessonLens/Resources/LessonLens-Release.entitlements`, which carries only `com.apple.security.device.audio-input` under the hardened runtime. The app is deliberately unsandboxed so existing teacher data stays visible in `~/Library/Application Support/`. Adopting the sandbox would move the lookup to `~/Library/Containers/…` and needs a container-migration plan (see [deployment and release](../operations/deployment-and-release.md)).
-- **Debug** builds in Xcode are signed with `LessonLens/LessonLens/Resources/LessonLens.entitlements`, which enables `com.apple.security.app-sandbox`.
+- **Release** is the Release build configuration in `LessonLens/LessonLens.xcodeproj/project.pbxproj`, which sets `CODE_SIGN_ENTITLEMENTS` to `LessonLens/Resources/LessonLens-Release.entitlements` and `ENABLE_HARDENED_RUNTIME = YES`. That file carries only `com.apple.security.device.audio-input` and no app-sandbox key. The app is deliberately unsandboxed so existing teacher data stays visible in `~/Library/Application Support/`. `LessonLens/expected-entitlements.txt` lists the same single entitlement for the `psd-sign` check. Adopting the sandbox would move the lookup to `~/Library/Containers/…` and needs a container-migration plan (see [deployment and release](../operations/deployment-and-release.md)).
+- **Debug** builds in Xcode are configured in the same project file with `LessonLens/LessonLens/Resources/LessonLens.entitlements`, which enables `com.apple.security.app-sandbox`.
 - **Unsigned Debug builds** (`CODE_SIGNING_ALLOWED=NO`) carry no entitlements, so they are not sandboxed and resolve the same real Application Support folder as the installed Release app. That is the risk the local-run instruction below addresses.
 - **XCTest** runs use the in-memory container, so the unit tests never open the real store.
 
@@ -141,7 +145,7 @@ When a Mac also has the installed release app, launch a local Debug build with a
 CFFIXED_USER_HOME=/tmp/ll-home path/to/LessonLens.app/Contents/MacOS/LessonLens
 ```
 
-`AGENTS.md` gives this exact command, and the same reasoning applies to `RELEASING.md`'s note that unit test runs already use an in-memory store. The app reads Application Support through `FileManager`, so pointing the home at a scratch folder moves the lookup with it; a local build run this way creates its own empty `LessonLens.store` under `/tmp/ll-home`. Do not reuse this home for real lessons. A scratch home also means a fresh library, so a visual or migration test that needs real data must copy it into the scratch home first.
+`AGENTS.md` gives this exact command. Unit tests need no such workaround, because the XCTest host uses an in-memory container (see [Opening the store](#opening-the-store)). The app resolves Application Support through `FileManager`, so the scratch home is intended to redirect that lookup as well; no repository test exercises this redirection. A local build run this way creates its own empty `LessonLens.store` under `/tmp/ll-home`. Do not reuse this home for real lessons. A scratch home also means a fresh library, so a visual or migration test that needs real data must copy it into the scratch home first.
 
 ## Recovery rules that must not regress
 

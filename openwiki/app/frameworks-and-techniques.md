@@ -41,7 +41,7 @@ openwiki:
     - xcodebuild -project LessonLens/LessonLens.xcodeproj -scheme LessonLens -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:10:20.767Z
+    at: 2026-12-07T08:09:23.742Z
 sources:
   - id: openwiki-source-ea70eb6c045047448e446296
     resource: repo://.gitignore
@@ -49,10 +49,14 @@ sources:
     resource: repo://.openwikiignore
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
+  - id: openwiki-source-d7d92599d8053b2c0c4ba2ac
+    resource: repo://CloudRunBackend/src/input-limits.ts
   - id: openwiki-source-7697fd184e612d891a1d2779
     resource: repo://CloudRunBackend/src/routes/analyze.ts
   - id: openwiki-source-f8880910122b5e011b11ed1a
     resource: repo://CloudRunBackend/src/routes/chat.ts
+  - id: openwiki-source-8ed08887fbe36c7ba512621d
+    resource: repo://CloudRunBackend/tests/input-limits.test.ts
   - id: openwiki-source-9453ec1150bdb3b2d655ee5b
     resource: repo://LessonLens/LessonLens.xcodeproj/project.pbxproj
   - id: openwiki-source-ce8b802c681005a324285eba
@@ -69,6 +73,10 @@ sources:
     resource: repo://LessonLens/LessonLens/Core/Models/Technique.swift
   - id: openwiki-source-0e6751d0f40c4b85722c95ba
     resource: repo://LessonLens/LessonLens/Core/Models/TechniqueEvaluation.swift
+  - id: openwiki-source-58aeaf97552d46d4d3d71892
+    resource: repo://LessonLens/LessonLens/Core/Models/UserSettings.swift
+  - id: openwiki-source-76b7e1e83acb393b18600817
+    resource: repo://LessonLens/LessonLens/Features/Analysis/AnalysisService.swift
   - id: openwiki-source-fff11b7beb03c0dbfeb74159
     resource: repo://LessonLens/LessonLens/Features/Chat/ChatService.swift
   - id: openwiki-source-12fc1db33459b7eae294a9dd
@@ -81,17 +89,35 @@ sources:
     resource: repo://LessonLens/LessonLens/Features/Reflection/ReflectionFlowView.swift
   - id: openwiki-source-976113b6a7491645e5a9ad96
     resource: repo://LessonLens/LessonLens/Features/Techniques/FrameworkRegistry.swift
+  - id: openwiki-source-53aff43cb6b63462ed4c5b46
+    resource: repo://LessonLens/LessonLens/Features/Techniques/Frameworks/AVIDTechniques.swift
+  - id: openwiki-source-06a0b473689cd01bbfc47512
+    resource: repo://LessonLens/LessonLens/Features/Techniques/Frameworks/BehaviorSupportTechniques.swift
+  - id: openwiki-source-4cb3e4f0014470a75cc55b03
+    resource: repo://LessonLens/LessonLens/Features/Techniques/Frameworks/DanielsonTechniques.swift
+  - id: openwiki-source-6aa7c5c671066e9fa3c82933
+    resource: repo://LessonLens/LessonLens/Features/Techniques/Frameworks/NationalBoardTechniques.swift
+  - id: openwiki-source-6cda6b32312a1c955ef9a937
+    resource: repo://LessonLens/LessonLens/Features/Techniques/Frameworks/PSDEssentialsTechniques.swift
+  - id: openwiki-source-b673fb47a585d5a87c3a535d
+    resource: repo://LessonLens/LessonLens/Features/Techniques/Frameworks/RosenshineTechniques.swift
+  - id: openwiki-source-f8fb2863262aed073538b796
+    resource: repo://LessonLens/LessonLens/Features/Techniques/Frameworks/TLACTechniques.swift
+  - id: openwiki-source-defe7cd304282f8dcecf661c
+    resource: repo://LessonLens/LessonLens/Features/Techniques/TechniqueService.swift
   - id: openwiki-source-9e52a56b8281a04f8f209923
     resource: repo://LessonLens/LessonLens/Features/Transcription/TranscriptionService.swift
   - id: openwiki-source-c71d7631e5709fb8c265365c
     resource: repo://LessonLens/LessonLensTests/IdleUnloaderTests.swift
   - id: openwiki-source-72bc5e02e8c1b6197aebfa32
     resource: repo://LessonLens/Package.swift
+  - id: openwiki-source-0e9ce1f07adad66fb0a62ada
+    resource: repo://shared/prompts/builder.ts
   - id: openwiki-source-c74a128af95088b294cbab4c
     resource: repo://shared/prompts/templates/chat.ts
   - id: openwiki-source-96bcfd0a8b69fbfcbb615f27
     resource: repo://shared/prompts/templates/components.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
 ---
 
 # Frameworks and techniques
@@ -163,6 +189,37 @@ Each framework file exposes `static func createTechniques() -> [Technique]`. A `
 
 `TechniqueService.initializeTechniquesInDatabase` seeds built-in techniques into SwiftData once (called from `ContentView.onAppear`), and `migrateIncompleteTeechniqueNames` (typo is in the symbol name) is a one-time `UserDefaults`-guarded fix that replaces evaluation names that stored only a code like `3b` with the full technique name.
 
+### How technique ids flow through analysis
+
+One `Technique.id` string travels from the registry to the model and back. The app selects ids, the backend only passes them through, and the app matches the returned ids to build the stored evaluations.
+
+1. `UserSettings.enabledTechniqueIds(for:)` returns the saved selection for the framework. An empty saved selection falls back to every id from `FrameworkRegistry.defaultEnabledIds`.
+2. `RecordingDetailView` calls `TechniqueService.getEnabledTechniques(for:enabledIds:)`, which filters the registry's technique list by those ids. Ids that match no registry entry are dropped here, so they never reach the backend.
+3. `AnalysisService.performAnalysis` encodes each technique as a `TechniqueDefinition` (`id`, `name`, `description`, `lookFors`, `exemplarPhrases`) and posts it to `/analyze` with `includeRatings` and any pause data. The video path does the same through `VideoAnalysisService`.
+4. `analyze.ts` enforces the request caps, then `buildAnalysisPrompt` prints each technique's `ID:` line. The route copies the `techniqueId` from the model's JSON into `technique_id` without checking it against the request ids.
+5. `AnalysisService.parseAnalysisResponse` looks up each returned `technique_id` in the sent techniques to set the display name. If nothing matches, the raw id is used as the name. Each reply becomes a `TechniqueEvaluation` whose `techniqueId` is the returned value.
+
+```mermaid
+sequenceDiagram
+    participant US as UserSettings
+    participant RD as RecordingDetailView
+    participant TS as TechniqueService
+    participant AS as AnalysisService
+    participant BE as analyze route
+    participant GM as Gemini
+    US->>RD: enabled ids for framework
+    RD->>TS: getEnabledTechniques for framework and ids
+    TS-->>RD: registry techniques with matching ids
+    RD->>AS: analyze with techniques
+    AS->>BE: POST analyze with TechniqueDefinition id
+    BE->>GM: prompt lists ID per technique
+    GM-->>BE: technique_evaluations with techniqueId
+    BE-->>AS: technique_id per evaluation
+    AS-->>RD: TechniqueEvaluation with techniqueId and name
+```
+
+Caption: the same technique id is selected in the app, sent as `id`, echoed by the model, and stored on the `TechniqueEvaluation`; nothing in this path renames it.
+
 ### Analysis rating scale
 
 When a technique is observed, the model rates how fully it was carried out, not how often. `RatingLevel` is the app-side copy of the scale and must match `RATING_SCALE` in `shared/prompts/templates/components.ts`:
@@ -227,10 +284,11 @@ Submitting creates a `Reflection` with the text, the `TechniqueSelfRating` array
 - **Change the rating scale**: update `RatingLevel`, `RATING_SCALE` in `shared/prompts/templates/components.ts`, and the chat summary labels together. Stored ratings are integers 1 to 5, so the scale's numbers must not change.
 - **Change reflection steps**: edit `totalSteps` and the `switch` in `ReflectionFlowView`. Keep the `Reflection` JSON fields compatible with older rows.
 - **Upgrade WhisperKit or other packages**: follow the pin warning above, then run a clean build and launch the Debug app to check for dyld errors.
-- Keep the 20-technique request cap in mind (`CloudRunBackend/src/routes/analyze.ts`); a framework with more enabled techniques than that would be rejected with HTTP 400.
+- Keep the request caps in mind (`CloudRunBackend/src/routes/analyze.ts` and `CloudRunBackend/src/input-limits.ts`). `/analyze` rejects more than 20 techniques, a transcript over 100,000 characters or more than 100 pauses with HTTP 400, and it also rejects any technique whose id, name or description, or any look-for or exemplar phrase, exceeds its field cap. The largest bundled framework has 10 techniques (58 in total), so enabling a whole framework stays under the 20-technique cap today.
 
 ## Verification
 
 - Build: `xcodebuild -project LessonLens/LessonLens.xcodeproj -scheme LessonLens -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build`. The Swift app is not part of CI, so run this on a Mac.
-- No unit tests cover the framework catalog or the reflection wizard. Validate them with a build plus a manual check in the Framework Explorer and by completing, skipping and re-opening a reflection.
+- No unit tests cover the framework catalog or the reflection wizard. Adding a framework therefore has no automated test: after adding a `*Techniques.swift` file, run the build, then verify manually in the Framework Explorer, enable its techniques, run an analysis on a short transcript and check that the evaluations show the expected names. Validate reflection changes by completing, skipping and re-opening a reflection.
+- Backend request caps are covered by `CloudRunBackend/tests/input-limits.test.ts`, which includes a case where 20 maximum-size techniques are accepted.
 - `IdleUnloaderTests` pins the WhisperKit residency rules (idle unload, grace-period reuse, shared concurrent loads, retry after a failed load). Run it with `-only-testing:LessonLensTests/IdleUnloaderTests` after changing `TranscriptionService` load behaviour.

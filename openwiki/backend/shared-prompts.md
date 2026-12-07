@@ -25,16 +25,20 @@ openwiki:
     - cd CloudRunBackend && bun test tests/prompt-wording.test.ts
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:10:20.767Z
+    at: 2026-12-07T08:09:23.742Z
 sources:
   - id: openwiki-source-d7d92599d8053b2c0c4ba2ac
     resource: repo://CloudRunBackend/src/input-limits.ts
+  - id: openwiki-source-5e5d42a6972ffe6e153f9a1c
+    resource: repo://CloudRunBackend/src/model-json.ts
   - id: openwiki-source-b4e27e927e55e72a82bedbeb
     resource: repo://CloudRunBackend/src/routes/analyze-video.ts
   - id: openwiki-source-7697fd184e612d891a1d2779
     resource: repo://CloudRunBackend/src/routes/analyze.ts
   - id: openwiki-source-f8880910122b5e011b11ed1a
     resource: repo://CloudRunBackend/src/routes/chat.ts
+  - id: openwiki-source-8f61208731e9e80fc684106f
+    resource: repo://CloudRunBackend/tests/model-json.test.ts
   - id: openwiki-source-51c0bc454c522cff44ef395b
     resource: repo://CloudRunBackend/tests/prompt-builder.test.ts
   - id: openwiki-source-67a4d1cac8d9f6b5b3aa40ee
@@ -43,6 +47,12 @@ sources:
     resource: repo://Dockerfile
   - id: openwiki-source-4e8cf289fcd06e46d27e508f
     resource: repo://LessonLens/LessonLens/Core/Models/Technique.swift
+  - id: openwiki-source-0e6751d0f40c4b85722c95ba
+    resource: repo://LessonLens/LessonLens/Core/Models/TechniqueEvaluation.swift
+  - id: openwiki-source-76b7e1e83acb393b18600817
+    resource: repo://LessonLens/LessonLens/Features/Analysis/AnalysisService.swift
+  - id: openwiki-source-3e4f534a90641bc31231dd07
+    resource: repo://LessonLens/LessonLens/Features/Analysis/VideoAnalysisService.swift
   - id: openwiki-source-b92153c59c6378d6bcdc477a
     resource: repo://LessonLens/LessonLensTests/VideoAnalysisServiceTests.swift
   - id: openwiki-source-0e9ce1f07adad66fb0a62ada
@@ -53,7 +63,7 @@ sources:
     resource: repo://shared/prompts/templates/chat.ts
   - id: openwiki-source-96bcfd0a8b69fbfcbb615f27
     resource: repo://shared/prompts/templates/components.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
 ---
 
 # Shared prompt module
@@ -91,7 +101,9 @@ Pause data reaches the analysis prompt only when a technique with ID `wait-time`
 
 ## Contract with the app
 
-The JSON schema in `templates/components.ts` (`overallSummary`, `strengths`, `growthAreas`, `actionableNextSteps`, `techniqueEvaluations[{techniqueId, wasObserved, rating?, evidence, feedback, suggestions}]`) is the output the model is asked to produce. The routes accept a JSON reply directly or inside a ```` ```json ```` fence (`analyze.ts` and `analyze-video.ts` both match that fence), parse it, and re-key it to snake_case for the Swift `AnalysisResponse` and `VideoAnalysisResponse` decoders ([lesson workflow](../app/lesson-workflow.md)).
+The JSON schema in `templates/components.ts` (`overallSummary`, `strengths`, `growthAreas`, `actionableNextSteps`, `techniqueEvaluations[{techniqueId, wasObserved, rating?, evidence, feedback, suggestions}]`) is the output the model is asked to produce. Both analyze routes parse the reply with `parseModelJson` in `CloudRunBackend/src/model-json.ts`: `POST /analyze` (`analyze.ts`) parses the candidate text in its own handler, and `POST /analyze/video` (`analyze-video.ts`) parses it inside `formatVideoAnalysis`. `parseModelJson` tries bare `JSON.parse` first and falls back to a ```` ```json ```` fence. Each route then re-keys the fields to snake_case (`overall_summary`, `technique_evaluations[].technique_id`, `was_observed`) for the Swift `AnalysisResponse` and `VideoAnalysisResponse` decoders ([lesson workflow](../app/lesson-workflow.md)).
+
+The wire-contract chain runs in one direction: the schema template in `components.ts` → the route mapper in `analyze.ts` or `analyze-video.ts` → the Swift `Codable` structs in `AnalysisService.swift` and `VideoAnalysisService.swift` (their `CodingKeys` map snake_case back to camelCase) → the SwiftData `Analysis` and `TechniqueEvaluation` models. A key renamed at any step breaks the step after it, so a schema change has to be traced through all four.
 
 The guidelines require the model to use the exact technique `ID` as `techniqueId`. The app matches evaluations to techniques by that ID, and `TechniqueEvaluation.techniqueName` falls back to the ID when there is no match. Techniques come from the app's [frameworks and techniques](../app/frameworks-and-techniques.md); the backend treats them as opaque input (at most 20).
 
@@ -110,6 +122,7 @@ The enforcement point is `CloudRunBackend/tests/prompt-wording.test.ts`. It buil
 - **Escaping change** (`insideTag`, `processTemplate`, or a new data tag): run `cd CloudRunBackend && bun test tests/prompt-builder.test.ts`. Its `analysis prompt` and `chat prompt` suites assert that data arrives byte-for-byte (including `$`-patterns and placeholders), that a closing tag inside a transcript or field is escaped, that nested closing-tag fragments cannot reassemble, that deeply nested input is processed in linear time, and that a reflection is wrapped in `teacher_reflection`. Keep the tag names in the test in sync with the template tags.
 - **Wording change**: edit the template; no route change is needed. Run `cd CloudRunBackend && bun test tests/prompt-wording.test.ts`.
 - **Schema change** (new field): update both `RESPONSE_SCHEMA_*` templates, the route mappers in `analyze.ts` and `analyze-video.ts`, the Swift Codable response structs, and the `Analysis` and `TechniqueEvaluation` SwiftData models. A SwiftData schema change that fails to open the store is handled by the set-aside path in [persistent store](../app/persistent-store.md).
+- **Model-reply parsing change** (`model-json.ts`): run `cd CloudRunBackend && bun test tests/model-json.test.ts`. The fence search deliberately uses `indexOf` rather than a regex; the test requires an unclosed fence followed by a long whitespace run to fail fast.
 - **Import path or Dockerfile change**: see the hard constraint above. Do not change the `../../../shared` import paths or the Dockerfile `COPY shared/` line on their own.
 - **No client-side prompt copy**: the Swift app has no prompt builder. `AnalysisService.performAnalysis` posts the raw transcript, techniques and pause data to `/analyze`, so `shared/prompts` is the only place prompts are assembled. Do not add prompt text to the app.
 

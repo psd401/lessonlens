@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:d6805abb41d9c595ba44685448339bacea2abb875dc62a9a3cdbe14c64f401bd",
+  "pageVersion": "sha256:13ad1b5e2e63918ab0effd81173424c27b4c7ed6929c2ec98d70ccdf83eab665",
   "claims": [
     {
       "id": "claim_e2fc570693954d0d994ef931d863a49d",
@@ -21,11 +21,11 @@
           "version": "repo-lines-v1:sha256:b38d7c195250d29c67bbbc73eb9f7d5895f09bdb6e8cb2fd61c0c4585579c1bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM4ZDdjMTk1MjUwZDI5YzY3YmJiYzczZWI5ZjdkNTg5NWYwOWJkYjZlOGNiMmZkNjFjMGM0NTg1NTc5YzFiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM4ZDdjMTk1MjUwZDI5YzY3YmJiYzczZWI5ZjdkNTg5NWYwOWJkYjZlOGNiMmZkNjFjMGM0NTg1NTc5YzFiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFmYWQxNDc3ZGJmOTA2NTU2OWJhNGZiMjM3ZDllMWNhZTFlMjQ1OWI4NmM1ZWQ4YjQxYzkwM2M4OWVhNmJlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTNmMmU0NDk3OTZjNDAwNDk1M2IwZWYzY2NhYzJlNTQzOGFmMjE0ZDEwYTExNjA2NjliZjA0YzhhMTkxM2Y3YSJ9"
         },
         {
-          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L7-L7",
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L8-L8",
           "version": "repo-lines-v1:sha256:f3ea082636876d0798056c6e9858624018ae42b5cb6976c5c9f047655ece67f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNlYTA4MjYzNjg3NmQwNzk4MDU2YzZlOTg1ODYyNDAxOGFlNDJiNWNiNjk3NmM1YzlmMDQ3NjU1ZWNlNjdmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjNlYTA4MjYzNjg3NmQwNzk4MDU2YzZlOTg1ODYyNDAxOGFlNDJiNWNiNjk3NmM1YzlmMDQ3NjU1ZWNlNjdmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjdjMDFmNTE5OGRhM2RmNzE3YmYxOWQxOGJiMTE2OTE2NTU1NGRhMmRjY2EyYWUwZjUwNmQwZDliNGUzOWNhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjk4YTQxODM2NGJhMDkxY2VmMzYzM2NlZjkxNGMyOWFiMDRhZjM3NjYxM2M1NWFiZDc1ZTAxYTEzODQ0ZjViMiJ9"
         },
         {
-          "resource": "repo://CloudRunBackend/src/routes/analyze.ts#L6-L6",
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts#L7-L7",
           "version": "repo-lines-v1:sha256:0eeba528bd8292a250bedf6977762f24988a10524407b4bb8324e7d79b5afb50:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVlYmE1MjhiZDgyOTJhMjUwYmVkZjY5Nzc3NjJmMjQ5ODhhMTA1MjQ0MDdiNGJiODMyNGU3ZDc5YjVhZmI1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVlYmE1MjhiZDgyOTJhMjUwYmVkZjY5Nzc3NjJmMjQ5ODhhMTA1MjQ0MDdiNGJiODMyNGU3ZDc5YjVhZmI1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2Q0MWZkNGM1MjEzMGI3MTYyNGRhNTlmNGRkOWVlOGM0Y2JmNGVkNThhMzM3YzVjZjJhZGUwZjhjODU1YWMyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjA2ODBjOWU0ZmE4NDVhZmFhZWRhM2RmMzAzYjIwYmVhZjBjZjc1YzUyMGVhZjZlOWIwYmE1MWVkNGVlZGVjNCJ9"
         },
         {
@@ -116,15 +116,19 @@
     },
     {
       "id": "claim_19a881f8a23c41dba8bca031387962ac",
-      "statement": "The model is asked to return camelCase keys (techniqueId, wasObserved, overallSummary); the analyze routes accept the JSON directly or inside a ```json fence, parse it, and re-key the response to snake_case fields for the app.",
+      "statement": "The model is asked to return camelCase keys (techniqueId, wasObserved, overallSummary). Both analyze routes parse the reply with parseModelJson, which tries bare JSON first and falls back to a ```json fence, and then re-key the response to snake_case fields (overall_summary, technique_id, was_observed) for the app. The text route does this in analyze.ts and the video route does it in formatVideoAnalysis.",
       "evidence": [
         {
-          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L188-L196",
-          "version": "repo-lines-v1:sha256:61d4c40140b097f7a739b184b106bda042b4f1314bbccc34cf00677fc1e3e5e7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTg4NTQ0NmJjNGNiZGY2NGIzNDI2NDBlNjEwYmJkYjg4ODY3YTIzMWMzNDQxZmJjODljNGIwMWFiOTM3NmViZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTU4MDQ5YjMxYTkxNzE4NDViOTY1NjIzMGNiNjE3NzRhNjFjZjQwYTVhNWY3MTJlZDUwZmNhOTI4MDgzODk0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWZiOTFiYzZkZmM3YjVjZmEzNTkyODQ1NmYyNmQyYmM5OTJlZjQ4ODhhNDNhMDZlMjBlMjUwM2ZlODdhYTVhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDZhZmExMjZiNzNkNmIwMmI3NTUyNzYwMmEzN2VkMWRhOGQ3NzE4MmJkZTUwNmU2NTFlYzUyOTVlMTFkNDEzNyJ9"
+          "resource": "repo://CloudRunBackend/src/model-json.ts#L1-L27",
+          "version": "repo-lines-v1:sha256:66857f6841013d14ee0010557fdb599aa45d365cb12905f49a3823d3ec2122de:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://CloudRunBackend/src/routes/analyze.ts#L134-L141",
-          "version": "repo-lines-v1:sha256:818dcf54f925de222c93d450ff7489ff026c0d5c63cfbd2e78e2eea3d8c5df3f:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzk0ZDc0NTY3YmJjMWE5YzE1ODIwMzhmMTUwYjE2MzNmMDFkMGYzMjg4MzgzYzRiZTM1M2M2ODMzZjA4MzQ5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTBmYTUzMTdmM2JmYWY4OTM4YmFlZDBlNWM0ODlhZWFhY2Q1ZGZkZGU0NzAwYjg4ZDkxZWJiMmEzOGQyOWZmYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWIyM2ZiODQ0MjVhMTNlM2JmZWFlMmE2YmFlYjRmNDI3ZTY2NWNlYzU5NjBlY2EyNTYwYzJhNWRkNjI2ZWNkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTNhMTZhMTVlYzhhZGMyZGI1MzllYWMxYzgzMjAwZGMyNWEzNzEwNmRlY2QwYjI3N2ZkZmUzYjJlZGUyZjIwZSJ9"
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L190-L216",
+          "version": "repo-lines-v1:sha256:aab01634e8efeb6151eb6a5bab26bbf84e3c90f9610697cab9e190382e47c27b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2NTk1ZjRlZTVmZjYzZDUwOTUwNDE5ZGMzNDQxNDUxMzg1MWRjOTczNmZkMTdhNGY3YmZhOTMwYjI2MWI2ZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU3MDczNWMwYjEzZTI1NjEyYjAxYzUzNjk4YzNlOTE5M2I5MjMxMDQyMTljOWMzMDA3MGM3YjdmYjIwNzVhMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNzc2N2YxMTY2YmFjYTQ1YjllODFhMzAwN2JmMWQ4NWFiZmMwM2ZhNTFiNjZmOTdhMzQ4NGY2MTdkNTViMDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1NmY0MDM4ZGQ3YTkyYmExMzkzYmE5NTA0YzdmOGUxNTBlNGM4Mzg4Y2Q2YjYwYTM4NzQ3ZTdhY2VhNTk5NjYifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts#L133-L160",
+          "version": "repo-lines-v1:sha256:9fdeadf7166f8921c8f2c103add2176c4ca2f797cfdca8fc3ef435ef299fadb0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAyMWM4MTQ0NTY4NTFlMTE5MGE3OTNiOWUwMDcyMjg4NzRhNTdjNjA2YzU5YjA2NjVjNTZlYzM1MzkxNTU4ZmEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5Y2U4NWI0YTk5NjE2ZmYxNDViYTFhODUzYmUzNzE3NWNkODQ3MTc2ZjQ4Y2M4ZTI0MjFmMjdjY2E2Y2VmNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ1NzdhMWUzNzc0OWY0NTUxMmJiMWEwY2VjOGJkZDMzYTk2NDRiMjMyMTNiNjRlYjc3NTMyNzk4OWY0MmU4NzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1Zjg0ODcxYjQ1NzZkY2QzMTBkNGZiMzZmMTc1YjAzNjE5MDM3YmNkNDU1MzE2ZjA2YjMzNTYwMGVhMWZmODAifQ"
         },
         {
           "resource": "repo://shared/prompts/templates/components.ts#L15-L34",
@@ -185,10 +189,50 @@
           "version": "repo-lines-v1:sha256:8ec29aea444993b3a6d6f7dddb64c1ef8b8fe51915d842c3d45a5c2801cccda3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTA5LCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiJlYWYyMmNmMDczMjU5MmMyNDcxNDFjYmU2MWVmYTExMDEyNjEyZjVhMzEyMmI5YWY5YmJhZjUyZjU3MjRkMTk0IiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiJmNmY1YjQwYjE1ODQ1N2QxNzg2NGYyMTc5MDc4NmRkNWEyZWNkYjY0YjY2YTY1MWY3ODhkNGUyNWNkMzMwM2QyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MCwicHJlY2VkaW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MCwiZm9sbG93aW5nQ29udGV4dEhhc2giOiJlM2IwYzQ0Mjk4ZmMxYzE0OWFmYmY0Yzg5OTZmYjkyNDI3YWU0MWU0NjQ5YjkzNGNhNDk1OTkxYjc4NTJiODU1In0"
         }
       ]
+    },
+    {
+      "id": "claim_c89c67df5eb64179986a5503ccf8f639",
+      "statement": "parseModelJson locates a ```json fence with indexOf and trim rather than a regex, so an unclosed fence followed by a long whitespace run fails in linear time; tests/model-json.test.ts pins both the fence fallback and this fast-failure bound.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/model-json.ts#L1-L27",
+          "version": "repo-lines-v1:sha256:66857f6841013d14ee0010557fdb599aa45d365cb12905f49a3823d3ec2122de:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/model-json.test.ts#L1-L34",
+          "version": "repo-lines-v1:sha256:5a901507d21ba5a31f7199039090a9b030d883804374f199ee6485f15286675a:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxMGVkYzhmOTA1MTA4YzQzNTQ0YjY5YzZlMDVjYzM5MTA0YzE1NDg2MDFjOGUzOTA1NTRjNzgwMzE0MjU1MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3f2bfdd131154efa93b6c505a738d21a",
+      "statement": "The wire-contract chain runs from the schema template in components.ts, to the route mapper in analyze.ts or analyze-video.ts, to the Swift Codable response structs (AnalysisService.swift, VideoAnalysisService.swift) whose CodingKeys map snake_case keys, to the SwiftData Analysis and TechniqueEvaluation models; a key renamed at one step breaks the next.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts#L145-L160",
+          "version": "repo-lines-v1:sha256:7c2934ef1165436c08c9b65f4514860fa00dee5c4a63245e1c82130f8d736574:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3NmUxNmQ5ZDk5ZDc4ZjE5NjlmZjg0YmFjZWM5MDhlZWZjMTgwNmJlZTk0MGQ5OTg3MDQwMGRkZmFkZGJhMTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5Y2U4NWI0YTk5NjE2ZmYxNDViYTFhODUzYmUzNzE3NWNkODQ3MTc2ZjQ4Y2M4ZTI0MjFmMjdjY2E2Y2VmNTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxYjAzNzk5ODQ2NzJjNjMwYzUxNWI1NzQ2M2JmZWRiODYzZWRlNDkxYThjMzAwZjQxMTZhOTVkNjc1Y2Y1NjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc1Zjg0ODcxYjQ1NzZkY2QzMTBkNGZiMzZmMTc1YjAzNjE5MDM3YmNkNDU1MzE2ZjA2YjMzNTYwMGVhMWZmODAifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Core/Models/TechniqueEvaluation.swift",
+          "version": "repo-file-v1:sha256:fda88881a95fc9f3108369f0efa531ce73c0090a5fb1c4fe2c14aba1580e3560"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/AnalysisService.swift#L223-L258",
+          "version": "repo-lines-v1:sha256:887dc4e12ce5c876b3bea1b2655cc76c276d8c9a1873f4277fe1644d1e84d53e:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlmNmNkY2ViNzVlM2UyNWFmZGU4MjQ5YzdjNzYzODNlMTExZGIzMDJlNTdjMjZmYWEwNmEwNDNiNzlhNDA0NGUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoAnalysisService.swift#L430-L450",
+          "version": "repo-lines-v1:sha256:9ed5e3849e1d8a1300762655e7b0e670d194366f8231fed57c08d827021eef57:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZlNDZiNzQ0YjgxNTZiNTM4ODRkNWY0NmI3Y2JjYzczNDg3NDQyNDM2MWY1YjgwMDNkZGYyZDMzMmU5NGEyNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZDY4YWI5MTc3NDc2M2EyNTE2OWM2NGZlMzAwODNlMWRjZjM1YjE5MmFhMmUyYmNhNmU2YjBlNzFmYzczYTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjZWZjNWQ5Mzc1M2YwOTJmN2EzYWQwMmE2YjAzZDhiZTUwYzNkNWJkMmYxYzQ4MjkxZGI0YzNiMjRhZDFlNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2ODQzOWVjOWM2ZTk0YTg2NWQzZWZmYjk2NjNiODY5YTMyNjdkODFiMjE4NmExMWYyMjIzN2Y0N2JmZWVmMmMifQ"
+        },
+        {
+          "resource": "repo://shared/prompts/templates/components.ts#L15-L34",
+          "version": "repo-lines-v1:sha256:d5c607edc3c2143ab718c42d01afc716a6747de3f3d75fca420136611e1f94f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlYzM5MjRlYzM4YTEwNjBjNDZlNTA5YWI3NWQ5OGJjOTRlZjQ1NDFkZWI1NzU5NGRlNjllYmU0ODZjMDI5OGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRhZDI5NTI1MzZmYzYwMDBhZDkxNTY2YmQ5NTNmMjViYzk1OTYxMGU4MTFhNTI5YTliZWY4YjRmMDdjMWM4Y2QiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY3MDE4ZTlkMDQ0YTI4MWVlODZlMGMzYWI1OTE2MzNkNGFhOTUyYWY5MDBkMTA0NzdhOWJkMzA2MDVlODY3YzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImIwZDNjZDA0M2ZkZjMzZTQyZmE0M2U1ODdjNTBhMDBhNmI2OTY1Y2M1MWZhNTY2YjA5MDhlZWQwYjJiMWJlNWMifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:10:20.767Z"
+    "at": "2026-12-07T08:09:23.742Z"
   }
 }

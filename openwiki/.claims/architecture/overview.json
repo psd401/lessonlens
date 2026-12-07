@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:4420ceb3004e3281c34277866ae33b56c2e298b6581550bd0fa4d0a8401cb362",
+  "pageVersion": "sha256:22e94bd0edd3256f385c8b6b15887684a368fa22830fd84a49cb71a120b5c126",
   "claims": [
     {
       "id": "claim_2c4f5808525c4536981eeeb913d46515",
@@ -11,8 +11,8 @@
           "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
         },
         {
-          "resource": "repo://CloudRunBackend/src/routes/analyze.ts#L1-L10",
-          "version": "repo-lines-v1:sha256:dfa6ed8d98b108f755ee1dfd2bebbffebef87d2df2f7655e04f6710a2dfac60f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MGMwOWNiMjUzYTY1OTljODdiMGFlODIwZmM1NDUyNzk1NGU2ZGZiY2YwZjVjYzQxMmMwNWVkNjQ1YzRjNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZjU1NGE1MDBmYzNjZDg3Mjk3MTI1MWFmM2M2MTUyYmMyNjM3ZTBlOGUxZGFmZTA1YjY4NDVmYjRkODZlNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllMjZjMGRlNzcwZTY0NzNlMTBhMDVmMzBjZWM4YjMzMjNhZWE5MjcyMWEwMWJkYjdkODE0N2U3YTk5M2MyYTgifQ"
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts#L1-L11",
+          "version": "repo-lines-v1:sha256:cb417c45e753c1e49652233986e392d145a4d8dedfdeaf3a93ffbecf92e460b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3MGMwOWNiMjUzYTY1OTljODdiMGFlODIwZmM1NDUyNzk1NGU2ZGZiY2YwZjVjYzQxMmMwNWVkNjQ1YzRjNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0ZjU1NGE1MDBmYzNjZDg3Mjk3MTI1MWFmM2M2MTUyYmMyNjM3ZTBlOGUxZGFmZTA1YjY4NDVmYjRkODZlNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllMjZjMGRlNzcwZTY0NzNlMTBhMDVmMzBjZWM4YjMzMjNhZWE5MjcyMWEwMWJkYjdkODE0N2U3YTk5M2MyYTgifQ"
         },
         {
           "resource": "repo://Dockerfile#L1-L12",
@@ -22,19 +22,23 @@
     },
     {
       "id": "claim_01a49ed200b447328d713a2e24133f29",
-      "statement": "The backend persists no user data: it has no database or file store for lesson content, its only per-user state is in-memory rate-limit counters that reset on restart, and a video object exists in Cloud Storage only until its analysis call finishes.",
+      "statement": "The backend persists no user data: it has no database or file store for lesson content, its only per-user state is in-memory rate-limit counters that reset on restart, and an uploaded video object is deleted when its analysis call finishes, with the bucket's 1-day lifecycle rule removing objects from uploads that never reach analysis.",
       "evidence": [
         {
           "resource": "repo://CloudRunBackend/src/index.ts#L80-L125",
           "version": "repo-lines-v1:sha256:190ba3e8a95a0f1314af7162c68007c9f2a5f8f75355aefcd4a1395970ff0f99:eyJzZWxlY3RlZExpbmVDb3VudCI6NDYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg0M2QzOTQzY2QyZTUwYjQ2ODc3MDRhZTUyMmRiM2IwNzczNmE0ZTU4YTgyNWNjM2U0OWZhOGQ5NDg0NGYwNzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYTE2Nzk0ODFmY2NjNTAzZDNjMWYxZWQ0MTNiYTkyODIwZWQ2OWNjZGI0Mjk1NjI1YjUwZGIzYjk1NGNmMDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRkMWU1MTUxZDM4NWUxODNmMDg3MTI1Mjg4MzBkNmViZmY2OGMzMzhlYmUwMjMxNzI3ZmE2Njc1MzgxOWM1NTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2Mzg3OWM4OTEzN2Q0ZmVjYjg4NDcxMGYzNjEzY2I0YTQyZDYyNWZlOGZmOTZlZTQ4Y2YxOGQ4Yjk0ZTgyZDgifQ"
         },
         {
-          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L150-L200",
-          "version": "repo-lines-v1:sha256:c8cc216d7b52926cffe580d04eda408dbd5c8c4e92bb9702f84dc6a7174462be:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmODBlZDdlMDM3NGIyMmZlYWYwZDFiNGJjYWY0YTAzZDk1NzhlMGRkZDgyNzlhYWUwMmY4NDI5ZGVlNjlkZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MGRmMWJmMDZhNDFmZmNhNjhkMjA4NTQwNDg1YzEzNmY1NjEwOWU3NjAyZjQ4YWEwM2IyYzRhZDQ5YzdmMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiYjU1OTM2ZGUxNGYyM2ZiYTc5M2JmYTU2ZjM0MWE1ZjI3NjBmNjBjNDk3NjkyYjE5Zjk5MzQ2NzYzOWU1YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyMTU3YjBhNjczZGNjZDBlMjI3NTYzNjYyMzQ0MGIyOTZiZmQ2YWJlNWUwZGQwMjQwMDc2YzQ5ZjgyNWQyNzQifQ"
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts",
+          "version": "repo-file-v1:sha256:4734df98a8a763addaa081ddeb41345202fabe3ec449333d331439bcfbd4b2ef"
         },
         {
           "resource": "repo://CloudRunBackend/src/video-storage.ts#L1-L12",
           "version": "repo-lines-v1:sha256:237a3c512620b0d48e6f75f5336d015d0748443a247a8094ba3087968bf37863:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhjOWNiMDY0MDMyYWFhYTQ0NmIyNjQyNWU5YTJlNjEwNzI3OGEzMTE5YWJhMDQ5MmU5MWI5OWYxNmUwYWM0ZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0NjY2ZGVjOTkwMThjN2RhZmIzOWY3NzhjNmMxZmJkZDA0NjM2YWM4YjcwZjQ4NjYwOTQ3MmMzYjBiYzg3OWIifQ"
+        },
+        {
+          "resource": "repo://scripts/setup.sh#L284-L292",
+          "version": "repo-lines-v1:sha256:6107d6da96702958db9d01348fc599204f25d000cc08fc5dda3026c5f6ce9b6a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdjZDE0NmI3ZTZhOTVlY2IxYTBjZDA2YWI0MzRhMDYzZTc0YWMxMGVhOTI5MDUxZWRjYjExMGExNTY4MTcxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyMzVjNDFjMDQwZGUxZWYzZjg1YjBlNGMyN2RlYTgzYjMxY2FkMTFhYWU4MTQ1OTQ4NzQ2NDU4YzYyNGJjMCJ9"
         }
       ]
     },
@@ -65,7 +69,7 @@
           "version": "repo-lines-v1:sha256:52a5b93761b71f361ff844790806373cba614239ccaa5b64f6f10382f3f7c0b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNjNhMGJjZDlmMTEyNjA2YzVlZDhlZDMyNzlkZTYxMDg4ZjY0NTBjMGI4YWY1MWVlOTgxMTc1ODMxMmIxZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhN2M3YTYwYTMxYTUxMGQyZTU1OGQ2ZWUwYjExM2Y1YzljODIxODhmNGM3ZjlkZmE3MDNjZmNjNGFiYWE1MTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmYmEzMmIxMDVmNWE5MjYzMWE2N2U1MzFhYzEzMDExM2JiMWE4YmJhNmZkMWZiODViMTM3OTM3YTlmYTU4MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYjRlMjQ1YjU0MjQ2OWNjZTY0NmU5OTQyNTQ1ZmM1MGRlMWZiNDY0OWJmN2ZmMzE5N2YwYmYyMTBmNjhmYjQifQ"
         },
         {
-          "resource": "repo://docs/DEPLOYMENT.md#L196-L200",
+          "resource": "repo://docs/DEPLOYMENT.md#L198-L202",
           "version": "repo-lines-v1:sha256:6ad7d88b87055f349c8a734de4b550150dc6090e88e42f730de95e299273a43a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjkzNTQxYjQwMjQ5YTg1NTM1MzE4NTc3NDZkOWE1Nzg0ZGE2YzRhMTMyZjc3MWE3YTg3YTRlNGZhMjUwMjkyMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGQ0ZDAyMGQ1NWQ0MmM3ODU2NDNmYzkxYWM2YmM1MjQ5MjI0YTkxODQxN2IyMzlhYzkxODUyNTFiNGE0MDE0OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjgwMDU4YjAyOTdhN2RiMzU3ZThiNjYxYjA3YWU1MWNiMDE4YjdiMGIxYjZiYjk3MTAwNmJkYWEzZjUzMDU4YyJ9"
         },
         {
@@ -79,8 +83,8 @@
       "statement": "Domain restriction is enforced server-side in /auth/validate: a Google ID token is rejected with 403 unless its hd claim equals the configured allowed domain, its email domain matches, and email_verified is true; the app's authorization request sends hd only as a hint.",
       "evidence": [
         {
-          "resource": "repo://CloudRunBackend/src/routes/auth.ts#L80-L140",
-          "version": "repo-lines-v1:sha256:ff7f718f65d6da67e1cc193a1114824cfd6ea7607b4cd5276e21de313ed63295:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZjUwNmUyNTdhZDMyM2NiYTUyY2NjNTliMDRjNDZjNjM2ZGM1MTkwZTMzOWM0ODk2NjcyNDg2MDllMzI4NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3Y2IzNjAwOTFhMzIwYjVjNTYwNDNhYTMxYjY5YjZhZGUzYWU0ZDQ2ZjY3YTVlZWRjNDZkOGY2ZWNkOTJlNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhM2VjNDA3NGJhYWExZDA2Y2Q5OTRmYzM4MDJhOTI1NGViNTU0ZWIzNDliNjRiMjdhMGI2NDExYmQ0ZWMxOTAifQ"
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts#L93-L153",
+          "version": "repo-lines-v1:sha256:4b1f17346f4fa7be43181951095a6ad44cf530532e5ac9a0cf303b9eec43978b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZjUwNmUyNTdhZDMyM2NiYTUyY2NjNTliMDRjNDZjNjM2ZGM1MTkwZTMzOWM0ODk2NjcyNDg2MDllMzI4NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3Y2IzNjAwOTFhMzIwYjVjNTYwNDNhYTMxYjY5YjZhZGUzYWU0ZDQ2ZjY3YTVlZWRjNDZkOGY2ZWNkOTJlNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhM2VjNDA3NGJhYWExZDA2Y2Q5OTRmYzM4MDJhOTI1NGViNTU0ZWIzNDliNjRiMjdhMGI2NDExYmQ0ZWMxOTAifQ"
         },
         {
           "resource": "repo://LessonLens/LessonLens/Features/Authentication/AuthService.swift#L120-L150",
@@ -93,7 +97,7 @@
       "statement": "Session tokens are HS256 JWTs with a token_type claim: access tokens last 7 days, refresh tokens 30 days, and refresh carries the original Google sign-in time (auth_time) forward so a refresh chain cannot extend a session beyond MAX_SESSION_DAYS without a new Google sign-in.",
       "evidence": [
         {
-          "resource": "repo://CloudRunBackend/src/routes/auth.ts#L150-L185",
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts#L163-L198",
           "version": "repo-lines-v1:sha256:6fa7f18c3c47d9c0d75d808e6e5551c45d704f9d6524abf6b5651abed127a4a3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwYzBiMTg4MmYyN2FhMTk1NTVhMWUxMGVjNTllM2Q1YmE2YjI2OGFlODAzZTg5OWUxZjc1MDY1Y2Q4YzAxYmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc0Yzc1NDQ0OGUzNTlkMjE3N2VkMjU5OGQ5MDU0MjFhMDJjY2U5NDA5MmFlNjcyOWJkYTNiYzA2OGE3MzUzZTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRmNWJmNGUyYzg0ZWZhYmFiOWY2ZDFmZTNhOTIxZmI3OGFmNjllZGQ5ZTU4MGY2MTY3MDY3ZTkzMTE3YTgyNzQifQ"
         },
         {
@@ -111,7 +115,7 @@
           "version": "repo-lines-v1:sha256:5bf801cd50d98439a11807ec907745f176442d50e88f8164c219ab65b59724fe:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEwMzNiNjRiYTgzYTI0MjY0ZWUzNzViODFjOWE4NWM1MDdhYWFiN2YxY2FlYzNmYWViNjBiYjg0M2I1OTI5NmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyMmI2Y2FkMDE1ZTY0MDJkYTdkZDM2NWZkOWZjNTZlODBiMjRmYmI3Mzc2ZmFlMmM0NTJjZTM1M2ZjNTA4OGQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIwM2YzOTk2ZWYzYzdlZDA4NTUyYzdlYWNmMzQ3Zjk4NjM2ZWZhMzhmYmRhZDA0NTRjMThkMGJlZDFjYmNlOTAifQ"
         },
         {
-          "resource": "repo://CloudRunBackend/tests/auth.test.ts#L142-L150",
+          "resource": "repo://CloudRunBackend/tests/auth.test.ts#L189-L197",
           "version": "repo-lines-v1:sha256:ebf9683045e97479035bd2bcce617f857f2c321bf2a832af0249d52a1b87a430:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDZiNzI2MmJkOWZhYzUzZTgyOGM0MjI2MTZlZjZiNmY4NzdjMzYwN2YwYjQyM2U1YmI1MWFjNjdkYWNiMzJiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2EzZTQ2Zjk0Mjc2YjZmNmY0ZWQxZjAyYWY3OGJlZjZhMmVlMWM0MzlkZDU1ODRiOTczOTQ4MzEzMjE0ZDJiNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjc3OWQxMThkNmUzY2JmNDUwNTM5NzQ4ZGVlN2E0MzA3YWNiZTY0NDZjYmEyOTdmMjc2MGZhNWQwYmJhMWJjMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiJ9"
         }
       ]
@@ -139,8 +143,8 @@
       "statement": "Video analysis uploads a 720p compressed copy to a temporary Cloud Storage bucket under a per-user hashed folder, sends it to Vertex AI as a gs:// URI, and deletes the object in a finally block whether analysis succeeds or fails; the bucket's 1-day lifecycle rule is only a backstop.",
       "evidence": [
         {
-          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L150-L200",
-          "version": "repo-lines-v1:sha256:c8cc216d7b52926cffe580d04eda408dbd5c8c4e92bb9702f84dc6a7174462be:eyJzZWxlY3RlZExpbmVDb3VudCI6NTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhmODBlZDdlMDM3NGIyMmZlYWYwZDFiNGJjYWY0YTAzZDk1NzhlMGRkZDgyNzlhYWUwMmY4NDI5ZGVlNjlkZGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MGRmMWJmMDZhNDFmZmNhNjhkMjA4NTQwNDg1YzEzNmY1NjEwOWU3NjAyZjQ4YWEwM2IyYzRhZDQ5YzdmMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiYjU1OTM2ZGUxNGYyM2ZiYTc5M2JmYTU2ZjM0MWE1ZjI3NjBmNjBjNDk3NjkyYjE5Zjk5MzQ2NzYzOWU1YWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyMTU3YjBhNjczZGNjZDBlMjI3NTYzNjYyMzQ0MGIyOTZiZmQ2YWJlNWUwZGQwMjQwMDc2YzQ5ZjgyNWQyNzQifQ"
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts",
+          "version": "repo-file-v1:sha256:4734df98a8a763addaa081ddeb41345202fabe3ec449333d331439bcfbd4b2ef"
         },
         {
           "resource": "repo://CloudRunBackend/src/video-storage.ts#L1-L12",
@@ -151,8 +155,8 @@
           "version": "repo-lines-v1:sha256:a9fe6e4335157435e33b80c20bcbc0afbc7472f16d8f1bd58b01fb62e790b864:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU2YjA0NDkxNDY5NzIyZTgzNjNhOTRlNDA0NDUzOGUwMTNhMmEyMTdlMzZiMWU1NjhiYTYwYWNiN2I0YzhmMmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMxYWI1ODc5Mzk4ODY3NzMzNGU2YWNkNTZlMGU5NmI4NTg0ODEzMTQwMTI2NGU1YmRlYjMyZmUxZTQ1ODRhN2IifQ"
         },
         {
-          "resource": "repo://scripts/setup.sh#L255-L262",
-          "version": "repo-lines-v1:sha256:5a3a6b5ffd71b1d45b8fcecaaa8b489557a74d82cd3647ba4d66c1707f3629d2:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjkzMmYyY2QxNTVlMjY5NDU2YjNjNjE3NWIzZTgxZjEyZTNjZWNlNGE0YmM4OGE4YTU4ZGFhYTkxZGY5YWZjMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdjZDE0NmI3ZTZhOTVlY2IxYTBjZDA2YWI0MzRhMDYzZTc0YWMxMGVhOTI5MDUxZWRjYjExMGExNTY4MTcxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODE1MTE4NWM1ZTZmNTI2OTc0MDM5MTI0ZDdkYmFlNWU2MWM1OWJkOWM0OTRkZDI2MzEyYzVmMmJmMjE2MTI3YyJ9"
+          "resource": "repo://scripts/setup.sh#L284-L292",
+          "version": "repo-lines-v1:sha256:6107d6da96702958db9d01348fc599204f25d000cc08fc5dda3026c5f6ce9b6a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzc2OWQyMzdjZDQyMGI5ZDM4Yjk4MWEwYTRmNjc3MDE5MGE0YTgzZGNhMWZlNTZjNGY1YmExZTJjYmMwZWY3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjdjZDE0NmI3ZTZhOTVlY2IxYTBjZDA2YWI0MzRhMDYzZTc0YWMxMGVhOTI5MDUxZWRjYjExMGExNTY4MTcxZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyMzVjNDFjMDQwZGUxZWYzZjg1YjBlNGMyN2RlYTgzYjMxY2FkMTFhYWU4MTQ1OTQ4NzQ2NDU4YzYyNGJjMCJ9"
         }
       ]
     },
@@ -214,7 +218,7 @@
     },
     {
       "id": "claim_9d427d70792e437a840a736c7c4516fa",
-      "statement": "District-specific app values (backend host, OAuth client prefix, allowed domain, bundle ID, team) are read from Info.plist keys populated by the git-ignored LessonLens/Config/Local.xcconfig rather than from app source, while two source-level defaults remain: the backend's ALLOWED_DOMAIN defaults to psd401.net and cloudbuild.yaml names a us-west1 Artifact Registry path, which must be reviewed against the public-source identifier rule.",
+      "statement": "District-specific app values (backend host, OAuth client prefix, allowed domain, bundle ID, team) are read from Info.plist keys populated by the git-ignored LessonLens/Config/Local.xcconfig rather than from app source; the one district-specific default in backend source is ALLOWED_DOMAIN, which falls back to psd401.net when the environment variable is unset and should be checked against the public-source identifier rule before changing.",
       "evidence": [
         {
           "resource": "repo://.gitignore#L40-L42",
@@ -227,16 +231,118 @@
         {
           "resource": "repo://LessonLens/LessonLens/App/ServiceContainer.swift#L55-L70",
           "version": "repo-lines-v1:sha256:9f1d49ab7d1b6e5ec77ee8bfc3a773961d5f14bd3f4e17ed9f5e7420a532ea7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjY2IxMmFiY2NjMDhjMDEyZWYyZDg0YjM5ZWY3NGViMzZjMWY3MmVmMGYwNWY5MjkyZmQ3YjAzMzA1NWVkNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyYmVjMjk0MzA4MzM1ZDlkY2QyYWZlZWNmMjIwMGFlOTg0MDQ4YWViNzM4YmEyMGUyYTBkOWZjYzM1ODU1YTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4NzYxM2NmZDJkNDA5YmNkYjY4OWQ1MGJiMDBlZjdmYmRiOTRiYWZkNTQ2MjJhNTE2NDdlZjAzYTQ1ZjUyOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhODQzMWVkZWU5OTM5MDhkZjQ3MDdkOTcwMWI4ZTZlZDZlMmZlMDY4OGZhY2ZiNTBkMTEzNTQ2ZWQxOGM3MWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c23c63e36c15479cafa97b34f2981c4a",
+      "statement": "POST /analyze requires a valid session Bearer token, applies the per-user text rate limit and returns 429 when it is exceeded, rejects transcripts over 100,000 characters, more than 20 techniques or more than 100 pauses with 400, builds the prompt with the shared buildAnalysisPrompt builder, and calls Gemini generateContent with GEMINI_TEXT_MODEL in JSON response mode; upstream Gemini errors and blocked or empty replies return 502, and unexpected exceptions return 500.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts#L30-L40",
+          "version": "repo-lines-v1:sha256:52a5b93761b71f361ff844790806373cba614239ccaa5b64f6f10382f3f7c0b7:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNjNhMGJjZDlmMTEyNjA2YzVlZDhlZDMyNzlkZTYxMDg4ZjY0NTBjMGI4YWY1MWVlOTgxMTc1ODMxMmIxZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNhN2M3YTYwYTMxYTUxMGQyZTU1OGQ2ZWUwYjExM2Y1YzljODIxODhmNGM3ZjlkZmE3MDNjZmNjNGFiYWE1MTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmYmEzMmIxMDVmNWE5MjYzMWE2N2U1MzFhYzEzMDExM2JiMWE4YmJhNmZkMWZiODViMTM3OTM3YTlmYTU4MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhjYjRlMjQ1YjU0MjQ2OWNjZTY0NmU5OTQyNTQ1ZmM1MGRlMWZiNDY0OWJmN2ZmMzE5N2YwYmYyMTBmNjhmYjQifQ"
         },
         {
-          "resource": "repo://cloudbuild.yaml#L1-L14",
-          "version": "repo-lines-v1:sha256:2b1379b348b88267a2d3f089022359ce1e2f0f0ad697332f5f3107acfaa57716:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjM2I1ZGFiZDk5YTk1MDY1YjA4YTRmZjFlM2Q0Mzg2MWE4NDdmZGU3ZTkxZTdiOTE2MDg4YjE3NDZjYTEwNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNDc5NDAwNzQ1ZGY3Yzc4NGM4YmM3Y2NiMjEzNTJhMjJhOWM0OWUzNTE4MDBjYmIzNmIxYmIyNDAyMGZiNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://CloudRunBackend/src/input-limits.ts",
+          "version": "repo-file-v1:sha256:4bbfe3baec1cd45de4e278b0c9168b147ab77575c15b7e9c3d72da03f7ae8a20"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts",
+          "version": "repo-file-v1:sha256:cf11556c63b9d860090c3959aea76e0cb16d39acb4852ca80d61310455b20ebb"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9a770f31a6c42069a2b8525f95c1bcd",
+      "statement": "Video upload and analysis are two backend endpoints: POST /upload/initiate/gcs requires a session token, accepts only video/mp4, quicktime, x-m4v and webm up to 2 GB, and returns a Cloud Storage resumable session URL plus an object name of the form uploads/<hashed user folder>/<random UUID>.<ext>; POST /analyze/video returns 404 for any object outside the caller's own folder, sends the object to Gemini as a gs:// fileData part, and lowers sampling to 0.5 fps for videos longer than 45 minutes.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts",
+          "version": "repo-file-v1:sha256:4734df98a8a763addaa081ddeb41345202fabe3ec449333d331439bcfbd4b2ef"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/upload.ts",
+          "version": "repo-file-v1:sha256:fa751e3e2a55a4501143764f38ef94455e9d0a588369d935b702fdeef23409da"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/video-storage.ts",
+          "version": "repo-file-v1:sha256:59fa28df69441194c26e4daca056f17c97f560cc2b3f2a46106bf9ce8acf7f78"
+        }
+      ]
+    },
+    {
+      "id": "claim_399a7f33bcfa42b0b40aae2db24de77f",
+      "statement": "The macOS app drives both analysis paths: text analysis posts to the backend's /analyze route, while video analysis first calls /upload/initiate/gcs, PUTs the compressed file to the returned Cloud Storage session URL, and then calls /analyze/video with the object name.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/AnalysisService.swift",
+          "version": "repo-file-v1:sha256:03cbf8f6fa525a69abafe005a0f6d97e229c4bed2e98e30b71ee82dbad4cc3e6"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoAnalysisService.swift",
+          "version": "repo-file-v1:sha256:e8be09d4c464689d873b2e9e93cf5c01bab7b61517af96828509c1a9749d36e7"
+        }
+      ]
+    },
+    {
+      "id": "claim_927be15e493e434ab1f938ebbd1555ea",
+      "statement": "POST /auth/validate verifies the Google ID token's signature against Google's public JWKS, requires the issuer to be accounts.google.com and the audience to equal the configured GOOGLE_CLIENT_ID, returns 401 when verification fails, and on success returns an HS256 access and refresh token pair together with the user profile.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts",
+          "version": "repo-file-v1:sha256:bfee7e80b107f85502a4c1ca17190eae96dc1cb50ca2d348f5efb963a97526d9"
+        }
+      ]
+    },
+    {
+      "id": "claim_60e4361b8a294caa8fc0108f7a24bbca",
+      "statement": "Every protected route verifies its Bearer token through verifySession, which accepts only access-typed tokens and rejects any token whose auth_time is at or past the MAX_SESSION_DAYS cap, so the session cap also applies to access tokens already issued; /auth/refresh accepts only refresh-typed tokens and returns 401 once the session end is reached.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts",
+          "version": "repo-file-v1:sha256:bfee7e80b107f85502a4c1ca17190eae96dc1cb50ca2d348f5efb963a97526d9"
+        }
+      ]
+    },
+    {
+      "id": "claim_218b96ce142f4997b5ad536f0644b620",
+      "statement": "Request bodies are capped before parsing: /analyze/* and /chat/* at 2 MB total, /auth/* at 16 KB, and Bun's server-wide limit at 4 MB; per-field caps reject over-limit input with an error rather than truncating it, because a silently cut transcript or technique would corrupt the analysis.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/input-limits.ts",
+          "version": "repo-file-v1:sha256:4bbfe3baec1cd45de4e278b0c9168b147ab77575c15b7e9c3d72da03f7ae8a20"
+        }
+      ]
+    },
+    {
+      "id": "claim_a0099a95372748ee8b4b369c5033c161",
+      "statement": "cloudbuild.yaml only builds the repository-root Dockerfile and pushes two image tags, a v1.4.7 version tag and latest, to an Artifact Registry repository in us-west1 under the $PROJECT_ID substitution; it has no Cloud Run deploy step, and deployment runs separately through gcloud run deploy --source or scripts/setup.sh.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile#L1-L5",
+          "version": "repo-lines-v1:sha256:a7896d5d7db26b531bc3d8f6acb96e4ae6eb5e24fd09b88aafa4ad02195b743c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY4ODA0OWNkYmY0NzA0YTcxMjNiNDQ1N2ZkMTJhYWJmNzE1M2UyOWVlMjY4MzkzOTZkNmU3NDY3N2ViMDc0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGUwMmEyMjE2OTgxYWIxNDNmOGEyNzhlOWJkOTUzOGQ3MDAxMWMzNzFhZTE4OWRhZDhiYTE2ZTM0ZjVkMjEwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzI3M2NmYzBjNDM2NmNiOTIyZDdhNDhhZjU2NDE4ZmEwZjNkZDI4ZjI0NmU3ZTFlODY3ZTZjODMzYzI2MTFlYyJ9"
+        },
+        {
+          "resource": "repo://cloudbuild.yaml",
+          "version": "repo-file-v1:sha256:315fa945a248b5f03507453c735ef732d79e8d0b7c359df286f9f3a670f9ebb8"
+        },
+        {
+          "resource": "repo://scripts/setup.sh",
+          "version": "repo-file-v1:sha256:787427eafb2e09d0a92a890feab6b999ab05788b5c0bc10315e821ef71a813e2"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:10:20.767Z"
+    "at": "2026-12-07T08:09:23.742Z"
   }
 }

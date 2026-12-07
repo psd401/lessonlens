@@ -33,7 +33,7 @@ openwiki:
     - xcodebuild -project LessonLens/LessonLens.xcodeproj -scheme LessonLens -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test -only-testing:LessonLensTests/MarkdownParserTests
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:10:20.767Z
+    at: 2026-12-07T08:09:23.742Z
 sources:
   - id: openwiki-source-a554f64fb1647626a1a446c1
     resource: repo://CloudRunBackend/src/index.ts
@@ -41,8 +41,14 @@ sources:
     resource: repo://CloudRunBackend/src/input-limits.ts
   - id: openwiki-source-f8880910122b5e011b11ed1a
     resource: repo://CloudRunBackend/src/routes/chat.ts
+  - id: openwiki-source-201d42a07030e42fd8c7e047
+    resource: repo://CloudRunBackend/tests/gemini-logging.test.ts
   - id: openwiki-source-8ed08887fbe36c7ba512621d
     resource: repo://CloudRunBackend/tests/input-limits.test.ts
+  - id: openwiki-source-51c0bc454c522cff44ef395b
+    resource: repo://CloudRunBackend/tests/prompt-builder.test.ts
+  - id: openwiki-source-67a4d1cac8d9f6b5b3aa40ee
+    resource: repo://CloudRunBackend/tests/prompt-wording.test.ts
   - id: openwiki-source-b5713656a9ace0b079e0b850
     resource: repo://LessonLens/LessonLens/Core/Models/ChatSession.swift
   - id: openwiki-source-507c26208f6fdb56922e580a
@@ -53,6 +59,8 @@ sources:
     resource: repo://LessonLens/LessonLens/Features/Chat/ChatPanelView.swift
   - id: openwiki-source-fff11b7beb03c0dbfeb74159
     resource: repo://LessonLens/LessonLens/Features/Chat/ChatService.swift
+  - id: openwiki-source-8705906c150c48421f27f3e1
+    resource: repo://LessonLens/LessonLens/Features/Chat/MarkdownText.swift
   - id: openwiki-source-c7c36119093709855b5abe04
     resource: repo://LessonLens/LessonLens/Features/Export/ExportConfiguration.swift
   - id: openwiki-source-12fc1db33459b7eae294a9dd
@@ -69,7 +77,7 @@ sources:
     resource: repo://shared/prompts/builder.ts
   - id: openwiki-source-c74a128af95088b294cbab4c
     resource: repo://shared/prompts/templates/chat.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
 ---
 
 # Self-reflection, coaching chat and report export
@@ -132,7 +140,7 @@ The backend (`chatRoutes.post('/')` in `CloudRunBackend/src/routes/chat.ts`) pro
 1. `verifySession` on the bearer token; invalid sessions get 401.
 2. Per-user rate limit `rate:chat:<userId>` at `CHAT_RATE_LIMIT_PER_HOUR` (default 50 per hour); over the limit gets 429 with `retry_after`. The counter is in-memory and resets on container restart.
 3. JSON parsing (400 on malformed JSON), then required-field checks: `transcript`, `analysis_summary`, a non-empty `messages`, and a non-empty `technique_names`.
-4. Size checks, all rejected rather than truncated (400): transcript over 100,000 characters, more than 50 messages, then `checkChatFields` for the other fields: `analysis_summary` 40,000, `technique_evaluations_summary` 40,000, `reflection_summary` 20,000, each message 16,000 characters, at most 20 `technique_names` of 100 characters each. The whole request body is capped at 2 MiB, which returns 413 before the route runs. Limits are defined in `CloudRunBackend/src/input-limits.ts` (see [input limits](../backend/input-limits.md)).
+4. Size checks, all rejected rather than truncated (400): transcript over 100,000 characters, more than 50 messages, then `checkChatFields` for the other fields: `analysis_summary` 40,000, `technique_evaluations_summary` 40,000, `reflection_summary` 20,000, each message 16,000 characters, at most 20 `technique_names` of 100 characters each. The whole request body is capped at 2 MiB, which returns 413 from the `/chat/*` `bodyLimit` middleware before the route runs. The transcript and message-count checks are inline in the route; the per-field caps (`LIMITS` and `checkChatFields`) live in `CloudRunBackend/src/input-limits.ts`, and the backend caps are documented in [input limits](../backend/input-limits.md).
 5. `buildChatPrompt` (from `shared/prompts`, see [shared prompts](../backend/shared-prompts.md)) builds the system prompt with the technique names and the transcript, analysis, evaluations and reflection inside tagged data sections. It maps `assistant` messages to the Gemini `model` role and `user` messages to `user`.
 6. `gemini.generateContent` with `temperature` 0.7 and `maxOutputTokens` 2048. A non-OK upstream response returns 502 with a description; no candidates or empty text returns 502 (a safety block is reported as "Content was blocked by safety filters"); an unexpected exception returns 500.
 7. Success returns `{ message, usage: { input_tokens, output_tokens } }`.
@@ -152,9 +160,22 @@ A separate `GET /chat/rate-limit` returns the caller's current chat rate-limit s
 - The user message is saved to SwiftData before the request. The assistant reply is saved after it arrives. If saving fails, the app warns that the message may be missing after quitting; the reply still appears on screen.
 - Suggested starter prompts (up to three) are derived from the lowest-rated, growth-area and highest-rated observed techniques, and only show in an empty chat.
 - Video-only recordings with no transcript show a "Transcript Required" view; "Extract & Transcribe" runs `AudioExtractionService` and `TranscriptionService` before chat is enabled.
-- Replies are rendered by `MarkdownText`, a small line-based parser that handles headings, bullets, numbered items, paragraphs and inline emphasis, and drops horizontal rules. The system prompt asks the model to stay within that subset, so extend both together. It is covered by `MarkdownParserTests`.
+- Replies are rendered by `MarkdownText`, a small line-based parser described in [Markdown rendering in chat](#markdown-rendering-in-chat). The system prompt asks the model to stay within the subset the parser handles, so extend both together.
 
-### Backend-side data handling
+### Markdown rendering in chat
+
+`MarkdownText` (`LessonLens/LessonLens/Features/Chat/MarkdownText.swift`) renders each assistant reply in two passes. `MarkdownParser.blocks(from:)` splits the text line by line into `paragraph`, `heading`, `bullet` and `numbered` blocks; `MarkdownParser.inline(_:)` then turns each block's text into an `AttributedString` with inline-only Markdown. The parser is deliberately small: it is not a full CommonMark implementation.
+
+- Blank lines end a paragraph, and consecutive non-blank lines join into one paragraph block.
+- Headings need one to six `#` markers followed by whitespace. Bullets use `*`, `-` or `+` followed by whitespace. Numbered items use one to three ASCII digits followed by `.` or `)` (the delimiter counts toward the four-character marker limit). A marker without following whitespace is plain text, so `**Wait time** was effective.` stays a paragraph and `3.5 seconds` is not a list item.
+- Horizontal rules (three or more of the same `-`, `*` or `_`) are dropped rather than rendered.
+- Nesting depth is the leading indentation divided by two (a tab counts as four spaces), capped at three levels. An indented line that directly follows a list item is appended to that item instead of starting a paragraph.
+- Inline parsing uses `inlineOnlyPreservingWhitespace` with partial-parse recovery. If Markdown parsing fails, the literal text is shown, so unclosed `**unclosed bold` keeps its asterisks.
+- Link targets are removed on purpose. `[text](url)`, `<https://…>` and non-web schemes such as `smb://`, `file://` or custom app schemes render as plain text with no `link` attribute. The code comment gives the reason: the text comes from the model, which works from a transcript anyone in the room can speak into, and a clickable link could open an arbitrary scheme or hide its real target.
+
+`MarkdownParserTests` (`LessonLens/LessonLensTests/MarkdownParserTests.swift`) pins this behavior: paragraph splitting, the three bullet markers, nested indent, both numbered delimiters, continuation lines, headings, the bold-at-line-start and decimal non-list cases, horizontal-rule removal, empty input, inline bold and italic stripping, strong emphasis, unclosed bold, and link and autolink removal (including a bold link keeping its emphasis). These are the only automated Swift tests in this area, and they run through the `-only-testing:LessonLensTests/MarkdownParserTests` command in the frontmatter.
+
+## Backend-side data handling
 
 The chat route stores nothing: no database write, no transcript storage, and no session memory. Every request must carry the full context, and the only server state is the in-memory rate-limit counter. Responses go only to the authenticated caller. The system prompt treats transcript, analysis and reflection content as data rather than instructions, and the prompt builder escapes closing tags inside those sections.
 
@@ -172,4 +193,4 @@ The chat route stores nothing: no database write, no transcript storage, and no 
 - Changing the `/chat` payload: update `ChatRequest` CodingKeys in `ChatService.swift`, the `ChatRequest` interface in `CloudRunBackend/src/routes/chat.ts`, `checkChatFields`, and `buildChatPrompt` together.
 - Changing a chat cap: update `LIMITS` in `input-limits.ts` and the matching client behavior. Remember the 50-message cap has no client-side counterpart today.
 - Adding an export section: add a `PDFContentBlock` case, measurer and view for it, a toggle in `ExportConfiguration`, and the Markdown branch.
-- Tests: the backend `input-limits.test.ts` covers the `/chat` field caps, the 50-message acceptance boundary and the 413 body limit, but no test targets `buildChatPrompt` or asserts the route's successful Gemini response path directly. The Swift reflection, chat and export code has no automated tests; only `MarkdownParserTests` applies in this area. Run it with the `-only-testing` form above (needs macOS and Xcode; the Swift app is not in CI).
+- Tests: the backend `input-limits.test.ts` covers the `/chat` field caps (`describe('/chat field caps')`), the request at every cap with 50 messages, which must return 200 with one Gemini call, and the 413 total body limit. It checks the status, not the content of the returned reply. `buildChatPrompt` has its own coverage in `prompt-builder.test.ts` and `prompt-wording.test.ts`, and the Gemini error paths of `/chat` (502 responses) are exercised in `gemini-logging.test.ts`. The Swift reflection, chat and export code has no automated tests; only `MarkdownParserTests` applies in this area. Run it with the `-only-testing` form above (needs macOS and Xcode; the Swift app is not in CI).

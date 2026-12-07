@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3ec8368cf76e52f9ac45cb004ab1fcf58ddf699e94baa3860100ad302da22401",
+  "pageVersion": "sha256:bc8d632d99c4020b6e4ccb8c4891c0e747d6f23d0b36432b645d7021c2010d20",
   "claims": [
     {
       "id": "claim_84496c23599d40f8a71e74b8603f0600",
@@ -68,11 +68,11 @@
         },
         {
           "resource": "repo://docs/help/help-steps.js",
-          "version": "repo-file-v1:sha256:29b33827303b566e89b6f4262beeceb6a294e4a17b695e473f1f0c87535b3192"
+          "version": "repo-file-v1:sha256:6e062ab533f1bc84df95227079ccc50c4f16286a239d02d73c98a9b9117d59a0"
         },
         {
           "resource": "repo://docs/history/history.js",
-          "version": "repo-file-v1:sha256:f513d6639fbd3c2de3b42debe5f9108d9e0503c77c15c5a003bda4a4947926b0"
+          "version": "repo-file-v1:sha256:d16668ac8f7505833d05aedc961bc6c72d2ab2a5b6c2e4c022e1cfed685ba42c"
         }
       ]
     },
@@ -92,21 +92,65 @@
     },
     {
       "id": "claim_30419c12445d4fab88480b84916a200b",
-      "statement": "The root Dockerfile is the only Dockerfile in the repository; it copies shared/ so the backend's ../../../shared prompt imports resolve, and cloudbuild.yaml and gcloud run deploy --source build from the repository root.",
+      "statement": "The root Dockerfile is the only Dockerfile in the repository and copies shared/ so the backend's ../../../shared prompt imports resolve. cloudbuild.yaml builds that Dockerfile from the repository root and pushes the image under a version tag and a latest tag; it does not run a deploy step. gcloud run deploy --source . is a separate command that also builds from the repository root.",
       "evidence": [
         {
           "resource": "repo://Dockerfile",
           "version": "repo-file-v1:sha256:9c311b8c2f81d49ea97e640df2225f7efb2209e727427eb275c55e1a8845d43b"
         },
         {
+          "resource": "repo://README.md#L271-L271",
+          "version": "repo-lines-v1:sha256:5eebd9cab7c4ba057dbb6bd57d066cfbf0711430fb4fd7b88078df637c4b0d8d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVlYmQ5Y2FiN2M0YmEwNTdkYmI2YmQ1N2QwNjZjZmJmMDcxMTQzMGZiNGZkN2I4ODA3OGRmNjM3YzRiMGQ4ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNWVlYmQ5Y2FiN2M0YmEwNTdkYmI2YmQ1N2QwNjZjZmJmMDcxMTQzMGZiNGZkN2I4ODA3OGRmNjM3YzRiMGQ4ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjJkOTVmYWNjYTI4NjJiNGM5NGQ0MjJhNDU5MTgxZWY4YjYwZDhkZjk4MjUxYWM4NDZhYjFmOWMxOGZjYzMwZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjkwYjExMzVmOGQyZjZmZjA1ZGIyYThjYzllZDdkNTc2Njk2NjgxNjdlMGI3MzAwOTM3YWNlNDIzNTRiYzhkOCJ9"
+        },
+        {
           "resource": "repo://cloudbuild.yaml",
-          "version": "repo-file-v1:sha256:2b1379b348b88267a2d3f089022359ce1e2f0f0ad697332f5f3107acfaa57716"
+          "version": "repo-file-v1:sha256:315fa945a248b5f03507453c735ef732d79e8d0b7c359df286f9f3a670f9ebb8"
+        }
+      ]
+    },
+    {
+      "id": "claim_ed433fa2f5ef4f7887970002a775969d",
+      "statement": "The public help and history pages load their routine content from data files: docs/help/index.html loads help-steps.js and docs/history/index.html loads history.js. The data files carry version markers: appVersion in help-steps.js and currentVersions in history.js, which currently read App v1.3.1 and Server v1.4.7.",
+      "evidence": [
+        {
+          "resource": "repo://docs/help/help-steps.js#L1-L8",
+          "version": "repo-lines-v1:sha256:7c80290081910cb22e9a0b7693e327af0a676fcf05adbc9e130f9135e86f4959:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODE1ODM0MDQ3MWNjMDRmZjc3NGE1MGZjYjljODZlODg0NDQ1MzgxN2YzMzI0ZDBjYTQzMjhkYWExMjM2N2MzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMThkNDUyNDhkMmQ4MjEzNmJjNWVkZTllYzJmYWIxYTg4MDJkNjBlOGNiZTk3Y2Y5MGNlOTNhY2E4YzQ4MjRmZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTI0ZTg4MDk2MjM0NWE2YjY5NGIxOTdkNGY5ZjZjYjI3NDY1MWFhMjE2NDAxOWM5MjM0YWVhM2RkZjQ5OTllOSJ9"
+        },
+        {
+          "resource": "repo://docs/help/index.html#L210-L210",
+          "version": "repo-lines-v1:sha256:3c878984af0cb752592ef6b976bbec93f3e278c0074d61fb8de70c6ab3141184:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M4Nzg5ODRhZjBjYjc1MjU5MmVmNmI5NzZiYmVjOTNmM2UyNzhjMDA3NGQ2MWZiOGRlNzBjNmFiMzE0MTE4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M4Nzg5ODRhZjBjYjc1MjU5MmVmNmI5NzZiYmVjOTNmM2UyNzhjMDA3NGQ2MWZiOGRlNzBjNmFiMzE0MTE4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDU2YmY1ZGVlZDU1YjM1YTg4ZDgyOWU1ZDIxNzBiMzYwNDc2ZjljY2IwNDA0NWMxYjFkM2ZjYTI4MDU4YjYwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhhOTI4NzlhYWJlOWIxNmZiYmIxN2EyMGUyOGFlZTYzNDE3OGJmZjFlMzEzMDhjNTVkZjQ1MzZhMjVjZWNiMSJ9"
+        },
+        {
+          "resource": "repo://docs/history/history.js#L1-L8",
+          "version": "repo-lines-v1:sha256:e2c03f7463f5f9b475f5eb8328a238d275c586ea0211a430a945d553161005b8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE1MDVlY2Y4ZGUxYzkzOGZiODJlZjE3YTI0YjkxZTJkYzA3Mzg5ODU4M2QyMjA5ZDEzZDMzZDU2N2JkYTk1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2QwZmYzNTQ0YjQxNTU5MTQ4MjBkYWRlNGQxNWY5OTY2YTcxOTE2YTg3Y2JhOWQ2YmIzMGVjMTgxZjJhNDkzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDlkZDc4YmNlOGM5Nzc2MmEwNGMyZDVmNzE1ZTk5YjI0YmM5M2ZhYjFiZjY0YTM0MzRhMmQyNmM4YmJiYjdiNyJ9"
+        },
+        {
+          "resource": "repo://docs/history/index.html#L176-L176",
+          "version": "repo-lines-v1:sha256:9ef8f427d5a2687e16b018d2e46b5592e64df99c65a398d5627ff172d426033e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVmOGY0MjdkNWEyNjg3ZTE2YjAxOGQyZTQ2YjU1OTJlNjRkZjk5YzY1YTM5OGQ1NjI3ZmYxNzJkNDI2MDMzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVmOGY0MjdkNWEyNjg3ZTE2YjAxOGQyZTQ2YjU1OTJlNjRkZjk5YzY1YTM5OGQ1NjI3ZmYxNzJkNDI2MDMzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDU2YmY1ZGVlZDU1YjM1YTg4ZDgyOWU1ZDIxNzBiMzYwNDc2ZjljY2IwNDA0NWMxYjFkM2ZjYTI4MDU4YjYwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmJiNGVkODE1NzQ1ZDRhYzdhMjY4NDMxNDFmYTE4NjdlN2ZhNTBlMjAwYmU4MTkzZjlmMGQyYzU1ZjY4NTUwNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2889eea6ab2c4b20b7507906033f5399",
+      "statement": "A backend version bump touches multiple places maintained by hand: the image version tag in cloudbuild.yaml and the Server version in docs/history/history.js (currentVersions). The AGENTS.md public-docs checklist requires updating history at each backend version bump.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
+        },
+        {
+          "resource": "repo://cloudbuild.yaml",
+          "version": "repo-file-v1:sha256:315fa945a248b5f03507453c735ef732d79e8d0b7c359df286f9f3a670f9ebb8"
+        },
+        {
+          "resource": "repo://docs/history/history.js",
+          "version": "repo-file-v1:sha256:d16668ac8f7505833d05aedc961bc6c72d2ab2a5b6c2e4c022e1cfed685ba42c"
         }
       ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-11-30T08:10:20.767Z"
+    "at": "2026-12-07T08:09:23.742Z"
   }
 }

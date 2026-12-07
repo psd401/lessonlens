@@ -1,0 +1,304 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:87d3db34e401f90f9ca88bf0968e90b3082e7475274857b3dbeb1681b41ff526",
+  "claims": [
+    {
+      "id": "claim_15b3f80a5c904533b646daab2c49c32e",
+      "statement": "POST /upload/initiate/gcs returns 503 when no video bucket is configured, rejects missing fields, content types outside video/mp4, video/quicktime, video/x-m4v and video/webm, and fileSize above 2 GB with 400, and otherwise starts a Cloud Storage resumable upload and returns {uploadUrl, objectName}; the client-supplied file name is ignored.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/upload.ts",
+          "version": "repo-file-v1:sha256:fa751e3e2a55a4501143764f38ef94455e9d0a588369d935b702fdeef23409da"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/video-storage.ts#L55-L120",
+          "version": "repo-lines-v1:sha256:c0fced6a71f7d318168cd9ca918bd2f7e7f3e53841008253b68c5c5e237b41c7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgyYTAyYjg4Y2I0ZmUyMmFmNjM5ZTUxYzUyOGNkYjA4ODBlNWUyNWE4YTVmYjQzMGZhZDdiZDNhYzZkYjMwN2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlZjY5MDA3YTdlNzVjY2RiMmMxOWVmYTlkOTVjNDNiZjc4N2YzM2EyYjljODI2NWM0YTVjZTY0MmZlNmRiZWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgzYzE2OTZjN2FjYWYwYjZiOWM1MTk3Y2UwZGFiZTkzYTdjMTFjMzk5NDlkMDkxYjVlNzQ5MmI5MGVlMzU2ODEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ4OGM5MGNiZWE2OWNiMzJiNjY5NDRkYzE5MzBiYTA2YjI5YzFiYWU5NmY0Nzg1NDQ4MmRmOTQ2M2I1Y2JlYTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c72ff33fd5a34e49b04c69920d6bca24",
+      "statement": "Video object names have the form uploads/<first 32 hex chars of sha256(userId)>/<random UUID>.<ext>, with the extension derived from the allowed content type, so object names never contain the user ID or the client's file name.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/video-storage.ts#L1-L10",
+          "version": "repo-lines-v1:sha256:82b22142875b7efeb11b3b60df84e892de3b17607c863fde47814691993c015b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRlMTlkYjI3NDAyMjc4N2E3NTYwNjA3ZDE1ZjA3OWU2NTM3YTFhODg5OTI1NjEwNGNjZjQwNzgwODY1YmJiOWIifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/video-storage.ts#L30-L60",
+          "version": "repo-lines-v1:sha256:cbfefa79453cd1531ea3493fc47d0aa1679c095a352fcce4786d14dd49534861:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyMTdlN2ExOGJkNDQ1ZTY2YjBkMzhiNjllYTFlZWNkNDY1ZDI3NzE3MGU2MzI0MjE5MWEyNDNiZTg3N2NiOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMjIwZDY3MDdhMjgyNmRkNGYwYjI3YjdmNzE0ZTUxNWFkYmFjNGIxNTE3OGRmNDIzOGViZWZkNzllNDI1ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1MTJjNjY0ZTEzNWY2ZjljMTkzMDhkNWM2YzA5NGMzYjE2OTE0Yzc4ODFiZDk4ZjkwOWRmNDZkYThiYThiNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ZGFhZDk0YWJlNGViOWM1NzU5MGZlOThkOGZmZjQ3NjQ3Yzk5MjQxOGM0ZDVlOTIyZTlhMDcyMjBkYTJmMTEifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/video-storage.test.ts",
+          "version": "repo-file-v1:sha256:52078cc591ee1db56acad930cf96faf37bb2f6a91c789274fff05cf1a1902f24"
+        }
+      ]
+    },
+    {
+      "id": "claim_e8ad32d9536c4024aae812f1c8fc5c0a",
+      "statement": "Ownership is enforced by isOwnedBy, which requires the caller's exact folder prefix and a strict <uuid>.(mp4|mov|m4v|webm) remainder; POST /analyze/video returns 404 'Upload not found' for objects that fail this check before any Cloud Storage or Vertex call, so foreign objects are never read or deleted by the request.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L76-L82",
+          "version": "repo-lines-v1:sha256:a53d0a7c78bf7de8b79323ddfe3c2b5777b0f51902fb2b6ce8484fcbc1f391e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmYwOWRmODZlNDI5ZTNiNTljYjVmOWM0ZjBhNzAyNDgyN2U1YmVkMjY3YWY0OGRjMGIyNGIzMDg0YzBjYTRjMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjdlNTc4OGQ1ZDlkNzNkMjRhODFkYmMwYTVhNzRiZmE4MmM5YzNiM2FmOTllNTJhZjc5NmU5MGI0NjhhOGEzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTBjZGJiMTY1N2QzOWM2NzgwYzIwNzZmZDk4YzdlMDQ1YzFjYjA0YWY5YWIzM2UwY2JmNzAxODg3MDcxMWExMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjQ3YWY1OWYyMTQ2N2ZjNTU5NjUzZDk4OWExNjJhY2QzM2NiNjNjOGM0Y2VmNTQ5NmVkMDkzMzIwZWI5ODIzMyJ9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/video-storage.ts#L30-L60",
+          "version": "repo-lines-v1:sha256:cbfefa79453cd1531ea3493fc47d0aa1679c095a352fcce4786d14dd49534861:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyMTdlN2ExOGJkNDQ1ZTY2YjBkMzhiNjllYTFlZWNkNDY1ZDI3NzE3MGU2MzI0MjE5MWEyNDNiZTg3N2NiOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxMjIwZDY3MDdhMjgyNmRkNGYwYjI3YjdmNzE0ZTUxNWFkYmFjNGIxNTE3OGRmNDIzOGViZWZkNzllNDI1ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1MTJjNjY0ZTEzNWY2ZjljMTkzMDhkNWM2YzA5NGMzYjE2OTE0Yzc4ODFiZDk4ZjkwOWRmNDZkYThiYThiNjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI1ZGFhZDk0YWJlNGViOWM1NzU5MGZlOThkOGZmZjQ3NjQ3Yzk5MjQxOGM0ZDVlOTIyZTlhMDcyMjBkYTJmMTEifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/video-routes.test.ts",
+          "version": "repo-file-v1:sha256:adb9e632a0ac9cd06737b30d6305cc9ae4386d29673e0dc63c42677d8f07a2b2"
+        }
+      ]
+    },
+    {
+      "id": "claim_825aec4f3761499099badd7b74385cf3",
+      "statement": "POST /analyze/video applies gates in this order: session verification (401), a per-user video rate limit under rate:video:<userId> (default 5 per hour, 429 with retry_after, counted before the body is parsed), JSON and required-field validation (400), bucket configuration (503), ownership (404), a 20-technique cap and checkTechniques per-field limits (400), and only then analyzeFromCloudStorage.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts#L30-L60",
+          "version": "repo-lines-v1:sha256:72378683c5b1f261a96808b799ad52f8865b1578bc44b4b3471d636c681a82d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNjNhMGJjZDlmMTEyNjA2YzVlZDhlZDMyNzlkZTYxMDg4ZjY0NTBjMGI4YWY1MWVlOTgxMTc1ODMxMmIxZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyNzJlOWMzZGMzOTE1MTQ4M2MzMTY2YWY1NTYzNjhiNjM5MmMxNmU5ODQ2ODgxNzE4MGNhMWY3YzlmYmIyNjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmYmEzMmIxMDVmNWE5MjYzMWE2N2U1MzFhYzEzMDExM2JiMWE4YmJhNmZkMWZiODViMTM3OTM3YTlmYTU4MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhlNTJmYzZiZDRkM2ZiYjRmYTRlNzAwOTM3MTU2NjY3NDg5MWY2N2I0ZWIyMDRmNmQ0M2Y5NTQ5ZGJlZDQ0Y2EifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts#L62-L100",
+          "version": "repo-lines-v1:sha256:77d031131fd6804ef42e13dc1952e2fb7a9cba07d3e2727fe890fa0e097b61f7:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNmZWNiZDYyMGZhNjQzNDI4MDE0Yjg5Yjg0NTJkNWIxMGYxZTQ2ZjgyYzZiMjgxYzQzOThhMTQ4Mjk2M2EwMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4NWJiNzcyZTU0NDY4NjA5YTZkYTM0ZWI3YzQ4ZWRlMjNiMTVlOGQwOTAyZjI4MmNlZjg1N2ZhNWRkMjI4NzEifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L38-L96",
+          "version": "repo-lines-v1:sha256:446904211a52ce12cfe874984f3aa411ea738bf71e61fccc591898124aef61b9:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3YjQ1Mjg1M2YyNzAxMjI3NjNlMmNlZDFkNmIzZDRiNTM3ZjA0YWZjMmRhNzdjZWI3NzcyMmVkZjI5YjQwNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYzQxNTU2NThkMTZkMDBhYTFhMTM3MmJiOTQxNDBjODY4NWQ2M2VlOGI5ZjM4NjMzODFkYjlhODZmYzM1NGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NmE3YmFkZDUwYWViNzJmZGQ1ZDUxZDNlZDQ0NWJjMTNhYmFhMjMwNzBiNTc5NzMwMjI2MTBiNDllNzg3OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4YjdkNzgzMmE4MTQwYTJhYjMwYTJjYTI0OTk2NzEyYTc0NjIyMzFhOWYwMmMyYTA5N2YzNjI5NjZkNzQzYjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1488c4bd8d574602816c4facd98c2b79",
+      "statement": "The uploaded video object is deleted only inside analyzeFromCloudStorage's finally block, so every request that reaches analysis deletes its object whether analysis succeeded, failed on Vertex, returned 404/400 for a missing or unsupported object, or threw; requests rejected before that point (rate limit, validation, technique limits, ownership) leave the caller's upload in the bucket until the 1-day lifecycle rule removes it.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L104-L161",
+          "version": "repo-lines-v1:sha256:59eef4f1697ef36c8c0a2a6340a6f5fffdfe58989a56e030f8812ded07f88e07:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5MTM5NTk5OGJhMTEwZmFlMmE3MzBjOGQzNTcwZDAxYTBiOTc5ZDU4ODk1ZDM5YzA3N2ZkNjdkODIxOTFlZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlMGE3ZjhlNGRiMTk4ZjAxZDJjODVkNGMzMjM1ZWM2OWVlN2I4ZmUwY2ZiMTRkMTJjMDc2ODNlY2I0MGVlMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2YjVkM2QyMmZmZWM2MDE2Mzk1YThmNzk4ZDI5OTIzN2QxYjdmMmEwNzE5YWU4YzQ3NmE2MDg3MzE5NGM0ZTcifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L38-L96",
+          "version": "repo-lines-v1:sha256:446904211a52ce12cfe874984f3aa411ea738bf71e61fccc591898124aef61b9:eyJzZWxlY3RlZExpbmVDb3VudCI6NTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg3YjQ1Mjg1M2YyNzAxMjI3NjNlMmNlZDFkNmIzZDRiNTM3ZjA0YWZjMmRhNzdjZWI3NzcyMmVkZjI5YjQwNTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyYzQxNTU2NThkMTZkMDBhYTFhMTM3MmJiOTQxNDBjODY4NWQ2M2VlOGI5ZjM4NjMzODFkYjlhODZmYzM1NGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc2NmE3YmFkZDUwYWViNzJmZGQ1ZDUxZDNlZDQ0NWJjMTNhYmFhMjMwNzBiNTc5NzMwMjI2MTBiNDllNzg3OWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4YjdkNzgzMmE4MTQwYTJhYjMwYTJjYTI0OTk2NzEyYTc0NjIyMzFhOWYwMmMyYTA5N2YzNjI5NjZkNzQzYjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_49d33266749f40a6821cb1cb72765e50",
+      "statement": "analyzeFromCloudStorage reads object metadata, returns 404 if the object is missing and 400 'Unsupported video type' when its stored content type is not a video type, and then sends one Vertex generateContent request whose fileData part references the gs:// URI of the object together with the video analysis prompt, JSON response MIME type, temperature 0.4 and maxOutputTokens 8192.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L104-L161",
+          "version": "repo-lines-v1:sha256:59eef4f1697ef36c8c0a2a6340a6f5fffdfe58989a56e030f8812ded07f88e07:eyJzZWxlY3RlZExpbmVDb3VudCI6NTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE5MTM5NTk5OGJhMTEwZmFlMmE3MzBjOGQzNTcwZDAxYTBiOTc5ZDU4ODk1ZDM5YzA3N2ZkNjdkODIxOTFlZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlMGE3ZjhlNGRiMTk4ZjAxZDJjODVkNGMzMjM1ZWM2OWVlN2I4ZmUwY2ZiMTRkMTJjMDc2ODNlY2I0MGVlMjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2YjVkM2QyMmZmZWM2MDE2Mzk1YThmNzk4ZDI5OTIzN2QxYjdmMmEwNzE5YWU4YzQ3NmE2MDg3MzE5NGM0ZTcifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/video-storage.ts",
+          "version": "repo-file-v1:sha256:59fa28df69441194c26e4daca056f17c97f560cc2b3f2a46106bf9ce8acf7f78"
+        }
+      ]
+    },
+    {
+      "id": "claim_9991ee3d24174b7cb8a607f9948bc942",
+      "statement": "Videos longer than 45 minutes (LONG_VIDEO_SECONDS, 2700 s) are sent with videoMetadata fps 0.5 when the app supplies a finite numeric durationSeconds; shorter, missing or non-numeric values use Vertex's default sampling.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L20-L32",
+          "version": "repo-lines-v1:sha256:884fe01a82808c5078176229e9cee3b4d03fc78dbbc0cdd09ca73b3c20aa82db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzN2I3MGQwMzQ5ZDA2MWUyOTJkZGY1NTQ0YmJiMjgyMzg1MDYxMTk4YTA4NjY5OGMwYTEwNDhlZGNlMTNkMDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE5NjZiMWNhNzAxOWVkNzRmZWJiMzY0Yjk1ZjM0ZTQ0MDg5NzFiM2FlYmZmMjdjYzczMGQ5ZTQ1MzQwOTE5MDMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFlNDMwZjg4NDI3OTAyZGY5ZDMzOTViYjllNzU4NDRmOTA2YjAxNDhkZDg2NzMyYmFlN2IzMjhmOWEwYmFjMGUifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/video-routes.test.ts",
+          "version": "repo-file-v1:sha256:adb9e632a0ac9cd06737b30d6305cc9ae4386d29673e0dc63c42677d8f07a2b2"
+        }
+      ]
+    },
+    {
+      "id": "claim_45e8191e8dcb4ba68b9aef5c2b1ec299",
+      "statement": "Vertex failures are reported as 502 with the upstream HTTP status in the body, while body-level failures (blocked or empty candidates, empty text, unparseable JSON) return 502 without a status field and any thrown error returns 500 'Video analysis failed'.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/gemini-error.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:74f5064ff621cf0624448b7a1670a3826c26b1d12c9441f1619aa0557c58f4b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0YWQyMzE4Mzk4NThmZmY4YzExMzgzMGNiOGVlOWQyNWEyOWNhYTQ3OTU0ODFmOTFhYTZhMzk3NzBkYzQ3MTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkZTdhZjUwNGJhYmMwNTk3Mzc5NGJjNDg0MWU2NjJlZDhhY2RjYWI0MDZlYTc1ZTBlODk1OGQ4NDk0ZjM5YzEifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L143-L186",
+          "version": "repo-lines-v1:sha256:062aea6a764539733618e71bdb5958a75378ac53db6518df3265b6ec3a3a2171:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2YzE4MTRjN2Q4NmJjZWJjNGNmMzczZDI5MWIyOWJiMjRkNDU5YjU0OGNjOTA5YWVmZWFjMjc0YjI5MjdkMTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NjYxZmMwNjFlZDNkNDFhZjE4OGJiZDlkMDczMDg2NGVlZjZkMGM0MjAwNmRhZGU3ZjYwYzEwMzdkZWE2MWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdiZWIyNTRkN2I5NzZmNGQ4NTdmY2YxODc5NDI0NGJhNmJkZDUyNmZmNmJiOTllYmJmNzZkMmFkNGMyYzdkYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImViNzc2N2YxMTY2YmFjYTQ1YjllODFhMzAwN2JmMWQ4NWFiZmMwM2ZhNTFiNjZmOTdhMzQ4NGY2MTdkNTViMDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b67cbb948ecc409ab71684ee66ea1e13",
+      "statement": "A failed object deletion is only logged and does not change the response; deleteObject treats HTTP 404 as success and throws on other error statuses.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L157-L161",
+          "version": "repo-lines-v1:sha256:c93be94a6043a7db229fbbc27b619c3678ca32b33b1b3cde1c92332ca547057c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmIxMTlmYmI0NWNjYTQxNjYwZjA5NDE1YTZhYWUyZDE1NDI1ODU4ZTdmODQyODFlM2Y5OWZhNTFmZjllMDIzNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWVkMWE0OTYyOThhYTFlYmU5OGExZDFjZmYxOTJmNmNhZDYxYjE0YTI3MGZmY2EwZDRkM2Q4MDdkZTlmM2IwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzZiNWQzZDIyZmZlYzYwMTYzOTVhOGY3OThkMjk5MjM3ZDFiN2YyYTA3MTlhZThjNDc2YTYwODczMTk0YzRlNyJ9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/video-storage.ts",
+          "version": "repo-file-v1:sha256:59fa28df69441194c26e4daca056f17c97f560cc2b3f2a46106bf9ce8acf7f78"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/video-storage.test.ts",
+          "version": "repo-file-v1:sha256:52078cc591ee1db56acad930cf96faf37bb2f6a91c789274fff05cf1a1902f24"
+        }
+      ]
+    },
+    {
+      "id": "claim_e34a3afb60d0499b9813c14b42c72438",
+      "statement": "The backend exposes no client-facing delete route for videos: the upload router only has POST /initiate/gcs and the analyze router only has POST / and GET /rate-limit, so cleanup depends on the backend finally block and the bucket lifecycle rule.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts#L166-L170",
+          "version": "repo-lines-v1:sha256:2397a869c47afb94cbbdb0b32149e6bf9a77b81bd0fffc6b05a92b88fedbc882:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk3MTFmNmUwOTg3NTc1NTVkMmJiYTFmY2Y1MmZmYTU4YWI1OWQ4NzI4ZDliMGUxNjdmYTZlZTUwM2E4MjkxYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGZhNTdiYTNkZWQ2NjliYTBiMDk4YWE1ZGVjZjgwMDk3OGFlOTUxYjhkMzk3NDQ2ZGRjMmU5MTM2ODVmMmFmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWRhMmM4ZWY0MDYxZTcxN2ZkZmU2NTExMGMzZDUwZDljMTJhYTg4MDQyZDIzZjU0ZWJhNzNlZjRjZTkwNTEwMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWU5Y2RiNzEwZTUwODY0ZGQyMWI3ZjExZTAyN2ZkNjAzNGY3OWU4MjM1YmMzNDE1NTNkOGUzZmQ5ZjU0NWQ0OCJ9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L226-L239",
+          "version": "repo-lines-v1:sha256:b1d7f7c05bb914a9ae708fba20cfa88fb159ae23615416dec3d46a7120a5e512:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkZTU3YWZlMGUwOWIwYTFlOWM3NTBiY2FjMzFmMzEyYTU3OTNlMGQyNjhlODk5YzQzMzFmNDkxZGIzNTFkNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZjViNDBiMTU4NDU3ZDE3ODY0ZjIxNzkwNzg2ZGQ1YTJlY2RiNjRiNjZhNjUxZjc4OGQ0ZTI1Y2QzMzAzZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwOGExOWZmMzc0Mjc0YzgwODRlNjcwNzAxZTU2NzlmMzFlMGY2N2M1ZTFiOWUyNzVkNjBkNDBiNGEzZWFmZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/upload.ts",
+          "version": "repo-file-v1:sha256:fa751e3e2a55a4501143764f38ef94455e9d0a588369d935b702fdeef23409da"
+        }
+      ]
+    },
+    {
+      "id": "claim_22c89a8cbf7043eeb1c72093d95bbbae",
+      "statement": "The app maps /analyze/video replies: 429 to rateLimited, a 502 whose body status is 400 to videoRejected, other 502s and all 5xx to serviceUnavailable, and only compressionFailed, compressedTooLarge and videoRejected offer the transcript fallback.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoAnalysisService.swift#L292-L316",
+          "version": "repo-lines-v1:sha256:39ed34d4fd78e1c6809d1c65d2b080ddd884947b89db008ea23eeb29f49f3b26:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxN2VjNTUxNGZlMzRiOGIzZmFhMjcwNTBlZmM5Njc4NTFkZDM4ODc3OTdhNzRjZmJhZDA0NDVkN2ZjYTZmNWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4OTNmNDBlMzc4MWViODk2YzgyZDA0NmEwODA2N2ExMWUzNWNkZjJmMWRmYWYyNmZlYTkwYjhkYjY2NzY0MTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMwMGI5NzdkNThjNTcyMDgzNDI5NGZjYWJlYmZlMmZkOTFhMzY2MjU3MWU0M2Y0NTZlNDdiNzRiZjBiMzNmZTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImVkNTIwNzNkNTBjMGM3ZjhlOWNlNTA1MGY5MmViMWY5OWE3ZTlhMmU3MDA0ZGQ0MjJhZTgzYzcwYTc1NWUyZjYifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoAnalysisService.swift#L459-L490",
+          "version": "repo-lines-v1:sha256:08fde5bc765d6e923bfb4dea503e75fb421de35bb4def626635044af1d7ef4e5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3OWFmNzFmMWIxOWNjZjI2MGMzZTVhOTkzZGUwOWVlNzRmZjMwMGE3NjY3YzEyNDZhMjhmOGI3ZGRhYmE2MjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwN2IzYTU2ZTNjYzQyZWI1YWM3Mjc0MTllMDcxYzJkN2RkM2JmMTRlMzA1YzMzNmFlZGY3ZDI4ZTM4N2M1YzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4Njc2ZWI0MGI1Mjk2MTFmZDliZjhhOWM5NjZmMzdlZTFkZTUzYWUxYzhjM2RhNWRiYzU4Yjc3NjYxM2E5YjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdmY2QyZDRhNzNkZjBlMWUyMzg3NmM3M2ZkNzdmZWJkNTJhYWU4NGNlZjA3NmU0OGMwZWVmYTdhMzk3YmE3ZDEifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/VideoAnalysisServiceTests.swift#L100-L112",
+          "version": "repo-lines-v1:sha256:3268b06bf284b6d952efa0a9a21105beb8fa950ff921d73a87c7d47885adbb04:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4NDdhMTc4M2U0OTE0MWVhNzE1Njg1NmNiNzdkN2QzZmNmODA1MjJiYmZjMDdiZjRiYmUzYTA0NjNiMDNkMGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijk5OWJkZWZlZWFjYTYzNDBlMDI5MGRjODZlODg5Yzg5ZDVlMTg5YWE1YmE0NGI1ODViM2I3MDczNGY0YTYyZDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_516eb3e687bc48cb98c4510a6691d8af",
+      "statement": "The app compresses each recording to a 1280x720 MP4 copy in a temporary LessonLensUploads folder under a new UUID name, leaves the original recording untouched, rejects an empty or over-2-GB copy, and deletes the local copy in a defer after every attempt.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoAnalysisService.swift#L60-L115",
+          "version": "repo-lines-v1:sha256:6b1930f9a4ba0b0b278bbcec65abfc93b25500b3d7abc82ac35273ab5ee0168e:eyJzZWxlY3RlZExpbmVDb3VudCI6NTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5MDAwNDc2YTZkMWU5NDYxMDQ2YjNhMmQxOWFhYTQzMWE5NzkzZDU5OGZhNThkYzRhYjFkNDg0ZDVhN2ZjY2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlOTEwMWViOWUzYjk4NmYwMGI3MGVlYzcwYzI2ZjNiZThlOGJlNmZiMjA3MWE5MTJlNWU1OTJmYjMxNWNkOTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZmY2RiZjAzOGE4YmU0ZGRkYmUzMjhkZWI0OWFlZTc0Y2JhM2M0ZWQ2MWUzMzRlYTZlYjlkYjNjODE4ZjQxZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5YTZlMGYyYmJhNDIzODk4NzRlNWFkMjE3ZjQ2NTBjNzY1ZTk4YjI1YjMyMjMzMDI1ODkyYjNiNmU1ODZiNTkifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoCompressionService.swift",
+          "version": "repo-file-v1:sha256:654bce4a24cf0ab7eb675d3653690cd75758ad7b1efc471411cbab79a21fa510"
+        }
+      ]
+    },
+    {
+      "id": "claim_03a8d69c25e4401aa4240bc43be9f4a6",
+      "statement": "A failed upload PUT makes the app throw uploadFailed without calling /analyze/video, and cancelAnalysis only cancels local export and analysis tasks without calling any backend delete, so an upload that never reaches analysis is removed only by the bucket lifecycle rule.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoAnalysisService.swift#L210-L235",
+          "version": "repo-lines-v1:sha256:4aa5a56dbdf1b2e0bccdb6ee0c87a235d9a14c87635affe15f5cde08ce61ce11:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRhOWI1OGUwOWM4YjgxMjNlNTZjNWE1NzIzZTY2NmRkMGU4M2VlY2VkMGNkMjZjYjQ1MjRjODA4YTNlNjQ0ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhYjY5YzM4MmNjNDM0NGI4YTY1OGE0ZmI3MzliNTEyOGFmNGQ1ZDI2MjJjOTk0N2E2ZjA2NGQ0YzE0YjEyZjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5YzI5ZmVhMTA3MjdiYTUwNjYxYWRmNWJjNDBiYTMzYzQ3ZDEwM2U3Yjc3NmNlMTg3YzNmZThiOGU1NTIwZjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0ODBiMmE3YjVkYzU4MWI4YmMzOTY3OWRhZTQ2YTRkNmE0ZTFmOGE3YjE3ZjljMWI0NjAwOWNlYTljMjEyZDMifQ"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Analysis/VideoAnalysisService.swift#L60-L160",
+          "version": "repo-lines-v1:sha256:f81fd6a838edce5603dbc4450084297ce0d63df6202a69a76285ec6fdf2f0c5f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAxLCJmaXJzdFNlbGVjdGVkTGluZUhhc2giOiI3OTAwMDQ3NmE2ZDFlOTQ2MTA0NmIzYTJkMTlhYWE0MzFhOTc5M2Q1OThmYTU4ZGM0YWIxZDQ4NGQ1YTdmY2NjIiwibGFzdFNlbGVjdGVkTGluZUhhc2giOiI4ZGVhMGY2YzJmZTEyZGZkMmYzMWIxNWMzZmIyN2JiN2I0MTRiMjEyYWM5MWE0OGY3YTA3OGExNGMyMzg3OWIyIiwicHJlY2VkaW5nQ29udGV4dExpbmVDb3VudCI6MywicHJlY2VkaW5nQ29udGV4dEhhc2giOiI2ZmNkYmYwMzhhOGJlNGRkZGJlMzI4ZGViNDlhZWU3NGNiYTNjNGVkNjFlMzM0ZWE2ZWI5ZGIzYzgxOGY0MWQ3IiwiZm9sbG93aW5nQ29udGV4dExpbmVDb3VudCI6MywiZm9sbG93aW5nQ29udGV4dEhhc2giOiJkNWEwYjZjZGZkYjUzZGYyNmFlNWYxMjU2ZjgzMmVkYzQ2NjYyNGNjZWIwZGEyNDBkMTlhZDcxYWZmNjYwZjFmIn0"
+        }
+      ]
+    },
+    {
+      "id": "claim_86e38a1c68754573b5f504ea79595aac",
+      "statement": "scripts/setup.sh Step 5 creates or updates the video bucket with uniform bucket-level access, public access prevention, no soft delete, a 1-day Delete lifecycle rule, and objectAdmin for the runtime service account; the backend does not verify that the lifecycle rule exists.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/setup.sh#L265-L300",
+          "version": "repo-lines-v1:sha256:7d5fca9f28840d63b85877f01d6b86d46eba4a58135656fc60fc7502a45d567d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNjAxNDhiNTY0Y2Y3MTFiNWUyOTA2Y2U4MjQ1OTg0OTdkYzRmZTg1NzY0N2E5NTdkOTg1OGVmZTIyZDJjOGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU0MDMxNWZlMWVjMzY3ZDM3MmM3ZWMzZDVkYzQxOWM4ODY1NDcxMjE2NzBhYzdkYzM4YjUyZGVmMGRlZTBjYzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY5NzhlZTc4YTI3MTk0OTU5NGRjNDJkYmRhNWFlNjhhY2JiNzYwZDA2ZGUzMWRjZWVhZDJlMzg0YTE5NDAwMzciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3ZjcyYzAyZTNmYjFiMDkwNjUwNGUzNTJjYzdjYzVmNTU4MTUwMTYyMDQ0NDQxOWFkZTYyZDgzMzMxMGIzZjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_37029515fb1d41e08ebb344ca1f952b8",
+      "statement": "The in-app Terms text promises that the bucket deletes uploads within about two days, which does not match the 1-day lifecycle rule created by scripts/setup.sh.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Legal/TermsAndPrivacyView.swift#L82-L82",
+          "version": "repo-lines-v1:sha256:ba8c896dfdf8a213bbd8f3f18158c9aeab978cc8c55eba32ce81807086152e9a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE4Yzg5NmRmZGY4YTIxM2JiZDhmM2YxODE1OGM5YWVhYjk3OGNjOGM1NWViYTMyY2U4MTgwNzA4NjE1MmU5YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE4Yzg5NmRmZGY4YTIxM2JiZDhmM2YxODE1OGM5YWVhYjk3OGNjOGM1NWViYTMyY2U4MTgwNzA4NjE1MmU5YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDZjMWI1MjExNTZhZWYxMDY3ZTQ4ZTdhNjEwZWMwY2U2M2Q1MWNiMDY5MDA4M2Q3MGJhOTBjYmNkN2MxM2VmNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYmEwM2YxNTc0N2IzZTdjYWNiMTJhMmM5ODhkMmVmZjNiNzZkODJkMDk4MTA4ZTgyMWU5YTg5M2FjMDc3NzgxOSJ9"
+        },
+        {
+          "resource": "repo://scripts/setup.sh#L285-L292",
+          "version": "repo-lines-v1:sha256:8c2934ed4e38307ef93f0b88167a10d338e632869ae92b555a2756ff42437515:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTRmZGE2ZDhiYTJhZDg3NzRjYzM0ZjdjNzZkZjA2NzgxMWIyOWI3YmUxNWU2YmMzNWI0NjgyNmE3NTcxYTQxMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UyMzVjNDFjMDQwZGUxZWYzZjg1YjBlNGMyN2RlYTgzYjMxY2FkMTFhYWU4MTQ1OTQ4NzQ2NDU4YzYyNGJjMCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_baa38ea9ae0a481685e87af98dc14875",
+      "statement": "The Gemini Files API path (geminiFileName) has been removed: its module and legacy test suite are absent, a request carrying only geminiFileName is rejected with 400 before Vertex, and the app's tests assert the field is never sent.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L68-L70",
+          "version": "repo-lines-v1:sha256:144e9edc68953a973c98d7318fde4997210dbd42d75d652abf02cc6e805e1165:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDRmYWY3ZWY0NDBkYmEwNGNlZWI0MzNiMWI3MDUwMDM3YzMxOGY2ZTdkZDcxODYwMzEzNDJkMjUxMDFmYmViYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDFhMTJjNDQ5MDVhM2U0ZDc1ZTI4MGU3MWIxMWQ5MTY5NmNkNzNmZjRiNWY2ZjlkNTNlNmM2MTA3ZjgxYzZkNSJ9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/video-routes.test.ts",
+          "version": "repo-file-v1:sha256:adb9e632a0ac9cd06737b30d6305cc9ae4386d29673e0dc63c42677d8f07a2b2"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLensTests/VideoAnalysisServiceTests.swift#L25-L35",
+          "version": "repo-lines-v1:sha256:6000e6a1aea68bd3ca9bf41158ae4cfa365535fe7232c74359bd2d6642c1e53f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5MDlhNTNhNjE4ZDAyOGUxZDMwMDBjMGE3YWJjZWVjYmU1ZmIzN2Y0ZTUxMWVmZTQ2NjQzZmFkNmU2Njg3MmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU3ODVmYjQ0NzZiNjY1MjU3ZGQ3Y2Y2ODc3NTJhMjM4NWYyNmRiMjMxNjQyMDcyYjVmOTJmYmY1OTRlNWI2NTMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4M2U1MjM4YTYyZWIyMzIwMDllN2MzNjBmZjAxNjBkM2YzZTc0NTA3ZjFiNDE4YTY1MjkwM2FjOTBjYzI2ODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjkxNDIyYzg5MTU4M2E2ZmYwMzdkMTUwNTc5MDJlMTNjZWRkMzJkNTkwMzhmNjBhN2ZlODE1ZTNkNTU4YmQ5ZmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2c2a37d7d8e044ffb32771ae0f93cd47",
+      "statement": "Video analysis uses the shared Gemini client against Vertex AI and reuses the text-analysis response schema through buildVideoAnalysisPrompt, so the reply is mapped to the same snake_case analysis shape that text analysis returns.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts",
+          "version": "repo-file-v1:sha256:db19bb0af537d7176c2d91ea3c77e15df99d04b6b781252ea449b42ed73e9f25"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L163-L225",
+          "version": "repo-lines-v1:sha256:b6593e4275de686d69af78ef9eec112f19835f080a8ce927e7404c6fd2ad54bc:eyJzZWxlY3RlZExpbmVDb3VudCI6NjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE4YmViYWI1YWZkY2E2NTJhY2FmZDgwZGU3YWM3ZjIwNzYyZDI2OTUxYmJjY2E0MGQxNTcyMDI1M2E3ZDM0MGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3MmE0MjkzODJiMmUxNDcxOGUwZTM3YjA1NzBhOGExNzAyOTkxZmNkODQ5OGNkODQwNjBhOGJmNGYwNTAxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM3OTI5ZTkxZTBmOTljM2U4MjVkZTY5YjQzNWZiNjQ4NGQxYjBhMWRmMmY0NjU2MWFiZjFhMjlmMDQxODhiODgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2ZjE3Mzc3NWY3OTFhYmQ5YmM0Y2EzODMzZDdlNDg2YTc3MmU0N2MwNWU0NzhmNTEwMGVmYmViYTBiZTM4YjIifQ"
+        },
+        {
+          "resource": "repo://shared/prompts/builder.ts#L136-L160",
+          "version": "repo-lines-v1:sha256:0c5e6c3ad265acb4a9ed4d2cca9ef695e412497599226c32ddb2bb0208342332:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2MDU4YmFhYjExZjk2MWRlNzFiNDE0Yjk3MDhlMjIwN2RkMDUzYWNmNmIzZGI1ZGY0ZjAwM2Q1MDgxMDk0ZDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ3NjBmODBlOTEyMmMzMjIwNTJiYThkZGRhOGRmYzY4OTE4NjFjNzBiMjcxYmQ4NzBkZjMwMWExMGE5OWJkZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxZjEzNDdhZTkyOGQxNmY1ZjU2OWQxNzQ4M2ZhMmU1NDdiMjE4NTkxYTIxZjgyNDFlNzk2MDRmOGI3MjAwNjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_81f0592d75424d8b950e9e0655a91c44",
+      "statement": "Video routes are disabled when VIDEO_BUCKET is empty: videoStorage is null and both upload initiation and analysis return 503.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts#L50-L58",
+          "version": "repo-lines-v1:sha256:63e66d5d6b547d6e0eb874de6f8bb62112030beb0b8de9682984d28eadcdd5cf:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzc2YzY5Y2U2MDZjMmJkNjBkYjliZTNhM2FkM2RlYmY2NWE1ODdkODU2ZGJmZDAwOGM3NDdlN2M5MTg4NTcyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTdkYzg2Zjg0MzYwYjNiMTRhODE2NzkwZjI0ODNiMWM3YjFmNmFmNTkyYTRjMzA2OWY1YWUzMjQzOGQ5NDcxZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmEzMmFlZjliZTY0NmJhMjI1ZjE0NGYxYTk4NDExNWZmZDU2ZTYyZDY3ZTg2MjczZTk3NjAzZDkwNDBmM2ExMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2ZlY2JkNjIwZmE2NDM0MjgwMTRiODliODQ1MmQ1YjEwZjFlNDZmODJjNmIyODFjNDM5OGExNDgyOTYzYTAzMiJ9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/upload.ts",
+          "version": "repo-file-v1:sha256:fa751e3e2a55a4501143764f38ef94455e9d0a588369d935b702fdeef23409da"
+        }
+      ]
+    },
+    {
+      "id": "claim_b45bacf8832c48848589ccf854950a47",
+      "statement": "Server logs for video failures record only HTTP status, Gemini enum reasons, the error name and reply length, never the video analysis content or raw Gemini body.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/gemini-error.ts#L1-L60",
+          "version": "repo-lines-v1:sha256:74f5064ff621cf0624448b7a1670a3826c26b1d12c9441f1619aa0557c58f4b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0YWQyMzE4Mzk4NThmZmY4YzExMzgzMGNiOGVlOWQyNWEyOWNhYTQ3OTU0ODFmOTFhYTZhMzk3NzBkYzQ3MTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNkZTdhZjUwNGJhYmMwNTk3Mzc5NGJjNDg0MWU2NjJlZDhhY2RjYWI0MDZlYTc1ZTBlODk1OGQ4NDk0ZjM5YzEifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze-video.ts#L186-L200",
+          "version": "repo-lines-v1:sha256:db3a609e8473cfddd0d20baf1869adac686c2689574c8308ab1a0c3788f3ff8b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk3NjYxZmMwNjFlZDNkNDFhZjE4OGJiZDlkMDczMDg2NGVlZjZkMGM0MjAwNmRhZGU3ZjYwYzEwMzdkZWE2MWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmZDI1YWZhY2ExNzc2OTVhMWViZGY1Yjc2MGE2ZGMxY2UwZjE4NmU4YzZmN2MxOTY3ZGFiNmJkNTVmNWI4ZmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3M2YwYjkwYWQ0ZmVjMzUwMmExOGNhNGMzN2RjYzk3ZDI4MjU1NzhjNDFjZGU4ZDRiYjY2ZDY5ZWMzMTIyODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJlMjNlMzJjNGQ1MTJkM2ZiMzY5ZmFlMDY5MDE5ODM3MDIyMDY4NDAzNDk1NTU2ZDNkMzBjMTcxOGEwZTc4YzAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-07T08:09:23.742Z"
+  }
+}

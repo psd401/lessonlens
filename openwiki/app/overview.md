@@ -32,7 +32,7 @@ openwiki:
     - xcodebuild -project LessonLens/LessonLens.xcodeproj -scheme LessonLens -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO build
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:10:20.767Z
+    at: 2026-12-07T08:09:23.742Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -74,7 +74,7 @@ sources:
     resource: repo://LessonLens/LessonLensTests/PersistentStoreTests.swift
   - id: openwiki-source-72bc5e02e8c1b6197aebfa32
     resource: repo://LessonLens/Package.swift
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
 ---
 
 # macOS app overview
@@ -97,14 +97,14 @@ A native macOS 14+ app (Apple Silicon, for WhisperKit) written in SwiftUI with S
 
 ## Targets and tests
 
-The Xcode project `LessonLens/LessonLens.xcodeproj` drives builds and tests. It declares two native targets:
+The Xcode project `LessonLens/LessonLens.xcodeproj` is the build definition: it drives builds, code signing and tests. It declares two native targets, and their file membership is recorded in `project.pbxproj`:
 
-- `LessonLens`, the application, built from `LessonLens/LessonLens/`. WhisperKit is linked as a package product of this target.
-- `LessonLensTests`, the unit-test bundle, built from `LessonLens/LessonLensTests/`. Its `TEST_HOST` is the app executable, so the tests run inside the app process.
+- `LessonLens` (target `6001`), the application, built from `LessonLens/LessonLens/`. Its Sources build phase (lines 626-700) lists most Swift files individually, so a new file in the app folders needs a Sources entry unless it sits in a synchronized folder. `Core/Models` is the exception: it is a file-system-synchronized group attached to this target (lines 527-529), so files added there join the app without an edit to the project file. The same group also appears in the Resources phase (build file `0024`). WhisperKit is linked as a package product of this target (`3001`), resolved from an `XCRemoteSwiftPackageReference` that requires 0.9.0 or later.
+- `LessonLensTests` (target `A006`), the unit-test bundle, built from `LessonLens/LessonLensTests/` through a synchronized group (`A002`, lines 551-553). Its Sources phase is empty (line 701), so its test files are compiled through that synchronized membership. Its `TEST_HOST` and `BUNDLE_LOADER` point at the app executable, so the tests run inside the app process, and the target depends on `LessonLens`.
 
-The shared `LessonLens` scheme's test action runs the `LessonLensTests` testable, so `xcodebuild ... test` with `-scheme LessonLens` covers the unit tests. While XCTest is running, `sharedModelContainer` uses an in-memory store (see [startup](#startup-and-wiring)), so tests never open the teacher's real store.
+The shared `LessonLens` scheme's test action runs the `LessonLensTests` testable, so `xcodebuild ... test` with `-scheme LessonLens` covers the unit tests. Its Run action sets `DEV_USE_BUNDLED_MODEL=1`. While XCTest is running, `sharedModelContainer` uses an in-memory store (see [startup](#startup-and-wiring)), so tests never open the teacher's real store.
 
-`LessonLens/Package.swift` is a legacy manifest that also names a `LessonLens` executable and a `LessonLensTests` test target. The Xcode build does not use it; dependencies (WhisperKit) are declared in the `.xcodeproj` (see [build, test and CI](../operations/build-test-ci.md)). Unit tests cover launch repairs, store recovery, media cleanup, pause detection and backfill, idle model unloading, Markdown parsing and video analysis responses. No automated test covers the theme.
+`LessonLens/Package.swift` is a legacy SwiftPM manifest that also names a `LessonLens` executable and a `LessonLensTests` test target. It is not the build definition: the Xcode project has no reference to it, and build settings, target membership, signing and the WhisperKit dependency are maintained in `project.pbxproj` (see [build, test and CI](../operations/build-test-ci.md)). Unit tests cover launch repairs, store recovery, media cleanup, pause detection and backfill, idle model unloading, Markdown parsing and video analysis responses. No automated test covers the theme.
 
 ## Startup and wiring
 
@@ -160,7 +160,7 @@ erDiagram
 ## Hazards
 
 - **Schema change has a visible cost.** An incompatible `@Model` edit makes the store fail to open. The store is then renamed to a `LessonLens-backup-*.store` file and the teacher starts with an empty library and a notice; the sessions are kept, but they are no longer shown. Prefer additive properties with defaults (as `mediaType`, `ratingsIncluded`, `frameworkId` do) and discuss before changing schema. The recovery rules and tests are in [persistent store](persistent-store.md).
-- Release builds are intentionally **not sandboxed**. The Release entitlements omit the app sandbox key, while the Debug entitlements enable it. The store lives at `~/Library/Application Support/com.peninsula.lessonlens/LessonLens.store` (an older `default.store` is moved in on first launch), alongside the `com.peninsula.lessonlens/Recordings` folder (see [deployment and release](../operations/deployment-and-release.md)).
+- Release builds are intentionally **not sandboxed**. The Release configuration uses `LessonLens-Release.entitlements`, which omits the app sandbox key, while the Debug configuration uses `LessonLens.entitlements`, which enables it. Release also turns the hardened runtime on (`ENABLE_HARDENED_RUNTIME = YES`); Debug turns it off. The store lives at `~/Library/Application Support/com.peninsula.lessonlens/LessonLens.store` (an older `default.store` is moved in on first launch), alongside the `com.peninsula.lessonlens/Recordings` folder (see [deployment and release](../operations/deployment-and-release.md)).
 - Re-analysis creates a *copy* `Recording` that shares the original's media file; deleting a session removes a media file only when no other recording uses it as audio or video (see [media files and cleanup](lesson-workflow.md#media-files-and-cleanup)).
 
 ## Theme and shared UI
