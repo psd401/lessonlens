@@ -15,7 +15,7 @@ jobs:
     # `id-token: write` permission, which fails the run at startup before the
     # reusable workflow's own Dependabot guard can evaluate. Skip the call.
     if: github.actor != 'dependabot[bot]'
-    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@406c3d2a3881c95086e2b92981b95992e78344d8 # v1.21.0
+    uses: PSD401/.github/.github/workflows/reusable-claude-review.yml@35a8234be2dc3e8908785380f1d0ddd45b9f848d # v1.24.0
     secrets:
       BEDROCK_API_KEY: ${{ secrets.BEDROCK_API_KEY }}
   # Dependabot PRs aren't reviewed, but production repos require a
