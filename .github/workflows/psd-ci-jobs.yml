@@ -17,7 +17,7 @@ permissions:
 # with Xcode. Add a macOS build/test job when runner budget allows.
 jobs:
   psd-ci-cloudrun-backend:
-    uses: PSD401/.github/.github/workflows/reusable-psd-ci.yml@406c3d2a3881c95086e2b92981b95992e78344d8 # v1.21.0
+    uses: PSD401/.github/.github/workflows/reusable-psd-ci.yml@35a8234be2dc3e8908785380f1d0ddd45b9f848d # v1.24.0
     with:
       working-directory: CloudRunBackend
 
