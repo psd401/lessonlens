@@ -29,7 +29,7 @@ openwiki:
     - bash scripts/check-app-config.sh /path/to/LessonLens.app
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:09:23.742Z
+    at: 2026-12-14T08:10:37.721Z
 sources:
   - id: openwiki-source-ea70eb6c045047448e446296
     resource: repo://.gitignore
@@ -83,7 +83,7 @@ sources:
     resource: repo://scripts/package.sh
   - id: openwiki-source-f316b2ce8fd90722feb564a8
     resource: repo://scripts/sign-and-package.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:10:37.721Z" }
 ---
 
 # Authentication, sessions and district configuration
@@ -189,7 +189,7 @@ flowchart LR
 
 ### Missing Local.xcconfig
 
-A checkout without `Local.xcconfig` still builds, because the shipped defaults are empty placeholders. It cannot sign in: `AuthService` throws `AuthError.missingClientID`, and the login screen shows the message "Set LL_GOOGLE_CLIENT_ID_PREFIX in LessonLens/Config/Local.xcconfig." The login screen's domain line reads "Sign in with your @ account" with the domain empty, and the backend host falls back to `backend-not-configured.invalid`.
+A checkout without `Local.xcconfig` still builds, because the shipped defaults are empty placeholders. It cannot sign in: `AuthService` throws `AuthError.missingClientID`, and that error's description reads "Google Client ID not configured. Set LL_GOOGLE_CLIENT_ID_PREFIX in LessonLens/Config/Local.xcconfig." The login view's domain line reads "Sign in with your @ account" with the domain empty, and the backend host falls back to `backend-not-configured.invalid`. Every checkout and every release build therefore needs its own copy of the file, since it is git-ignored and never shared through git.
 
 Release packaging is blocked. `scripts/check-app-config.sh <app>` reads the built app's `Info.plist` and fails if `LLBackendHost`, `LLGoogleClientIDPrefix` or `LLAllowedDomain` is empty, or if `CFBundleIdentifier` is still `com.example.lessonlens`. It skips apps that have no `LLBackendHost` key at all, which means it does not catch builds made before the xcconfig change. `scripts/sign-and-package.sh` and `scripts/package.sh` run it before packaging. The `psd-sign` release path archives with `xcodebuild` directly and does not call these scripts, so run the check manually on the archived app before signing ([deployment and release](../operations/deployment-and-release.md)).
 

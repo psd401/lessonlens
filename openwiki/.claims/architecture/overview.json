@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:22e94bd0edd3256f385c8b6b15887684a368fa22830fd84a49cb71a120b5c126",
+  "pageVersion": "sha256:2df5cc819e572625c7f90dc89b3db9582fd5f001af1b9c2a603abe2249dde1df",
   "claims": [
     {
       "id": "claim_2c4f5808525c4536981eeeb913d46515",
@@ -218,11 +218,15 @@
     },
     {
       "id": "claim_9d427d70792e437a840a736c7c4516fa",
-      "statement": "District-specific app values (backend host, OAuth client prefix, allowed domain, bundle ID, team) are read from Info.plist keys populated by the git-ignored LessonLens/Config/Local.xcconfig rather than from app source; the one district-specific default in backend source is ALLOWED_DOMAIN, which falls back to psd401.net when the environment variable is unset and should be checked against the public-source identifier rule before changing.",
+      "statement": "AGENTS.md places the allowed domain, backend host, OAuth client prefix, bundle ID and Apple team among district values that come from the git-ignored LessonLens/Config/Local.xcconfig; the app reads them from Info.plist keys (LLAllowedDomain and others) rather than from app source. Two existing source-level values fall outside that rule and are known exceptions to reconcile: the backend defaults ALLOWED_DOMAIN to psd401.net when the environment variable is unset, and cloudbuild.yaml hardcodes a us-west1 Artifact Registry repository path.",
       "evidence": [
         {
           "resource": "repo://.gitignore#L40-L42",
           "version": "repo-lines-v1:sha256:4e9c3d4320a240aabd006eddd360a90cdbce8f2899528d20bfe67858fe73a215:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTcwMDZmOWJkYjVjYTg5NTE2NmM2MjAwMzAzMjNkYzI0ZGEwODI3MzdiMzNmMmI5OTczMzE4ZTE4ZDdiNmQ2OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjlhYTczY2Y1YmMzMzc3YTdkOTdmMmU4ZDJiYjc3MzE5NTgxNWVmZTIyNWFmN2YxYmU2ZjViOTMwNmJiZTE0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzliZmNiYTU2MWUxOTZkNDIwYjZkMWY5ZDNmMDZkNDJhNmRkNTgzZWRjMWQzNmRjODI5ZTgwZDE1NjlmZWMzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWUxY2Y3ZWI1OGEzZDVjYTE4MTYyMDJlMTk4ZDExMTIxYmI5MjU3NmY4MTc5NzhhNGMzYThhMTVhMTc2MGI3ZCJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md",
+          "version": "repo-file-v1:sha256:a113799cca3261cbac47f61b327702eedbd914281251f52e3cd5f4c6ec2e537b"
         },
         {
           "resource": "repo://CloudRunBackend/src/index.ts#L30-L34",
@@ -231,6 +235,10 @@
         {
           "resource": "repo://LessonLens/LessonLens/App/ServiceContainer.swift#L55-L70",
           "version": "repo-lines-v1:sha256:9f1d49ab7d1b6e5ec77ee8bfc3a773961d5f14bd3f4e17ed9f5e7420a532ea7b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjY2IxMmFiY2NjMDhjMDEyZWYyZDg0YjM5ZWY3NGViMzZjMWY3MmVmMGYwNWY5MjkyZmQ3YjAzMzA1NWVkNmYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUyYmVjMjk0MzA4MzM1ZDlkY2QyYWZlZWNmMjIwMGFlOTg0MDQ4YWViNzM4YmEyMGUyYTBkOWZjYzM1ODU1YTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc4NzYxM2NmZDJkNDA5YmNkYjY4OWQ1MGJiMDBlZjdmYmRiOTRiYWZkNTQ2MjJhNTE2NDdlZjAzYTQ1ZjUyOTQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRhODQzMWVkZWU5OTM5MDhkZjQ3MDdkOTcwMWI4ZTZlZDZlMmZlMDY4OGZhY2ZiNTBkMTEzNTQ2ZWQxOGM3MWIifQ"
+        },
+        {
+          "resource": "repo://cloudbuild.yaml#L1-L12",
+          "version": "repo-lines-v1:sha256:42edc37a1b91c9639f52a368d1578d020195643fdc8958a7c059019ba4c967eb:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjM2I1ZGFiZDk5YTk1MDY1YjA4YTRmZjFlM2Q0Mzg2MWE4NDdmZGU3ZTkxZTdiOTE2MDg4YjE3NDZjYTEwNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc2OGI3ODFhZmZjMWY5MGQ0YTc3Mjk3ZDVhMmY1NmFmNTQxYTQ2MjE3MjRiZjE2NjMwYzU0OTRjZmI0NTBiNDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2NDhiOTEzOTkwOGExNGUyNGI5MmNlZDMxNzQ1ZDBkYzIxMzA3YWE2NWY0ZjZjMWIzZDg1YTgxMDM2ZDEwYmEifQ"
         }
       ]
     },
@@ -339,10 +347,24 @@
           "version": "repo-file-v1:sha256:787427eafb2e09d0a92a890feab6b999ab05788b5c0bc10315e821ef71a813e2"
         }
       ]
+    },
+    {
+      "id": "claim_297df58cbfea4c8193acdca2c561751c",
+      "statement": "No backend test in CloudRunBackend/tests exercises the hd and email-domain checks of POST /auth/validate; the server-side domain lock is therefore supported by source review rather than by an automated test.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/routes/auth.ts#L93-L153",
+          "version": "repo-lines-v1:sha256:4b1f17346f4fa7be43181951095a6ad44cf530532e5ac9a0cf303b9eec43978b:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNlZjUwNmUyNTdhZDMyM2NiYTUyY2NjNTliMDRjNDZjNjM2ZGM1MTkwZTMzOWM0ODk2NjcyNDg2MDllMzI4NTciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM3Y2IzNjAwOTFhMzIwYjVjNTYwNDNhYTMxYjY5YjZhZGUzYWU0ZDQ2ZjY3YTVlZWRjNDZkOGY2ZWNkOTJlNDUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFhM2VjNDA3NGJhYWExZDA2Y2Q5OTRmYzM4MDJhOTI1NGViNTU0ZWIzNDliNjRiMjdhMGI2NDExYmQ0ZWMxOTAifQ"
+        },
+        {
+          "resource": "repo://CloudRunBackend/tests/auth.test.ts#L1-L20",
+          "version": "repo-lines-v1:sha256:d44e6a75d2bb3b40abaf16c51159aba659f18148a577730a8282226e505a2d2d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVhZjIyY2YwNzMyNTkyYzI0NzE0MWNiZTYxZWZhMTEwMTI2MTJmNWEzMTIyYjlhZjliYmFmNTJmNTcyNGQxOTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU5NmJkMDhmYWNkZjBhNzE2MWU1NzVmYmE5Y2UxMWVkNjc2NzFiZWYxMTRhMTE3N2M5NzgwYjZiZWU1M2ZkMWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMyOTU4NGYwYjU5MjczMWRkODhmYjBmZjlhMmY1MGViZDVjMmM0NTY3YTg1NmNkZTYyNjhhZmU1MDVhZDIwM2UifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:09:23.742Z"
+    "at": "2026-12-14T08:10:37.721Z"
   }
 }

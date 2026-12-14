@@ -24,10 +24,12 @@ openwiki:
     - bun test scripts/vertex-usage-report
 verified:
   - by: openwiki/0.9.0
-    at: 2026-11-30T08:10:20.767Z
+    at: 2026-12-14T08:10:37.721Z
 sources:
   - id: openwiki-source-0df6f5b747e0a9ae30ca1500
     resource: repo://.github/workflows/psd-ci-jobs.yml
+  - id: openwiki-source-065a385f7d3d5b82b1dcf653
+    resource: repo://scripts/setup.sh
   - id: openwiki-source-f12c637b1e6c850b2766b08e
     resource: repo://scripts/vertex-usage-report/appsscript.json
   - id: openwiki-source-6d15ace140207c5a791de386
@@ -36,7 +38,7 @@ sources:
     resource: repo://scripts/vertex-usage-report/README.md
   - id: openwiki-source-f683739dc51217d126fec597
     resource: repo://scripts/vertex-usage-report/report.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-11-30T08:10:20.767Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:10:37.721Z" }
 ---
 
 # Vertex AI usage report (Apps Script)
@@ -120,7 +122,7 @@ The person running it needs Monitoring Viewer and `serviceusage.services.use` on
 
 `scripts/vertex-usage-report/report.test.ts` loads `Code.gs` into a `vm` sandbox with a `module` object, so the tests run against the real file. Validation: `bun test scripts/vertex-usage-report` from the repository root.
 
-**CI does not run this suite.** The `psd-ci` gate in `.github/workflows/psd-ci-jobs.yml` runs only the backend job, with `working-directory: CloudRunBackend`. Run the suite locally whenever you change this folder.
+**The suite runs only locally; it is not part of CI.** `report.test.ts` is run by hand with `bun test scripts/vertex-usage-report`. The `psd-ci` gate in `.github/workflows/psd-ci-jobs.yml` runs only the `psd-ci-cloudrun-backend` job (a reusable workflow with `working-directory: CloudRunBackend`), so a change under `scripts/vertex-usage-report/` can pass CI without these tests running. Run the suite locally whenever you change this folder.
 
 Behavior matrix, by `describe` block:
 
