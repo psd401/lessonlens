@@ -6,11 +6,23 @@ on:
 permissions:
   contents: read
 
-# The caller job is named `psd-ci` so the combined gate in psd-ci-jobs.yml
+# The required `psd-ci` job calls the org reusable directly, so the check
 # reports as `psd-ci / psd-ci`, the context the org rulesets require
-# (psd-dev-standards standards/06 §2).
+# (psd-dev-standards standards/06 §2). The Cloud Run backend is a standard
+# bun project, so the reusable's own gate covers it via working-directory.
+#
+# Repo-specific gates that can't run in the reusable go in their own jobs
+# here, listed in psd-ci's `needs:`, with `if: always()` on psd-ci and
+# `upstream-results: ${{ join(needs.*.result, ' ') }}` in its `with:`.
+# There are none today.
+#
+# TODO: The Swift app (LessonLens/) is not covered by this gate: it needs a
+# macOS runner with Xcode. Add a macOS build/test job here, in `needs:`,
+# when runner budget allows.
 jobs:
   psd-ci:
     permissions:
       contents: read
-    uses: ./.github/workflows/psd-ci-jobs.yml
+    uses: PSD401/.github/.github/workflows/reusable-psd-ci.yml@fdebbb7a89dfd49321c6d25957dbc53b1d34382e # v1.24.7
+    with:
+      working-directory: CloudRunBackend
