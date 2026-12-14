@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:a9655d8495500b20beee4e1ef76e5959c84e43cc8195824aedc945898ca49c15",
+  "pageVersion": "sha256:3424d9482711334f98c8babb49456fe55412070b897c96e33c206a3dad5e7769",
   "claims": [
     {
       "id": "claim_7791c25538f344d29f0c76a4de5543ae",
@@ -36,7 +36,7 @@
       "evidence": [
         {
           "resource": "repo://.github/workflows/psd-ci-jobs.yml",
-          "version": "repo-file-v1:sha256:e16b22f11e3d5acaebc0014a2eb939e07dd110250b38cac1e986c78752b34554"
+          "version": "repo-file-v1:sha256:c5244262420843a205e0fb232ee260af9f24127547f331a88ca3dc6a9c0252b7"
         },
         {
           "resource": "repo://.github/workflows/psd-ci.yml",
@@ -83,6 +83,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:09:23.742Z"
+    "at": "2026-12-14T08:10:37.721Z"
   }
 }

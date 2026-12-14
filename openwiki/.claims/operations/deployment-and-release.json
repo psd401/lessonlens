@@ -1,0 +1,408 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:00c79a59f4f1cd927ceebda22692de372cae364b5447f67e8c1438f20a76dbb3",
+  "claims": [
+    {
+      "id": "claim_2576993ef1994ebe8db56912038e3bc4",
+      "statement": "The root Dockerfile is the only Dockerfile in the repository and is the build input for both cloudbuild.yaml and gcloud run deploy --source ., with the build context at the repository root.",
+      "evidence": [
+        {
+          "resource": "repo://Dockerfile#L1-L5",
+          "version": "repo-lines-v1:sha256:a7896d5d7db26b531bc3d8f6acb96e4ae6eb5e24fd09b88aafa4ad02195b743c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTY4ODA0OWNkYmY0NzA0YTcxMjNiNDQ1N2ZkMTJhYWJmNzE1M2UyOWVlMjY4MzkzOTZkNmU3NDY3N2ViMDc0MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGUwMmEyMjE2OTgxYWIxNDNmOGEyNzhlOWJkOTUzOGQ3MDAxMWMzNzFhZTE4OWRhZDhiYTE2ZTM0ZjVkMjEwZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzI3M2NmYzBjNDM2NmNiOTIyZDdhNDhhZjU2NDE4ZmEwZjNkZDI4ZjI0NmU3ZTFlODY3ZTZjODMzYzI2MTFlYyJ9"
+        },
+        {
+          "resource": "repo://cloudbuild.yaml#L1-L14",
+          "version": "repo-lines-v1:sha256:315fa945a248b5f03507453c735ef732d79e8d0b7c359df286f9f3a670f9ebb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjM2I1ZGFiZDk5YTk1MDY1YjA4YTRmZjFlM2Q0Mzg2MWE4NDdmZGU3ZTkxZTdiOTE2MDg4YjE3NDZjYTEwNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNDc5NDAwNzQ1ZGY3Yzc4NGM4YmM3Y2NiMjEzNTJhMjJhOWM0OWUzNTE4MDBjYmIzNmIxYmIyNDAyMGZiNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4066558679244e7f9ec0ab9f45a8576b",
+      "statement": "The backend image is based on oven/bun:1.4.4 pinned by digest, copies shared/ to /app/shared, and copies only CloudRunBackend/package.json, bun.lock and src into /app/CloudRunBackend, so the ../../../shared/prompts imports from the backend routes resolve to /app/shared inside the container.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/input-limits.ts#L24-L24",
+          "version": "repo-lines-v1:sha256:b38d7c195250d29c67bbbc73eb9f7d5895f09bdb6e8cb2fd61c0c4585579c1bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM4ZDdjMTk1MjUwZDI5YzY3YmJiYzczZWI5ZjdkNTg5NWYwOWJkYjZlOGNiMmZkNjFjMGM0NTg1NTc5YzFiZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjM4ZDdjMTk1MjUwZDI5YzY3YmJiYzczZWI5ZjdkNTg5NWYwOWJkYjZlOGNiMmZkNjFjMGM0NTg1NTc5YzFiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMmFmYWQxNDc3ZGJmOTA2NTU2OWJhNGZiMjM3ZDllMWNhZTFlMjQ1OWI4NmM1ZWQ4YjQxYzkwM2M4OWVhNmJlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTNmMmU0NDk3OTZjNDAwNDk1M2IwZWYzY2NhYzJlNTQzOGFmMjE0ZDEwYTExNjA2NjliZjA0YzhhMTkxM2Y3YSJ9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/routes/analyze.ts#L7-L7",
+          "version": "repo-lines-v1:sha256:0eeba528bd8292a250bedf6977762f24988a10524407b4bb8324e7d79b5afb50:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVlYmE1MjhiZDgyOTJhMjUwYmVkZjY5Nzc3NjJmMjQ5ODhhMTA1MjQ0MDdiNGJiODMyNGU3ZDc5YjVhZmI1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGVlYmE1MjhiZDgyOTJhMjUwYmVkZjY5Nzc3NjJmMjQ5ODhhMTA1MjQ0MDdiNGJiODMyNGU3ZDc5YjVhZmI1MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzYwZDhmNjY1ZDRjMjgwZjA3MWQwYjZjMzFhODY0MjEwNDc5ZWYyMjdmNzBlOWFiMjViM2UxM2EzMzMwMDZjOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjA2ODBjOWU0ZmE4NDVhZmFhZWRhM2RmMzAzYjIwYmVhZjBjZjc1YzUyMGVhZjZlOWIwYmE1MWVkNGVlZGVjNCJ9"
+        },
+        {
+          "resource": "repo://Dockerfile#L6-L20",
+          "version": "repo-lines-v1:sha256:ef0f1ea823244488f0e1d7fd4403d402f896c2331ab3243a23e5ead5a5faeb4e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiNGY2ZTVlZGFmYjNmY2JkMmM2MjUwODgzZDk0ZDc2YzY0MDcxYzIxODMyZDBhNGUxNjg3NDAzOGVjYzdmNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjllNTkzZTExZDA0YThlOTVhNWU2NTA2YzEzMzk0NzFkZmI1YmQ1OWM5ZWJiMmRmNzIwYjQ2YzA4MzM1MzA5NTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFkZDU3MjE1YmNjNjY1NmU1YzZmNmZkYTE4M2ZhZGY3Y2MyNzAzZmNlOGExNzA3NWM4ODRjNWE2N2U4ZDRkY2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAzYzc2YzdlODllNGQ1MDc5YzhmMjVjMzAwMzg5Mjk1OTk2NmE5ODQ4MjRmMmE1YzAwYjFiZTk1ZDc4YjE0MDMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_bb58380be9cd4c0f957cc9a61b66a42f",
+      "statement": "The container installs production dependencies with bun install --frozen-lockfile --production and starts the service with bun run src/index.ts on port 8080 (PORT=8080), matching the backend start script.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/package.json#L1-L9",
+          "version": "repo-lines-v1:sha256:9f53851e99d8dbf0e69e084f762e72ddf9220485f1ac2e8e751142476643be41:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTNmOTIxNzgyNWRmYjdlNGMxMjM4OTBmNjUxMjYzZjNjNmY2MjdlN2Q2OWJjZGM5NDg3MzkzNGM4ODQzZTExMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjJhODBiN2I3YWYyZjFhMDA1NjU2ODZmZDRkMWY5NDFkM2ZlNTk4ODdlMDNiMjRkZjhhNjA5YWMwM2FiMzZlYyJ9"
+        },
+        {
+          "resource": "repo://Dockerfile#L12-L25",
+          "version": "repo-lines-v1:sha256:fffa42b0b79c6909aaff923fdf34f11369f0b413f8ec7aaef72d6da93d9a62ec:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVmMjJjYWFlMmM5Mzc4MzM1ZGMxZWJjMzljNGQzOTlmYzc4ZjJhYTljNWU0NTQ1OWNkNDFhZDk5YWFjY2FiMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3MzVkNTU3MmMxNWNiM2FjOTExOWRkMzliMTIwZDJkYTMyNTg3YmEzMGY1NWU4MmE4NmY1OTM0MWU2NTY4ZmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0ZDU2NmI3ZmUxZTg3ZmJkMzE2ZDgzYjliZGJkNzFmMjcyMTI1NTY5ZjMxOTM3OTRhNWVmMmFkYTc1MWMwOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b218033bfadf45b099f2b0761c65026c",
+      "statement": "The Dockerfile requires CloudRunBackend/bun.lock for its COPY and frozen install, but no bun.lock exists in the repository snapshot reviewed, so a container build can only succeed once that lockfile is committed.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/package.json#L1-L19",
+          "version": "repo-lines-v1:sha256:54f3615bc89423d0fa936e6d96843d5157cd905451de1b397e02dec202b20218:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE2ZmIwOGZkYTFhY2I5NTdiNjExNmJkMzc4MTFhMWZlNDFhMDE2MTFjMDYzMWVkYmY3ODZkNjg4OWEyN2E1NWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://Dockerfile#L15-L16",
+          "version": "repo-lines-v1:sha256:f162d5c765a66bf65f8b286c012ec6bdba404ec56702c48e3efb9db842c281ca:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDBjNWFjYjkxOGJhYWYzNGU2ZDAwY2ZmNDRlZGVkZGQ3Mjk1ODQ2MDdmOWE2MmZhZTAyMjI5Y2QxZTIxYjdjOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDk4OTUwZDNjZTEyMmRjYjE4MDIxYzhlMDFhNTBmYTdlZGY3MjFmOTZmN2MzNjBiN2E2MTI5YjNlN2E1ZjQ4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWVlNjMxODkzZjgwMWQwM2JlNTA3N2IyNTUzMjgzMzgwMTJhOWM3YTY4NGMxMDViYjMxODViZjM3Yzk4MmM3NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMmNlZDU5MTBhZWNmMDE4MGE4NmZjYTFiNDA4ZjMzYmYxMmU4MTdiNjEyMjQxZTdiN2ZlM2RmZjM3N2NhZmUyNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c96ec0c547ea48e6a1e2a950de682812",
+      "statement": "cloudbuild.yaml runs a single Docker build from the repository root and pushes lessonlens-api tagged v1.4.7 and latest to the us-west1 Artifact Registry repository cloud-run-source-deploy; the version tag is hard-coded and must be bumped by hand, and cloudbuild.yaml does not deploy the service.",
+      "evidence": [
+        {
+          "resource": "repo://cloudbuild.yaml#L1-L14",
+          "version": "repo-lines-v1:sha256:315fa945a248b5f03507453c735ef732d79e8d0b7c359df286f9f3a670f9ebb8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNjM2I1ZGFiZDk5YTk1MDY1YjA4YTRmZjFlM2Q0Mzg2MWE4NDdmZGU3ZTkxZTdiOTE2MDg4YjE3NDZjYTEwNGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiNDc5NDAwNzQ1ZGY3Yzc4NGM4YmM3Y2NiMjEzNTJhMjJhOWM0OWUzNTE4MDBjYmIzNmIxYmIyNDAyMGZiNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_925d39408b354d588a7698ff5c0ada0c",
+      "statement": "The Cloud Run backend image tag (v1.4.7 in cloudbuild.yaml) and the Server version shown in the public history data (currentVersions in docs/history/history.js) are maintained separately by hand and must be kept in agreement on a backend version bump.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L40-L48",
+          "version": "repo-lines-v1:sha256:f875b438821b986ed410f65471f0286350e9a2ba8d86b778df9ce08a9fe7d0d4:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmNiMzA1ZGNiMTRkY2I0MTUzZTFhM2YyNTk0NjVjZWFkYWRjOWIwNDRhNzkzZGE0MjdkMmM0M2QzYTA5ZDQ5MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTliNDhjMWM5M2FmNjMyZDBkNTRmMzc1ZjM0YmU2M2JmZTA4NGRhMjFkYmY5OGQ4OWYyYzUxNzRmNGY1NjZlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGIxYmVkMmMxZTE3NjVkNzgzZTEyY2EyMjBkM2JkZDU5Y2Q4N2U5NWNhZjg5ZDg5ZDljMjM5NWYwNWFjMGE1YiJ9"
+        },
+        {
+          "resource": "repo://cloudbuild.yaml#L4-L11",
+          "version": "repo-lines-v1:sha256:dece58648395ad783c262bcbbcaf71ab5e76cbec7d00c4b214736587a9c68f14:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjVlOWU3NGM1MzRhOTc0NDcwYzg5Y2IwMTZhY2IzMjcyNzc1MTE2NDdmMmRhMDRjMDJiNGVmYTA4NjIyZWYzMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWJlYzJhOThhMDI3NDE5ZjU1ODlmZTQyNzdmMjk1NDAzOTcyNGY0MGI4MjhlNjk1MTMyY2FhZjVlMDNiMWIxNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI3N2EzMTJiMjFhNDA3MWQ1MjYzMzE1OTNkODE1NzUxYmJlMGRhZTMyNDE3NDQ4ODMxZDNjMDU1N2JlZGVmOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDYzNGNiMTczMDYyNWQxZmY1OThkYzY5ZDFiNTVhMmQ1Nzg5NDhjYTlhYzk3NzQ1YmNiODFhMzEwMGViMTNjOSJ9"
+        },
+        {
+          "resource": "repo://docs/history/history.js#L1-L8",
+          "version": "repo-lines-v1:sha256:e2c03f7463f5f9b475f5eb8328a238d275c586ea0211a430a945d553161005b8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE1MDVlY2Y4ZGUxYzkzOGZiODJlZjE3YTI0YjkxZTJkYzA3Mzg5ODU4M2QyMjA5ZDEzZDMzZDU2N2JkYTk1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2QwZmYzNTQ0YjQxNTU5MTQ4MjBkYWRlNGQxNWY5OTY2YTcxOTE2YTg3Y2JhOWQ2YmIzMGVjMTgxZjJhNDkzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDlkZDc4YmNlOGM5Nzc2MmEwNGMyZDVmNzE1ZTk5YjI0YmM5M2ZhYjFiZjY0YTM0MzRhMmQyNmM4YmJiYjdiNyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_86bb900d74cb42e492b3c845b04084c9",
+      "statement": ".gcloudignore at the repository root limits the Cloud Build upload to backend and shared code by excluding LessonLens/, docs/, scripts/, .git/, .github/, *.md, images, and .env* files; no .gcloudignore exists inside CloudRunBackend/.",
+      "evidence": [
+        {
+          "resource": "repo://.gcloudignore#L1-L25",
+          "version": "repo-lines-v1:sha256:498b5892c0fc64cf890f9ad865d370629efc2bb2232844f6307ec8bdaeaf763b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBkYjMyYTA0MDkxZjY4ZmMzNTM5ZWI1MDk5ZGU3NWM3YmQ4NGM0NDMxZGIzMTUzMzRhZjYwNjI1Njk0ZTc5N2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJkOGVkNjAyMjY2YzFiOTgzNzNmZDc5MDhlZDY1OGUzYjdhY2Y1YjFkMWYwMjcxN2IwZmYyMDc3YzlkZDk1Y2YiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_74cbed8fbc304f34bacaf814e13f63f2",
+      "statement": "The backend health endpoint is GET /, which returns JSON with status healthy and a constant version string 1.0.0 from source; that version field does not identify the deployed image tag.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/package.json#L3-L3",
+          "version": "repo-lines-v1:sha256:0cb95ae8ba8ffe939c9b6a26db99ffaa758fb2829be51507b98bcce6e58bf95d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGNiOTVhZThiYThmZmU5MzljOWI2YTI2ZGI5OWZmYWE3NThmYjI4MjliZTUxNTA3Yjk4YmNjZTZlNThiZjk1ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGNiOTVhZThiYThmZmU5MzljOWI2YTI2ZGI5OWZmYWE3NThmYjI4MjliZTUxNTA3Yjk4YmNjZTZlNThiZjk1ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTZiYTU0YzcxOWQxNTJlOTY3ZmJjYmYxNDA1NjU1NDMzNjhlZTg2YzFmM2UzZDI0OTA1MmYxMmIzZDZjM2ZhYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjFlZTZkMjY2YjQ4ZjNhN2Y0NjM1OTYwMDRiODgwMDA4YzdhZGE5MGYwMjk1OTE3MjI1NjAwMjQ1YTBlN2M1ZCJ9"
+        },
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts#L139-L147",
+          "version": "repo-lines-v1:sha256:a88d22cbff2e9d2b5dbee568e7ba7ab1ef9efdae95d1f9b9e05aa26604589de8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJjMGNlYjc4NTBkY2Y1NWExMzJlNjQ0MWEzNWM1YWJlNjU5MjU3MzU1MmMyYTlhNjFmYjZjYTA3NTMyNTk2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTY3ZWVhNzViMGY0YmI5MDUzOTk0ZjZhMWI4Y2I4MmRjMWEzNGU2NTgyZDFiYjNhOTg0NmM3OWU2MjNiYzVjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmE5Nzg3M2E0NDU3NDg1OTA2YzkzMjBhMjU4NzlhMjJjMWRkMzk1OGJjYjI3Mzg2YzU2YWVjZmVmZGVjN2FkNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_b2be523c825d4aa59beb72f91848828c",
+      "statement": "scripts/setup.sh deploys the backend with gcloud run deploy from the repository root using the runtime service account, the jwt-secret and google-client-id secrets from Secret Manager, allow-unauthenticated access, and environment variables for domain, Vertex location, video bucket, and rate limits.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/setup.sh",
+          "version": "repo-file-v1:sha256:787427eafb2e09d0a92a890feab6b999ab05788b5c0bc10315e821ef71a813e2"
+        }
+      ]
+    },
+    {
+      "id": "claim_3405e8a14c664ae3bc1992a2b8bf8ae8",
+      "statement": "setup.sh creates the runtime service account lessonlens-runtime with roles/aiplatform.user and creates a video bucket named <project>-video-tmp with uniform access, public access prevention, no soft delete, a 1-day delete lifecycle rule, and objectAdmin granted only to the runtime service account.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/setup.sh",
+          "version": "repo-file-v1:sha256:787427eafb2e09d0a92a890feab6b999ab05788b5c0bc10315e821ef71a813e2"
+        }
+      ]
+    },
+    {
+      "id": "claim_d19bb0bdac5749d58575b5aa29a4a451",
+      "statement": "setup.sh reuses an existing video bucket only if the bucket's project number matches the target project and stops otherwise, so lesson videos are never staged in another project's bucket.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/setup.sh",
+          "version": "repo-file-v1:sha256:787427eafb2e09d0a92a890feab6b999ab05788b5c0bc10315e821ef71a813e2"
+        }
+      ]
+    },
+    {
+      "id": "claim_5292ad57eb4b434bbdf69139ea8af23b",
+      "statement": "setup.sh prompts for the Vertex AI location with default us and passes that value to the deployed service, whereas the backend falls back to global when VERTEX_LOCATION is unset, so a script-deployed district keeps Gemini processing in the United States unless the operator changes the prompt.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts#L30-L50",
+          "version": "repo-lines-v1:sha256:507459b7b7ccd276df7b0ae34345cb456fadff7b20427a509efbdc76aceea936:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNjNhMGJjZDlmMTEyNjA2YzVlZDhlZDMyNzlkZTYxMDg4ZjY0NTBjMGI4YWY1MWVlOTgxMTc1ODMxMmIxZDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc3NmM2OWNlNjA2YzJiZDYwZGI5YmUzYTNhZDNkZWJmNjVhNTg3ZDg1NmRiZmQwMDhjNzQ3ZTdjOTE4ODU3MmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJmYmEzMmIxMDVmNWE5MjYzMWE2N2U1MzFhYzEzMDExM2JiMWE4YmJhNmZkMWZiODViMTM3OTM3YTlmYTU4MWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRlMTgzMTcwNzg2ZWI0NTdlNjAzYzNkZWQ2YmU5N2NhMDY5Y2Q0MjE5ZjRhMGZkMTE5NTA3ZmRlNTdiMTI2NTYifQ"
+        },
+        {
+          "resource": "repo://scripts/setup.sh",
+          "version": "repo-file-v1:sha256:787427eafb2e09d0a92a890feab6b999ab05788b5c0bc10315e821ef71a813e2"
+        }
+      ]
+    },
+    {
+      "id": "claim_b3de6e3da9a449eaa6be94227533ca0c",
+      "statement": "setup.sh Step 10 creates monitoring automatically whenever a Cloud Run URL is found (an email channel, the lessonlens-api-errors log metric, an error alert policy, an uptime check, and a downtime alert policy); the uptime check probes path / every 300 seconds, although its summary text says /health, and the backend has no /health route.",
+      "evidence": [
+        {
+          "resource": "repo://CloudRunBackend/src/index.ts#L139-L147",
+          "version": "repo-lines-v1:sha256:a88d22cbff2e9d2b5dbee568e7ba7ab1ef9efdae95d1f9b9e05aa26604589de8:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTJjMGNlYjc4NTBkY2Y1NWExMzJlNjQ0MWEzNWM1YWJlNjU5MjU3MzU1MmMyYTlhNjFmYjZjYTA3NTMyNTk2NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjZmNWI0MGIxNTg0NTdkMTc4NjRmMjE3OTA3ODZkZDVhMmVjZGI2NGI2NmE2NTFmNzg4ZDRlMjVjZDMzMDNkMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTY3ZWVhNzViMGY0YmI5MDUzOTk0ZjZhMWI4Y2I4MmRjMWEzNGU2NTgyZDFiYjNhOTg0NmM3OWU2MjNiYzVjMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmE5Nzg3M2E0NDU3NDg1OTA2YzkzMjBhMjU4NzlhMjJjMWRkMzk1OGJjYjI3Mzg2YzU2YWVjZmVmZGVjN2FkNiJ9"
+        },
+        {
+          "resource": "repo://scripts/setup.sh",
+          "version": "repo-file-v1:sha256:787427eafb2e09d0a92a890feab6b999ab05788b5c0bc10315e821ef71a813e2"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd0d30ffe772460b88da3158882a34b7",
+      "statement": "scripts/configure-app.sh writes the git-ignored LessonLens/Config/Local.xcconfig with the district bundle ID, team, backend host (scheme stripped), OAuth client ID prefix and allowed domain, supports --dry-run, and its optional branding step rewrites the district name string in the tracked LoginView.swift in place.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L41-L41",
+          "version": "repo-lines-v1:sha256:557e738213ffd80d3f1410c01695f74f1dba4a9bd9c0e2949f08d36eec09fc57:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU3ZTczODIxM2ZmZDgwZDNmMTQxMGMwMTY5NWY3NGYxZGJhNGE5YmQ5YzBlMjk0OWYwOGQzNmVlYzA5ZmM1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU3ZTczODIxM2ZmZDgwZDNmMTQxMGMwMTY5NWY3NGYxZGJhNGE5YmQ5YzBlMjk0OWYwOGQzNmVlYzA5ZmM1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRiNWE4NTI3NjgyYzdlOTNhNTQ3MGJmNjc4ODFkMmVlYzc1N2YwZjU1Njk2OGFiMzFkZDA1MzhmOTViNjA3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmI2Njc5YWZmMmIwNzFkYmEwZTUzZjJjMTBhYWE0Yzk3M2UwODgzY2Q1MmNkNjc1Mjg4NjRhOWMzNDRiNThlOCJ9"
+        },
+        {
+          "resource": "repo://scripts/configure-app.sh",
+          "version": "repo-file-v1:sha256:12f0329e0b5a6a01201c8ddd57622ceb243bf83d6d17f007643d11f55b9df432"
+        }
+      ]
+    },
+    {
+      "id": "claim_d2a4d60c1b3347b5af6d19e23ed40139",
+      "statement": "scripts/check-app-config.sh fails when the built app's LLBackendHost, LLGoogleClientIDPrefix or LLAllowedDomain value is empty or when CFBundleIdentifier is still com.example.lessonlens, but exits 0 with a skip message when the LLBackendHost key is absent entirely.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/check-app-config.sh",
+          "version": "repo-file-v1:sha256:4f1c3995318824e337b276614eb8b610dc011094c89bdc6aa88a42ac9a57b786"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2a3778d6fc444f3997ae6b470c65b12",
+      "statement": "RELEASING.md fixes the release identifiers: the pkg identifier net.psd401.lessonlens must be kept, and the tag is v<MARKETING_VERSION> with digits and dots only, with one .pkg asset per release and no drafts or prereleases.",
+      "evidence": [
+        {
+          "resource": "repo://RELEASING.md#L1-L14",
+          "version": "repo-lines-v1:sha256:65db792533234a48244915ce3128885240ccf1b5dd1369299e7ee8f9a8a06150:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5NGYxM2ZhZDFjYTE4MWM3OGEyOWExOGQ1MDhmNjY3NTM3OTQwYmViYTM0NGQ5ZTgwYjM5NTVlY2VlYzI0ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNDEyNDM4NDk5YzJhNGExN2M4MDRmYWQ1MzM1MGRhMDdjNWZlNWZjNDMxNDcwODZiZmVjODA1YWM2NzVmNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzODUxYjJkMmNkZjUwZmRjYzc1ZGU3ZDVjMzJlZGY4YTEyYmIwMTMyYzY1MDIxYWEyMGZiNGYxODEyZDFkMmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8fccb1e5c2cb4eb187a32a857feb13cd",
+      "statement": "A macOS release is built from origin/main after a merged PR bumps MARKETING_VERSION for the LessonLens app target; the app target is at 1.3.1 for both Debug and Release in project.pbxproj.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L862-L862",
+          "version": "repo-lines-v1:sha256:e1395dcab90c4e2ab9b72b95f20a8f07c5bf285b4da3f627183bdfc24e97d100:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTEzOTVkY2FiOTBjNGUyYWI5YjcyYjk1ZjIwYThmMDdjNWJmMjg1YjRkYTNmNjI3MTgzYmRmYzI0ZTk3ZDEwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTEzOTVkY2FiOTBjNGUyYWI5YjcyYjk1ZjIwYThmMDdjNWJmMjg1YjRkYTNmNjI3MTgzYmRmYzI0ZTk3ZDEwMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTM5MWRhNWY4YzY4ZDYwZjE4YmZhZGY0ZDA5NWM2ZTJlMjE3NGRiOGRlZDExOGI5MGI1NDExZTQyMTZlNzE1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDViN2E2MzU0NzY2OWMxNjg0ZDAyMDVkOTFmODMyMmI1YjU1NzliMzIyYjZkZTM4OGJjNDEyODg0YTZkN2QyNCJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L893-L893",
+          "version": "repo-lines-v1:sha256:e1395dcab90c4e2ab9b72b95f20a8f07c5bf285b4da3f627183bdfc24e97d100:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTEzOTVkY2FiOTBjNGUyYWI5YjcyYjk1ZjIwYThmMDdjNWJmMjg1YjRkYTNmNjI3MTgzYmRmYzI0ZTk3ZDEwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTEzOTVkY2FiOTBjNGUyYWI5YjcyYjk1ZjIwYThmMDdjNWJmMjg1YjRkYTNmNjI3MTgzYmRmYzI0ZTk3ZDEwMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTM5MWRhNWY4YzY4ZDYwZjE4YmZhZGY0ZDA5NWM2ZTJlMjE3NGRiOGRlZDExOGI5MGI1NDExZTQyMTZlNzE1ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDViN2E2MzU0NzY2OWMxNjg0ZDAyMDVkOTFmODMyMmI1YjU1NzliMzIyYjZkZTM4OGJjNDEyODg0YTZkN2QyNCJ9"
+        },
+        {
+          "resource": "repo://RELEASING.md#L16-L24",
+          "version": "repo-lines-v1:sha256:e6502d9752ae3dac069a672d3b67d95d25c60bc587167e990aec860f76d68a93:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjc0YjhhZjljYTIzNDgzYjNkYTU2ZDg4OGM4MTdjODg1MzNhMzg2ZmMwM2EwYzFiM2U1NTIzODYwNmE3MjdhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FjMDU1NWI2MTBmY2Y0ZmNlZjI0MzRhNWIwYTNiOTI3YmJmMDRhMmNkOTE1NDlhZGY4YWM0NDBlNzExZGM5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQ1MGRhZTQ5YjJlNDg5ZDNhZmZiZjU1ODdhZDQ5MDU0MWRiYTM2ODlhYTg2MTExOTM5ZmE1MzI4NzQ0OTlmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzM2ZTg5ZGUwMTYwNTg0YzA1N2I4NzI2ZjVmMjBkODNhOWNhOGZmZDM1NWIxYzQ1ZjExODFkZjdjNzc5MjYwMSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ac50df95f5474e579959a4f08d654526",
+      "statement": "The psd-sign release path archives with xcodebuild directly and does not call the repository scripts, so scripts/check-app-config.sh must be run manually on the archived app before signing; the repository's sign-and-package.sh and package.sh run that check automatically.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L20-L20",
+          "version": "repo-lines-v1:sha256:01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmY3MTg2NzcyZDg3NTAzYmM5YTZiNjhmNGYxMDdkODgxMWMyZjQ1YTExOWI1ODNjNTM2ZGY5ZTYyYzk4NDNhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZmYzM0MjNhZTIyMDM0NjIxOWQ5ZTM4OWYwNmJjYjQwMTMyNmY3ZGJiNzM3YzU5NDVmOTYwN2VmY2NiY2ZlOSJ9"
+        },
+        {
+          "resource": "repo://RELEASING.md#L16-L24",
+          "version": "repo-lines-v1:sha256:e6502d9752ae3dac069a672d3b67d95d25c60bc587167e990aec860f76d68a93:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjc0YjhhZjljYTIzNDgzYjNkYTU2ZDg4OGM4MTdjODg1MzNhMzg2ZmMwM2EwYzFiM2U1NTIzODYwNmE3MjdhNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2FjMDU1NWI2MTBmY2Y0ZmNlZjI0MzRhNWIwYTNiOTI3YmJmMDRhMmNkOTE1NDlhZGY4YWM0NDBlNzExZGM5OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDQ1MGRhZTQ5YjJlNDg5ZDNhZmZiZjU1ODdhZDQ5MDU0MWRiYTM2ODlhYTg2MTExOTM5ZmE1MzI4NzQ0OTlmYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzM2ZTg5ZGUwMTYwNTg0YzA1N2I4NzI2ZjVmMjBkODNhOWNhOGZmZDM1NWIxYzQ1ZjExODFkZjdjNzc5MjYwMSJ9"
+        },
+        {
+          "resource": "repo://scripts/package.sh",
+          "version": "repo-file-v1:sha256:71381f12a7d0ecf87037d762d9c1c99d6672d0b23e9fc7cefdcef06b85a99642"
+        },
+        {
+          "resource": "repo://scripts/sign-and-package.sh",
+          "version": "repo-file-v1:sha256:4f02f71b49869c5394d73917d4f39a1f20a72aab74fdcdff0b25b7b415394986"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb0e03098fc447fbad4463e52d6fc89e",
+      "statement": "scripts/package.sh hard-codes the package version to 1.0 and defaults PKG_BUNDLE_ID to the placeholder net.example.lessonlens, so the generic packaging path must set the release identifier explicitly.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/package.sh",
+          "version": "repo-file-v1:sha256:71381f12a7d0ecf87037d762d9c1c99d6672d0b23e9fc7cefdcef06b85a99642"
+        }
+      ]
+    },
+    {
+      "id": "claim_a906e43f28184cd19037dd2ab698b457",
+      "statement": "scripts/sign-and-package.sh signs with codesign --deep --force --options runtime and passes no --entitlements argument, then notarizes and staples the app, builds and signs the pkg, notarizes and staples the pkg, and verifies it; it defaults the bundle identifier to net.psd401.lessonlens.",
+      "evidence": [
+        {
+          "resource": "repo://scripts/sign-and-package.sh",
+          "version": "repo-file-v1:sha256:4f02f71b49869c5394d73917d4f39a1f20a72aab74fdcdff0b25b7b415394986"
+        }
+      ]
+    },
+    {
+      "id": "claim_99673bec324d4eaead80c123b4aff21f",
+      "statement": "The Release configuration signs with LessonLens-Release.entitlements and hardened runtime enabled, whose only key is com.apple.security.device.audio-input, and the expected-entitlements file lists that same single key for psd-sign to check.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L875-L875",
+          "version": "repo-lines-v1:sha256:c8077c0bf83ceee8c89f92c11d862a108be20ab1d63c53157e63113dd26567ac:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzgwNzdjMGJmODNjZWVlOGM4OWY5MmMxMWQ4NjJhMTA4YmUyMGFiMWQ2M2M1MzE1N2U2MzExM2RkMjY1NjdhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzgwNzdjMGJmODNjZWVlOGM4OWY5MmMxMWQ4NjJhMTA4YmUyMGFiMWQ2M2M1MzE1N2U2MzExM2RkMjY1NjdhYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODE3Mjk3ODQxMjc4M2I4MjY3MzA2NThlYzk4YTlmN2YyMmZlNmY0MjRiMWE4ODA4MzNkMzUwZGQ5YzUwMjFiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWNjMjkxMzYxOThlZTBmMTljMjcxZWZkOWY1NzA5ZDQ0YTRmYWNlMTE4ZDE1NTQ1NDI5MTJiMGE1N2I1ZWI2ZCJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L883-L883",
+          "version": "repo-lines-v1:sha256:dae8860134033f37e246827fe8490ed7714514aaaec5ac3788ce47b45283cf19:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFlODg2MDEzNDAzM2YzN2UyNDY4MjdmZTg0OTBlZDc3MTQ1MTRhYWFlYzVhYzM3ODhjZTQ3YjQ1MjgzY2YxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFlODg2MDEzNDAzM2YzN2UyNDY4MjdmZTg0OTBlZDc3MTQ1MTRhYWFlYzVhYzM3ODhjZTQ3YjQ1MjgzY2YxOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWNkOWVjNmJmNTIwN2NkMGVmOGQ5MjIyYmE1NTFjN2Y4NTgwZmJkZDUxMTA4NGYzZDJhOGY1ZWNmN2ZmNzRiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTgwMGRlMWVhNDQ0NTRjOTA2ZDUzNGI3MzU2OGM5MGExZGU4NWRmOTczODYzODBjZTk3MzJmNzcxMjczZWMzMCJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Resources/LessonLens-Release.entitlements",
+          "version": "repo-file-v1:sha256:ef96a3f09d6e573b31cb45570907b6a877734ed7955bfbd5c9c162e0654e1564"
+        },
+        {
+          "resource": "repo://LessonLens/expected-entitlements.txt",
+          "version": "repo-file-v1:sha256:6e89baa09611948e4e0f41939a3a90632b84d16eb49c450f63bad504d6efdc03"
+        }
+      ]
+    },
+    {
+      "id": "claim_d3eb5689ca4843e5a55ebd6ddfaa1c3c",
+      "statement": "The Debug configuration uses LessonLens.entitlements, which enables com.apple.security.app-sandbox, with hardened runtime disabled; Release is deliberately unsandboxed so teachers' existing data under ~/Library/Application Support stays visible, and adopting the sandbox requires a tested container-migration plan.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L844-L844",
+          "version": "repo-lines-v1:sha256:8420c1088a7de7a5784a97c022c9c33d6ea8730b546e839b176bb8ffa77e50f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODQyMGMxMDg4YTdkZTdhNTc4NGE5N2MwMjJjOWMzM2Q2ZWE4NzMwYjU0NmU4MzliMTc2YmI4ZmZhNzdlNTBmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODQyMGMxMDg4YTdkZTdhNTc4NGE5N2MwMjJjOWMzM2Q2ZWE4NzMwYjU0NmU4MzliMTc2YmI4ZmZhNzdlNTBmNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODE3Mjk3ODQxMjc4M2I4MjY3MzA2NThlYzk4YTlmN2YyMmZlNmY0MjRiMWE4ODA4MzNkMzUwZGQ5YzUwMjFiOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWNjMjkxMzYxOThlZTBmMTljMjcxZWZkOWY1NzA5ZDQ0YTRmYWNlMTE4ZDE1NTQ1NDI5MTJiMGE1N2I1ZWI2ZCJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens.xcodeproj/project.pbxproj#L852-L852",
+          "version": "repo-lines-v1:sha256:fe57bddb7fa196059cd7efffb3b21f55aebbf996624de35fce6882634fdf3871:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU1N2JkZGI3ZmExOTYwNTljZDdlZmZmYjNiMjFmNTVhZWJiZjk5NjYyNGRlMzVmY2U2ODgyNjM0ZmRmMzg3MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmU1N2JkZGI3ZmExOTYwNTljZDdlZmZmYjNiMjFmNTVhZWJiZjk5NjYyNGRlMzVmY2U2ODgyNjM0ZmRmMzg3MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWNkOWVjNmJmNTIwN2NkMGVmOGQ5MjIyYmE1NTFjN2Y4NTgwZmJkZDUxMTA4NGYzZDJhOGY1ZWNmN2ZmNzRiZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTgwMGRlMWVhNDQ0NTRjOTA2ZDUzNGI3MzU2OGM5MGExZGU4NWRmOTczODYzODBjZTk3MzJmNzcxMjczZWMzMCJ9"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Resources/LessonLens-Release.entitlements",
+          "version": "repo-file-v1:sha256:ef96a3f09d6e573b31cb45570907b6a877734ed7955bfbd5c9c162e0654e1564"
+        },
+        {
+          "resource": "repo://LessonLens/LessonLens/Resources/LessonLens.entitlements",
+          "version": "repo-file-v1:sha256:a17207022cc3c61b4115c15315585fabc614434a63a5732572baea5c194fa6a1"
+        },
+        {
+          "resource": "repo://RELEASING.md#L26-L44",
+          "version": "repo-lines-v1:sha256:26d9079c85fa9668d60ae07f25832f2b834413193c4988f4aaa167eb0289aac1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFlYmEzMTgzYjFhMDE5ZmY5MzZkZDc4NTEyZGFlMjVkYTA4Yzg4NWI0M2E3NDBkNjM1ZmNlMmIyOGM0N2Q3YTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk2ODdmMWI5ODNjOTk4OGI5ODY3ZjExNmFmMDg5ZTgyMzMzMzgyNGEzNTNmNTlmMGQ0ZDY4NTQyOTkyOTRjMWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2NWE5MThlYWI5YjFlMDljZjQ1MDFmZDQ3Y2I1ODJhZTE4NjhhZTM5NTEzYTA1MTJhMWIzZTdhZmZjYjBjNzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY0M2IxZTAwZDhjYjU4NjAxZDViYTJkZjMxMGJlYjFhMDQ2MjAwZWQyMjMwMDQzZTU4MmNiMTVmMWUwOTE1NTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0bb3d77a75324e6f8ebd519948af84b9",
+      "statement": "The public help and history pages are static HTML that load the data files docs/help/help-steps.js and docs/history/history.js; routine content edits belong in those .js files, and the AGENTS.md checklist requires updating appVersion and updated for help and currentVersions and updated for history at each release or user-visible UI change.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L40-L50",
+          "version": "repo-lines-v1:sha256:5ef102ecbd5d89ac13550a672aeb9e41521cee3ad544f768fa10b2ea29a1b722:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhZmY4MDhlYmQ5YTBhZGYxN2Y3M2IxMzM1ODk4MzZiOTE1Y2FlM2I5ZWM4OTIwMTNhYzI3Mzc0NDlmMzA3MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU5YjQ4YzFjOTNhZjYzMmQwZDU0ZjM3NWYzNGJlNjNiZmUwODRkYTIxZGJmOThkODlmMmM1MTc0ZjRmNTY2ZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwODlkZjkzZjhiYTU3YTRkZGJmZDhmMDEzOTYyYzM5NzhjZTRkYjY4MTk5YzRkYTY2NjY0OWIwOTk2Y2VkYTkifQ"
+        },
+        {
+          "resource": "repo://docs/help/help-steps.js#L1-L7",
+          "version": "repo-lines-v1:sha256:7c005a30213b1f40d3d906b327cd8341a8ed925d7c0e289a261387f6a89d0cd5:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODE1ODM0MDQ3MWNjMDRmZjc3NGE1MGZjYjljODZlODg0NDQ1MzgxN2YzMzI0ZDBjYTQzMjhkYWExMjM2N2MzYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWM1NDEyMmE4ZDRhMGQ1YjZmYmM3MTZlYmEwMDI2Y2Y5ZGRkZjJkZmMxZjAxNjljMjc0NTZkZTZjNWE1NTRhMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTk1N2FhOGYyMGQ2NTU1YzkyOTE5NzY0N2IzNzRlZWEyNTQ3NDY5MGRmZmUyOThlNzZmYjdhZWVhMTZkYjc4MCJ9"
+        },
+        {
+          "resource": "repo://docs/help/index.html#L210-L210",
+          "version": "repo-lines-v1:sha256:3c878984af0cb752592ef6b976bbec93f3e278c0074d61fb8de70c6ab3141184:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M4Nzg5ODRhZjBjYjc1MjU5MmVmNmI5NzZiYmVjOTNmM2UyNzhjMDA3NGQ2MWZiOGRlNzBjNmFiMzE0MTE4NCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2M4Nzg5ODRhZjBjYjc1MjU5MmVmNmI5NzZiYmVjOTNmM2UyNzhjMDA3NGQ2MWZiOGRlNzBjNmFiMzE0MTE4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDU2YmY1ZGVlZDU1YjM1YTg4ZDgyOWU1ZDIxNzBiMzYwNDc2ZjljY2IwNDA0NWMxYjFkM2ZjYTI4MDU4YjYwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhhOTI4NzlhYWJlOWIxNmZiYmIxN2EyMGUyOGFlZTYzNDE3OGJmZjFlMzEzMDhjNTVkZjQ1MzZhMjVjZWNiMSJ9"
+        },
+        {
+          "resource": "repo://docs/history/history.js#L1-L8",
+          "version": "repo-lines-v1:sha256:e2c03f7463f5f9b475f5eb8328a238d275c586ea0211a430a945d553161005b8:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmE1MDVlY2Y4ZGUxYzkzOGZiODJlZjE3YTI0YjkxZTJkYzA3Mzg5ODU4M2QyMjA5ZDEzZDMzZDU2N2JkYTk1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2QwZmYzNTQ0YjQxNTU5MTQ4MjBkYWRlNGQxNWY5OTY2YTcxOTE2YTg3Y2JhOWQ2YmIzMGVjMTgxZjJhNDkzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDlkZDc4YmNlOGM5Nzc2MmEwNGMyZDVmNzE1ZTk5YjI0YmM5M2ZhYjFiZjY0YTM0MzRhMmQyNmM4YmJiYjdiNyJ9"
+        },
+        {
+          "resource": "repo://docs/history/index.html#L176-L176",
+          "version": "repo-lines-v1:sha256:9ef8f427d5a2687e16b018d2e46b5592e64df99c65a398d5627ff172d426033e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVmOGY0MjdkNWEyNjg3ZTE2YjAxOGQyZTQ2YjU1OTJlNjRkZjk5YzY1YTM5OGQ1NjI3ZmYxNzJkNDI2MDMzZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWVmOGY0MjdkNWEyNjg3ZTE2YjAxOGQyZTQ2YjU1OTJlNjRkZjk5YzY1YTM5OGQ1NjI3ZmYxNzJkNDI2MDMzZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDU2YmY1ZGVlZDU1YjM1YTg4ZDgyOWU1ZDIxNzBiMzYwNDc2ZjljY2IwNDA0NWMxYjFkM2ZjYTI4MDU4YjYwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmJiNGVkODE1NzQ1ZDRhYzdhMjY4NDMxNDFmYTE4NjdlN2ZhNTBlMjAwYmU4MTkzZjlmMGQyYzU1ZjY4NTUwNCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_f9e456b029ae4192b19db19349160438",
+      "statement": "Help screenshots and the sample lessons behind them are fictional, and the sample-lessons README documents that the Kokoro text-to-speech script regenerates their audio; public docs must use sample data only and never reuse captures of real lessons.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L50-L52",
+          "version": "repo-lines-v1:sha256:86525f51489956b5b924f7af4f2ae6acd841b77df16dd8ed1ebee105a8cfcd19:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWFmZjgwOGViZDlhMGFkZjE3ZjczYjEzMzU4OTgzNmI5MTVjYWUzYjllYzg5MjAxM2FjMjczNzQ0OWYzMDcwOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDlmNzg3MTQ4OTNhYTc3OTQyY2VhMWM0YTJlMDIzMWRiYjdmYTJhNDFhNzBjODE0NjBhM2M2NzU2MmRhM2FhYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjZjYjMwYThmOTQ4MTMxNDkwODJmM2RjYjkxOWRiMTJmMjIwYjMxYTI5NWZiZWU5NTM1MWNmOGYxNGJhZGEyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://docs/help/sample-lessons/README.md#L1-L12",
+          "version": "repo-lines-v1:sha256:cbdd278388626531cb67d5479ba5f00bfe8e1db31023e1e84e901b70c929758f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExYzI0MTBjYTQzYzNhNjBmMTViYzYwYjA4MTMxZmNjN2ZkMjdjNjUzNjc3YjliOTdkY2ExYWY0YjViNTBkOTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYjVkOWUxMDljZTZhNGEyZjBmNGNhYzRlNDlkMmUxYzU3MTIyMTU1ZDJmYmMxNThmYTkzYTlkNzc3ZmI4YjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://docs/help/sample-lessons/generate_audio.py#L1-L33",
+          "version": "repo-lines-v1:sha256:490a6767a6c867b74ab2362d664ecc650e293fe91decd38f9d13b10dc4257951:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjczYWI5ZDE2ODNlZTM5NTQ1Y2IxMTU5ZmRkOTFiMWUzNTBkZThkZDY5ZjhmZDJkYWRiMjhjY2I0ZmY2ZjJlOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0ODAyNjk0N2U4MjEyYzFhMjUxZDBjYThmYzM3ODI0ZjUwZWNlNzJhZGQ1NzI4NGNhY2Q0ODQxOGY3ZDA1MTciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM3YTk3MzhiMDlkYTc2YjRmNDRkNDk2NWYwZjI5ZmEzZGM0MzJlZjg4Y2I3YTgwYWZhMDE2OGZiNTRjZGVlZDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ce3b658ad4484f7c9393f2298fc55bc5",
+      "statement": "docs/DEPLOYMENT.md describes the macOS app as using the Google Sign-In SDK with an iOS OAuth client, but the app's AuthService uses ASWebAuthenticationSession, so source wins over that guide on the sign-in mechanism.",
+      "evidence": [
+        {
+          "resource": "repo://LessonLens/LessonLens/Features/Authentication/AuthService.swift#L1-L20",
+          "version": "repo-lines-v1:sha256:0ef173cd4c00b6576d90df0e49c586efa8ca7e8d40a8002574944f4ac4194a84:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkYTliNzVmNjRiMTA2ZWI1NDRkZTIwMWY1OTkxMjJkNzVhYmM0ODNjNWIxNTZiYmE2YzA1YzBmOTU2ZGJjM2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI2MDFhMDUwNTBmZjIzMDA3YzVmMGNiZGE3YjczYmMxMzU5Njc4YjNkMzZjNTM1ZjdhODk0ODVjNWJkMWIxYzAifQ"
+        },
+        {
+          "resource": "repo://docs/DEPLOYMENT.md",
+          "version": "repo-file-v1:sha256:ba2b84dd9655e78b9143e761b9bee0bafd5cbdbdfae688ac8285c86aeb180253"
+        }
+      ]
+    },
+    {
+      "id": "claim_5f637794ff764891a33205d3bd7724e0",
+      "statement": "docs/DEPLOYMENT.md's manual packaging step (section 4.3) wraps the app in an unsigned pkgbuild --component call with no --identifier, so it must not be used for a release, which requires the signed net.psd401.lessonlens identifier path.",
+      "evidence": [
+        {
+          "resource": "repo://RELEASING.md#L1-L14",
+          "version": "repo-lines-v1:sha256:65db792533234a48244915ce3128885240ccf1b5dd1369299e7ee8f9a8a06150:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ5NGYxM2ZhZDFjYTE4MWM3OGEyOWExOGQ1MDhmNjY3NTM3OTQwYmViYTM0NGQ5ZTgwYjM5NTVlY2VlYzI0ZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlNDEyNDM4NDk5YzJhNGExN2M4MDRmYWQ1MzM1MGRhMDdjNWZlNWZjNDMxNDcwODZiZmVjODA1YWM2NzVmNmEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgzODUxYjJkMmNkZjUwZmRjYzc1ZGU3ZDVjMzJlZGY4YTEyYmIwMTMyYzY1MDIxYWEyMGZiNGYxODEyZDFkMmQifQ"
+        },
+        {
+          "resource": "repo://docs/DEPLOYMENT.md",
+          "version": "repo-file-v1:sha256:ba2b84dd9655e78b9143e761b9bee0bafd5cbdbdfae688ac8285c86aeb180253"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2a6e5df04624b3490b14e734ec816aa",
+      "statement": "The repository's pre-commit gitleaks hook is opt-in and skips with a notice when gitleaks is not installed, while .gitleaks.toml fails 7-digit numbers and digit-only @edtools.psd401.net addresses; synthetic ids and placeholders are allowlisted, so the org Security Scan remains the enforcement point.",
+      "evidence": [
+        {
+          "resource": "repo://.githooks/pre-commit#L7-L12",
+          "version": "repo-lines-v1:sha256:b7f78c308d0a5c1a0ee44ae191926df50d7afa9b801bbd86ec0e8aa446283c0b:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTE1ODA4NjI2OWY2ZjIzYmI2MzkwNTkyMTJlZjc3OTgzMDI4YzAwYWRlYmJiMTJjZjQ3ODE2ZTRhZjhjYTdjMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTc5MjRiMDFhZmVjMGQwODczODJkZjBmZDI2ZTJlMDE1YWFjYWUyMTA2Zjk1NGZiODM5MzUyNWQ5MTlmNWViMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjc0ZGMzOTY5OGU2NTA5Nzk3ZmJmY2M0OTk0ZTgwYjlkNjljYmYyMmYyNjdhYWMzMDA3ZWYyNTUyNTI4NmE3NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://.gitleaks.toml#L39-L47",
+          "version": "repo-lines-v1:sha256:c276e2ba6930ba27f4b1179f5acbd877f857c9a4545647365d60382875d26c0a:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTFhYmZmNmM2YWQxNDkwNTFlNGI2YjBkOGVmMGJiYmM3NThmMWE4NzE1YWZiYzRlOTliNzhlNDEzZjlmN2FmZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDhmNDZhYTU3YjVhYjRkNDIwNzM0YzFkODEwMzc5ZjkwZDg3YTRlM2ZkNjhkYzI5Yzc0ZTY5MDIwODIxNWE0OSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjQ3ZGU0YTQ4MmVhZjQ3MmMzNjQxOTYzM2ZjZGZkYWJhOGNlYzJmMmY1NWRlNDQ3ODFmYjg1MjkyYTU5ZmZlZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-12-14T08:10:37.721Z"
+  }
+}

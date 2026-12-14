@@ -34,7 +34,7 @@ openwiki:
     - xcodebuild -project LessonLens/LessonLens.xcodeproj -scheme LessonLens -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:09:23.742Z
+    at: 2026-12-14T08:10:37.721Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -80,7 +80,7 @@ sources:
     resource: repo://scripts/setup.sh
   - id: openwiki-source-f683739dc51217d126fec597
     resource: repo://scripts/vertex-usage-report/report.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:10:37.721Z" }
 ---
 
 # Build, test and CI commands
@@ -106,18 +106,10 @@ Test files in `CloudRunBackend/tests/` that exercise the server import `./test-e
 
 Route tests replace `globalThis.fetch` with a fake (metadata server, Cloud Storage, Vertex, or Gemini) and restore the real `fetch` afterwards. `video-routes.test.ts` mints session JWTs with `jose`, and its fake throws on unexpected URLs.
 
-Suites, and the behaviour each one owns:
+The per-file inventory of backend suites and what each one pins is in [Test suites](../testing/test-suites.md); it is not repeated here. Two suites affect how you run the tests:
 
-- `index.test.ts`: `HTTP surface`, `rate limiter`, and `startup validation`. The last one imports `src/index.ts` in a subprocess via `Bun.spawnSync` and expects a non-zero exit when `GOOGLE_CLIENT_ID` is empty.
-- `auth.test.ts`: `verifySession`, `POST /auth/refresh`, and `MAX_SESSION_DAYS startup validation` (see [Cloud Run API](../backend/cloud-run-api.md)).
-- `gemini-client.test.ts`: `vertex backend`, `config helpers` (Vertex endpoint URLs and metadata-server auth).
-- `gemini-logging.test.ts`: `unusable Gemini replies are logged without their content` (no reply content in `console.error`; see [Cloud Run API](../backend/cloud-run-api.md)).
-- `video-storage.test.ts`: `object names` and `Cloud Storage requests`.
-- `video-routes.test.ts`: `POST /upload/initiate/gcs` and `POST /analyze/video with gcsObject`.
-- `prompt-wording.test.ts`: `prompt wording stays coaching, not evaluation` and `rating scale describes the technique, not the teacher`. It imports the builders from `shared/prompts` directly (not through a route) and uses no fake fetch. Run it alone after editing prompt templates.
-- `model-json.test.ts`: `parseModelJson`, the parser for JSON returned by model calls.
-- `prompt-builder.test.ts`: `analysis prompt`, `chat prompt`. It pins escaping of user content inside data tags (see [shared prompts](../backend/shared-prompts.md)); it also imports the builders directly.
-- `input-limits.test.ts`: `/analyze field caps`, `/analyze/video field caps`, `/chat field caps`, `total body cap`. These send real requests through the server and assert 400/413 responses with zero Gemini calls; see [input size limits](../backend/input-limits.md).
+- `prompt-wording.test.ts` imports the builders from `shared/prompts` directly and uses no fake fetch. Run it alone after editing prompt templates.
+- `input-limits.test.ts` sends real requests through the server and asserts 400/413 responses with zero Gemini calls; see [input size limits](../backend/input-limits.md).
 
 Outside the service gate, `bun test scripts/vertex-usage-report` runs the Apps Script usage-report logic in `report.test.ts`. CI does not run it; see [Vertex AI usage report](vertex-usage-report.md).
 
@@ -144,7 +136,7 @@ The app is verified locally on a Mac with Xcode. Nothing in CI builds or tests i
 
 ## CI
 
-Only the Cloud Run backend is covered by CI. The Swift app is not in CI: the org reusable gate runs on `ubuntu-latest`, and the app needs a macOS runner with Xcode. `.github/workflows/psd-ci-jobs.yml` carries a TODO for adding a macOS build/test job when runner budget allows. Until then, app changes need a local macOS build and test run (or a macOS runner added by a deliberate CI change).
+Only the Cloud Run backend is covered by CI. The Swift app is not in CI. The backend gate is the org reusable workflow, and the TODO in `.github/workflows/psd-ci-jobs.yml` (lines 15-17) states that it runs on `ubuntu-latest` and that the app would need a macOS runner with Xcode. Until a macOS build/test job is added by a deliberate CI change, app changes need a local macOS build and test run.
 
 ```mermaid
 flowchart LR
@@ -154,17 +146,17 @@ flowchart LR
     SVC --> GATE[psd-ci: passes only if every service job succeeded]
 ```
 
-- `.github/workflows/psd-ci.yml` runs on `pull_request` only (not on pushes to `main`). Its single job `psd-ci` calls `.github/workflows/psd-ci-jobs.yml` via a local reusable-workflow call.
-- `psd-ci-jobs.yml` (`workflow_call` only) holds one service job, `psd-ci-cloudrun-backend`. It calls the org reusable workflow `PSD401/.github/.github/workflows/reusable-psd-ci.yml` with `working-directory: CloudRunBackend`. The reference is pinned to commit `406c3d2a3881c95086e2b92981b95992e78344d8` (`# v1.21.0`), not a branch, so changing the org gate is a deliberate edit of that pin.
-- A combined job named `psd-ci` (`if: always()`, `needs` the service job) prints the job results and fails unless every needed result is `success`. Because the caller job is also named `psd-ci`, the required check reports as `psd-ci / psd-ci`. Keep that naming when editing either file.
+- `.github/workflows/psd-ci.yml` runs on `pull_request` only (line 4); it has no `push` trigger, so pushes to `main` do not run the backend gate. Its single job `psd-ci` (line 12) calls `./.github/workflows/psd-ci-jobs.yml`.
+- `psd-ci-jobs.yml` (`workflow_call` only, line 10) holds one service job, `psd-ci-cloudrun-backend` (line 19). It calls `PSD401/.github/.github/workflows/reusable-psd-ci.yml` pinned to commit `35a8234be2dc3e8908785380f1d0ddd45b9f848d` (`# v1.24.0`, line 20) with `working-directory: CloudRunBackend`. The reference is a commit SHA, not a branch, so changing the gate version is a deliberate edit of that pin. The steps the reusable runs are defined in the PSD401/.github repository and are not in this checkout; the only input this repository sets is the working directory.
+- A combined job named `psd-ci` (`if: always()`, `needs` the service job, lines 24-28) prints the job results and fails unless every needed result is `success`. Because the caller job is also named `psd-ci`, the required check reports as `psd-ci / psd-ci`. Keep that naming when editing either file.
 - The former Cloudflare job is gone; see [Cloudflare Worker (removed)](../backend/cloudflare-worker.md).
 
 Other workflows:
 
-- `security-scan.yml` runs on pull requests, pushes to `main`, a weekly schedule (`0 9 * * 1`), and manual dispatch. It calls the org `reusable-security-scan.yml` pinned to `406c3d2a…` (v1.21.0) and picks its runner from the `PSD_LINUX_RUNNER` variable (default `github`). Secret-scanning rules are in [deployment and release](deployment-and-release.md#guardrails).
-- `claude-review.yml` has two jobs. `claude-review` calls the org `reusable-claude-review.yml` (pin `406c3d2a…`, v1.21.0) for pull requests not from Dependabot and passes the `BEDROCK_API_KEY` secret; it grants `id-token: write` because the reusable's OIDC exchange requires it. `claude-review-dependabot` uses the same `claude-review` check name to call the no-op `reusable-claude-review-skip.yml` (same pin), so Dependabot PRs still report the required check.
-- `openwiki-update.yml` runs on manual dispatch, on pushes to `main`, and weekly (`cron: "0 8 * * 1"`). It calls the org `reusable-openwiki.yml` (pin `bf041d7e…`, v1.22.4) with `base_branch: main` and passes `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY`. It shares an `openwiki` concurrency group that cancels superseded runs, and the job needs `contents: write` and `pull-requests: write` granted by the caller.
-- `dependabot-auto-merge.yml` auto-merges only the Dependabot PRs its reusable allows (patch updates to dev dependencies, or patch and minor bumps of the shared PSD401 workflows); every other PR waits for a person.
+- `security-scan.yml` runs on `pull_request`, pushes to `main`, a weekly schedule (`0 9 * * 1`), and manual dispatch. It calls the org `reusable-security-scan.yml` pinned to `35a8234…` (v1.24.0, line 17) and sets its `runner` input from the `PSD_LINUX_RUNNER` variable, defaulting to `github`. Secret-scanning rules are in [deployment and release](deployment-and-release.md#guardrails).
+- `claude-review.yml` runs on `pull_request` for `opened`, `synchronize`, `ready_for_review`, and `reopened`. It has two jobs that both report the `claude-review` check name. `claude-review` calls the org `reusable-claude-review.yml` pinned to `406c3d2a…` (v1.21.0, line 18), passes the `BEDROCK_API_KEY` secret, and grants `id-token: write` because the reusable's OIDC exchange requires it. `claude-review-dependabot` calls the no-op `reusable-claude-review-skip.yml` pinned to `35a8234…` (v1.24.0, line 29).
+- `openwiki-update.yml` runs on manual dispatch, on pushes to `main`, and weekly (`cron: "0 8 * * 1"`). It calls the org `reusable-openwiki.yml` pinned to `35a8234…` (v1.24.0, line 20) with `base_branch: main` and passes `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY`. The job grants `contents: write` and `pull-requests: write` itself, because the org default token is read-only. It shares an `openwiki` concurrency group with `cancel-in-progress: true`, so superseded runs are cancelled.
+- `dependabot-auto-merge.yml` runs on `pull_request`, but its job runs only when the PR author is `dependabot[bot]`. It calls `reusable-dependabot-auto-merge.yml` pinned to `35a8234…` (v1.24.0, line 15) with `merge_method: squash` and `psd_reusable_pins: true`. Its header comment states the intent: auto-merge only for a Dependabot PR whose every update is a patch to a development dependency, or a patch or minor bump of the shared PSD401 workflows. The eligibility check itself lives in the reusable workflow, which is not in this checkout. Every other PR waits for a person.
 - `.github/dependabot.yml` configures weekly updates for GitHub Actions and for the backend's npm ecosystem, which reads `bun.lock`; minor and patch backend updates are grouped. Dependabot's npm ecosystem is a lockfile reader only; the backend itself must still be installed with bun.
 
 No license-check workflow exists any more.
@@ -173,7 +165,7 @@ No license-check workflow exists any more.
 
 - Never weaken CI: do not remove or skip tests, loosen gates, or add `allow-no-tests` to the backend job.
 - Keep the required check context (`psd-ci / psd-ci`) stable when renaming jobs or files.
-- Pins to org reusable workflows change only by a deliberate edit of the SHA.
+- Pins to org reusable workflows change only by a deliberate edit of the SHA. The pins are not uniform across files; check each `uses:` line before assuming a version.
 
 ## Conditional and expensive checks
 

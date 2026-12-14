@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:935c2f2e6c27ebea2af33e405c7dd7bd0ed0116e42eba969969beb8ba4fdfa7a",
+  "pageVersion": "sha256:27cca7e136eac9d8e14386d1b9a328784ae559e48e803ee16fca7e044a40113d",
   "claims": [
     {
       "id": "claim_069d46e92502438f9543e9645bea20d8",
@@ -395,10 +395,28 @@
           "version": "repo-file-v1:sha256:12f0329e0b5a6a01201c8ddd57622ceb243bf83d6d17f007643d11f55b9df432"
         }
       ]
+    },
+    {
+      "id": "claim_727bfa711f11480e884d0ea8fa805276",
+      "statement": "Every checkout and every release build needs its own copy of the git-ignored Local.xcconfig, because a build without it cannot sign in and the file is not shared through git.",
+      "evidence": [
+        {
+          "resource": "repo://.gitignore#L41-L41",
+          "version": "repo-lines-v1:sha256:557e738213ffd80d3f1410c01695f74f1dba4a9bd9c0e2949f08d36eec09fc57:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU3ZTczODIxM2ZmZDgwZDNmMTQxMGMwMTY5NWY3NGYxZGJhNGE5YmQ5YzBlMjk0OWYwOGQzNmVlYzA5ZmM1NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTU3ZTczODIxM2ZmZDgwZDNmMTQxMGMwMTY5NWY3NGYxZGJhNGE5YmQ5YzBlMjk0OWYwOGQzNmVlYzA5ZmM1NyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmRiNWE4NTI3NjgyYzdlOTNhNTQ3MGJmNjc4ODFkMmVlYzc1N2YwZjU1Njk2OGFiMzFkZDA1MzhmOTViNjA3ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmI2Njc5YWZmMmIwNzFkYmEwZTUzZjJjMTBhYWE0Yzk3M2UwODgzY2Q1MmNkNjc1Mjg4NjRhOWMzNDRiNThlOCJ9"
+        },
+        {
+          "resource": "repo://AGENTS.md#L19-L19",
+          "version": "repo-lines-v1:sha256:b27ce1b4f3bdf0efae84a0de3b60650c4e6bdb844d7420072b13a78d0a3ab9a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI3Y2UxYjRmM2JkZjBlZmFlODRhMGRlM2I2MDY1MGM0ZTZiZGI4NDRkNzQyMDA3MmIxM2E3OGQwYTNhYjlhNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjI3Y2UxYjRmM2JkZjBlZmFlODRhMGRlM2I2MDY1MGM0ZTZiZGI4NDRkNzQyMDA3MmIxM2E3OGQwYTNhYjlhNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2QwMGFmODFmZWYwYzgwZmM4OThiMzJmOGUzZDJlZmYxYmJkMTdjMzY4MmIwZTQ0ZWQyNDVkYmFmMGY4NDExNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGE3YzA1MDU4MmExYjZhYjY2NzIzMzAxODMyMTkxZGMxZjg3MjliYTg5Y2QxZGRkOTkxOTI5ZmE0MzhjZTYxMSJ9"
+        },
+        {
+          "resource": "repo://scripts/configure-app.sh#L201-L232",
+          "version": "repo-lines-v1:sha256:3958d8c571b49209eb5ded40d5025312e12894e93ffecb3b8333849e3b745b9d:eyJzZWxlY3RlZExpbmVDb3VudCI6MzIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxYjJlZjI0YzAwYmI3N2M0NmM5ODQyZjE4M2MyNDY3MWQzMTFlZjE3NDQ0OTM2N2I2MjI0NWNiZGViMTA1MTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJhY2NiM2EzMDFmMWY3ZTRlYzI4MzZjODJhNjhiOTg3ODhjN2I4MmRjYjdmNGQ1MmUxMjRiNWYwZjVhNzQyMTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIxNmExN2UzOGEzZWU1N2UxOGUyZGM5YTVmYWE2M2IyYzA0MWNhZGE2OWI5OTA5N2EzNDJmZmYyNjM1Mzg4YzgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAxOGFmNDVmNTQ0MGE3MmQ1ODMzNmE5NmJjODc0YTY3ZDBjZDZkYjQ3MWVkZTYwMjBhMzc1MjBmNTA0YmU3NWQifQ"
+        }
+      ]
     }
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-07T08:09:23.742Z"
+    "at": "2026-12-14T08:10:37.721Z"
   }
 }

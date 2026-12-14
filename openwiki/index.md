@@ -12,3 +12,4 @@ okf_version: "0.2"
 - [architecture](architecture/)
 - [backend](backend/)
 - [operations](operations/)
+- [testing](testing/)

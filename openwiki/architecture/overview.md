@@ -28,7 +28,7 @@ openwiki:
     - Sign-in is limited to the district Google Workspace domain: the client sends an hd hint and the backend enforces it.
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:09:23.742Z
+    at: 2026-12-14T08:10:37.721Z
 sources:
   - id: openwiki-source-ea70eb6c045047448e446296
     resource: repo://.gitignore
@@ -86,7 +86,7 @@ sources:
     resource: repo://LessonLens/Package.swift
   - id: openwiki-source-065a385f7d3d5b82b1dcf653
     resource: repo://scripts/setup.sh
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:10:37.721Z" }
 ---
 
 # LessonLens system architecture
@@ -163,7 +163,7 @@ Caption: text analysis, from the app's `POST /analyze` call through Cloud Run to
 
 ## Invariants to protect when changing anything
 
-Each invariant below was checked against source. `AGENTS.md` is guidance; where it and the code differ, the code is authoritative.
+Each invariant below was checked against source. `AGENTS.md` is guidance; where it and the code differ, the code is authoritative. Invariant-level test evidence is summarized in the [test suites](../testing/test-suites.md) page. The focused backend tests behind these invariants are `CloudRunBackend/tests/auth.test.ts` (session token types, `MAX_SESSION_DAYS`), `CloudRunBackend/tests/prompt-wording.test.ts` (coaching wording), `CloudRunBackend/tests/video-routes.test.ts` and `video-storage.test.ts` (video upload ownership and deletion), and `CloudRunBackend/tests/gemini-client.test.ts` (Vertex host selection). No backend test in the repository exercises the `hd` domain check on `/auth/validate`, so that invariant rests on code review.
 
 1. **No backend user data.** Do not add server-side persistence of lesson content, transcript or reply text in logs, or cross-user visibility. `describeGeminiError` and `logUnusableGeminiResponse` log only status codes and enum-style fields, never transcripts or model replies.
 2. **Audio never leaves the Mac; video is temporary.** Do not upload audio. The upload endpoint accepts only the four video MIME types. The Cloud Storage object is deleted in a `finally` after analysis succeeds or fails. An upload that never reaches `/analyze/video` is not deleted by the backend; the bucket's 1-day lifecycle rule removes it as a backstop.
@@ -171,7 +171,7 @@ Each invariant below was checked against source. `AGENTS.md` is guidance; where 
 4. **Domain lock on both sides.** The client sends the `hd` hint on sign-in, but that is only a hint. The server is the enforcement point: `/auth/validate` requires `hd` to equal the allowed domain, the email domain to match, and `email_verified` to be true, and it returns 403 otherwise. Never add a dev auth bypass.
 5. **Coaching, not evaluation.** All user-facing and prompt copy stays growth-oriented, with no superlatives and no evaluative framing. `shared/prompts` is pinned by `CloudRunBackend/tests/prompt-wording.test.ts`, which rejects evaluation-system labels such as "Proficient" and "Distinguished" and checks that the rating scale describes how a technique was carried out, not the teacher.
 6. **Backend startup checks.** The service throws at startup unless `JWT_SECRET` is at least 32 characters, `GOOGLE_CLIENT_ID` is non-empty, and `MAX_SESSION_DAYS` is a whole number of at least 1. Keep these checks; `CloudRunBackend/tests/auth.test.ts` covers the `MAX_SESSION_DAYS` case.
-7. **No infrastructure identifiers in public source.** Backend URLs, project numbers, OAuth client IDs and Apple Team IDs belong in the git-ignored `LessonLens/Config/Local.xcconfig`, not in source, `Info.plist` or `project.pbxproj`. Two source-level values are worth knowing before adding more: the backend defaults `ALLOWED_DOMAIN` to `psd401.net` in `CloudRunBackend/src/index.ts` when the variable is unset, and `cloudbuild.yaml` tags its images with a `us-west1` Artifact Registry repository path under the `$PROJECT_ID` substitution. Treat any new identifier as a violation of this invariant; verify these two existing values against the rule before changing them.
+7. **No infrastructure identifiers in public source.** Backend URLs, project numbers, OAuth client IDs and Apple Team IDs belong in the git-ignored `LessonLens/Config/Local.xcconfig`, not in source, `Info.plist` or `project.pbxproj`. `AGENTS.md` also lists the allowed domain among the district values that come from `Local.xcconfig` (the app reads it from `LLAllowedDomain`). Two existing source-level values do not follow that pattern and are not exempted by `AGENTS.md`: the backend defaults `ALLOWED_DOMAIN` to `psd401.net` in `CloudRunBackend/src/index.ts` when the variable is unset, and `cloudbuild.yaml` hardcodes a `us-west1` Artifact Registry repository path (with `$PROJECT_ID` substituted). Treat them as known exceptions to be reconciled, not as precedent: do not add new identifiers, and verify these two values against the rule before changing them.
 
 ## Where to go next
 

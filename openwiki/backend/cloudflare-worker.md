@@ -11,7 +11,7 @@ openwiki:
     - CI runs only the psd-ci-cloudrun-backend job; there is no Cloudflare job.
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:09:23.742Z
+    at: 2026-12-14T08:10:37.721Z
 sources:
   - id: openwiki-source-0df6f5b747e0a9ae30ca1500
     resource: repo://.github/workflows/psd-ci-jobs.yml
@@ -33,7 +33,7 @@ sources:
     resource: repo://CloudRunBackend/src/routes/chat.ts
   - id: openwiki-source-23775c3de52f3ab95a13cb8b
     resource: repo://README.md
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:10:37.721Z" }
 ---
 
 # Cloudflare Worker (removed)
@@ -42,7 +42,7 @@ The repository once held a second implementation of the LessonLens API for Cloud
 
 ## What remains of the removal
 
-- **CI:** `.github/workflows/psd-ci-jobs.yml` defines one service job, `psd-ci-cloudrun-backend`, which runs the org gate with `working-directory: CloudRunBackend`. The combined `psd-ci` job only checks that this job succeeded. No Cloudflare job exists.
+- **CI:** `.github/workflows/psd-ci-jobs.yml` defines one service job, `psd-ci-cloudrun-backend`, which runs the org gate with `working-directory: CloudRunBackend`. The combined `psd-ci` job lists only that job in `needs` and fails unless every result in `needs.*.result` is `success`. No Cloudflare job exists.
 - **Historical references:** the old worker paths survive only in history. `.gitleaksignore` still lists findings under `CloudflareWorker/` at earlier commits, and `.gitignore` still ignores `.wrangler/` and `.dev.vars`. Neither indicates that live code remains.
 - **Shared prompts:** the backend still imports prompt builders from `shared/prompts` through `../../../shared` (see [shared prompts](shared-prompts.md)). That import is a Cloud Run dependency, not a Cloudflare one.
 
