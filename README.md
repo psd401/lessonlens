@@ -397,3 +397,7 @@ This project is licensed under the [MIT License](LICENSE).
 Copyright (c) 2026 Peninsula School District.
 
 See [THIRD-PARTY-LICENSES.md](THIRD-PARTY-LICENSES.md) for attribution of open-source dependencies.
+
+## Systems
+
+- LessonLens: atlas:node/e17404d7-5cc1-47a5-baab-ec68c081a661 (system record in Atlas)
