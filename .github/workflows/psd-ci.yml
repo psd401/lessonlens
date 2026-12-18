@@ -23,6 +23,6 @@ jobs:
   psd-ci:
     permissions:
       contents: read
-    uses: PSD401/.github/.github/workflows/reusable-psd-ci.yml@fdebbb7a89dfd49321c6d25957dbc53b1d34382e # v1.24.7
+    uses: PSD401/.github/.github/workflows/reusable-psd-ci.yml@498efc8d277028669f871439e34e0a1998e8e61c # v1.25.0
     with:
       working-directory: CloudRunBackend
