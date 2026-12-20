@@ -17,7 +17,7 @@ jobs:
     permissions:
       contents: write # caller must grant; org default token is read-only
       pull-requests: write
-    uses: PSD401/.github/.github/workflows/reusable-openwiki.yml@498efc8d277028669f871439e34e0a1998e8e61c # v1.25.0
+    uses: PSD401/.github/.github/workflows/reusable-openwiki.yml@c911a6a7e23f5a9fa4673576f164b7b6f2149ffd # v1.27.0
     with:
       base_branch: main
     secrets:
