@@ -1,14 +1,13 @@
 ---
 type: Runbook
 title: Build, test and CI commands
-description: Verified commands for building and testing the Cloud Run backend (bun, frozen lockfile) and the macOS app (xcodebuild build and test, Debug launch check for dyld errors), what CI covers (the backend gate only), the scripts/setup.sh deployment wizard's scope, the rule against weakening CI gates, and which checks are conditional.
+description: Verified commands for building and testing the Cloud Run backend (bun, frozen lockfile) and the macOS app (xcodebuild build and test, Debug launch check for dyld errors), what CI covers (the Cloud Run backend gate only, via psd-ci.yml), the pinned org reusable workflows and their versions, the scripts/setup.sh deployment wizard's scope, the rule against weakening CI gates, and which checks are conditional.
 tags: [build, test, ci, bun, xcodebuild, github-actions]
 openwiki:
   roles: [testing, operations, delivery]
   change_kinds: [validation, ci]
   source_paths:
     - .github/workflows/psd-ci.yml
-    - .github/workflows/psd-ci-jobs.yml
     - .github/workflows/security-scan.yml
     - .github/workflows/claude-review.yml
     - .github/workflows/openwiki-update.yml
@@ -34,7 +33,7 @@ openwiki:
     - xcodebuild -project LessonLens/LessonLens.xcodeproj -scheme LessonLens -destination 'platform=macOS' CODE_SIGNING_ALLOWED=NO test
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:10:37.721Z
+    at: 2026-12-21T08:08:32.552Z
 sources:
   - id: openwiki-source-79b37831c9c81206da1d88ec
     resource: repo://.github/dependabot.yml
@@ -44,16 +43,12 @@ sources:
     resource: repo://.github/workflows/dependabot-auto-merge.yml
   - id: openwiki-source-6d4b4e707b8d60b6ccfa3425
     resource: repo://.github/workflows/openwiki-update.yml
-  - id: openwiki-source-0df6f5b747e0a9ae30ca1500
-    resource: repo://.github/workflows/psd-ci-jobs.yml
   - id: openwiki-source-e63bde7e93caef957f70314b
     resource: repo://.github/workflows/psd-ci.yml
   - id: openwiki-source-2ec11422580d5c42b11b6396
     resource: repo://.github/workflows/security-scan.yml
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
-  - id: openwiki-source-2f2459f8ad19bb9f9d4ef4c7
-    resource: repo://CloudRunBackend/.gitignore
   - id: openwiki-source-898ddad98ddf84056993f000
     resource: repo://CloudRunBackend/package.json
   - id: openwiki-source-a554f64fb1647626a1a446c1
@@ -72,6 +67,8 @@ sources:
     resource: repo://CloudRunBackend/tests/test-env.ts
   - id: openwiki-source-ec6d502cea1e0eace87ecaeb
     resource: repo://CloudRunBackend/tests/video-routes.test.ts
+  - id: openwiki-source-bb1ebe868e35e9e500714501
+    resource: repo://Dockerfile
   - id: openwiki-source-9453ec1150bdb3b2d655ee5b
     resource: repo://LessonLens/LessonLens.xcodeproj/project.pbxproj
   - id: openwiki-source-eddfb15e13b4b881856c547a
@@ -80,7 +77,7 @@ sources:
     resource: repo://scripts/setup.sh
   - id: openwiki-source-f683739dc51217d126fec597
     resource: repo://scripts/vertex-usage-report/report.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:10:37.721Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:08:32.552Z" }
 ---
 
 # Build, test and CI commands
@@ -93,12 +90,14 @@ Use `bun` for every backend command. Never run `npm` or `npx` in `CloudRunBacken
 
 | Task | Command | Notes |
 |---|---|---|
-| Install exactly the lockfile | `cd CloudRunBackend && bun install --frozen-lockfile` | The frozen install requires a committed `bun.lock`. This checkout's `CloudRunBackend/` has no `bun.lock` (only `package.json`, `README.md`, `src/`, `tests/`), so the frozen install cannot be verified here. Do not regenerate the lockfile as a workaround without a deliberate dependency change. |
+| Install exactly the lockfile | `cd CloudRunBackend && bun install --frozen-lockfile` | The frozen install requires a committed `bun.lock`. The Dockerfile copies `CloudRunBackend/bun.lock` too. The git index lists `CloudRunBackend/bun.lock`, but this snapshot's `CloudRunBackend/` has no such file (only `package.json`, `README.md`, `src/`, `tests/`), so the frozen install cannot be verified here. Do not regenerate the lockfile as a workaround without a deliberate dependency change. |
 | Bundle check | `cd CloudRunBackend && bun run build` | `bun build src/index.ts --outdir=dist --target=bun`. It bundles the entrypoint; it is not a separate type-check step. |
 | Tests | `cd CloudRunBackend && bun test` | Add a file path to narrow, e.g. `bun test tests/video-routes.test.ts` |
 | Local server | `cd CloudRunBackend && bun run dev` | `dev` runs `bun run --watch src/index.ts`. It needs `JWT_SECRET` (at least 32 characters), `GOOGLE_CLIENT_ID`, and Gemini config; see [Cloud Run API](../backend/cloud-run-api.md). |
 
 `package.json` defines `dev`, `start`, `build`, and `test` (`bun test`). Dependencies are `hono` and `jose`; dev dependencies are `@types/bun` and `typescript`.
+
+The Cloud Run backend is the only backend in this repository, and CI has no Cloudflare job.
 
 ### Test harness
 
@@ -111,7 +110,7 @@ The per-file inventory of backend suites and what each one pins is in [Test suit
 - `prompt-wording.test.ts` imports the builders from `shared/prompts` directly and uses no fake fetch. Run it alone after editing prompt templates.
 - `input-limits.test.ts` sends real requests through the server and asserts 400/413 responses with zero Gemini calls; see [input size limits](../backend/input-limits.md).
 
-Outside the service gate, `bun test scripts/vertex-usage-report` runs the Apps Script usage-report logic in `report.test.ts`. CI does not run it; see [Vertex AI usage report](vertex-usage-report.md).
+Outside the backend, `bun test scripts/vertex-usage-report` runs the Apps Script usage-report logic in `report.test.ts`. No workflow in this repository runs it; see [Vertex AI usage report](vertex-usage-report.md).
 
 ## macOS app
 
@@ -136,28 +135,30 @@ The app is verified locally on a Mac with Xcode. Nothing in CI builds or tests i
 
 ## CI
 
-Only the Cloud Run backend is covered by CI. The Swift app is not in CI. The backend gate is the org reusable workflow, and the TODO in `.github/workflows/psd-ci-jobs.yml` (lines 15-17) states that it runs on `ubuntu-latest` and that the app would need a macOS runner with Xcode. Until a macOS build/test job is added by a deliberate CI change, app changes need a local macOS build and test run.
+Only the Cloud Run backend is covered by CI. The Swift app is not in CI. The only pull-request gate is `.github/workflows/psd-ci.yml`, which calls the PSD401/.github org reusable `reusable-psd-ci.yml` directly and sets `working-directory: CloudRunBackend`. The TODO in that file (lines 18-20) states that the app would need a macOS runner with Xcode. Until a macOS build/test job is added by a deliberate CI change, app changes need a local macOS build and test run.
 
 ```mermaid
 flowchart LR
-    PR[pull_request] --> CI[psd-ci.yml: job psd-ci]
-    CI -->|uses ./.github/workflows/psd-ci-jobs.yml| JOBS[psd-ci-jobs.yml]
-    JOBS --> SVC[psd-ci-cloudrun-backend: org reusable gate on CloudRunBackend]
-    SVC --> GATE[psd-ci: passes only if every service job succeeded]
+    PR["pull_request event"] --> JOB["job psd-ci in psd-ci.yml"]
+    JOB --> GATE["org reusable-psd-ci.yml with working-directory CloudRunBackend"]
+    GATE --> CHECK["check context psd-ci / psd-ci"]
 ```
 
-- `.github/workflows/psd-ci.yml` runs on `pull_request` only (line 4); it has no `push` trigger, so pushes to `main` do not run the backend gate. Its single job `psd-ci` (line 12) calls `./.github/workflows/psd-ci-jobs.yml`.
-- `psd-ci-jobs.yml` (`workflow_call` only, line 10) holds one service job, `psd-ci-cloudrun-backend` (line 19). It calls `PSD401/.github/.github/workflows/reusable-psd-ci.yml` pinned to commit `35a8234be2dc3e8908785380f1d0ddd45b9f848d` (`# v1.24.0`, line 20) with `working-directory: CloudRunBackend`. The reference is a commit SHA, not a branch, so changing the gate version is a deliberate edit of that pin. The steps the reusable runs are defined in the PSD401/.github repository and are not in this checkout; the only input this repository sets is the working directory.
-- A combined job named `psd-ci` (`if: always()`, `needs` the service job, lines 24-28) prints the job results and fails unless every needed result is `success`. Because the caller job is also named `psd-ci`, the required check reports as `psd-ci / psd-ci`. Keep that naming when editing either file.
-- The former Cloudflare job is gone; see [Cloudflare Worker (removed)](../backend/cloudflare-worker.md).
+Caption: the only CI gate; a pull request runs one caller job that delegates the backend checks to the org reusable workflow.
+
+- `.github/workflows/psd-ci.yml` runs on `pull_request` only (lines 3-4); it has no `push` trigger, so pushes to `main` do not run the backend gate. Its single job `psd-ci` (lines 22-28) calls `PSD401/.github/.github/workflows/reusable-psd-ci.yml` pinned to commit `c911a6a7e23f5a9fa4673576f164b7b6f2149ffd` (`# v1.27.0`, line 26) with `working-directory: CloudRunBackend` (line 28). The reference is a commit SHA, not a branch, so changing the gate version is a deliberate edit of that pin. The steps the reusable runs are defined in the PSD401/.github repository and are not in this checkout; the only input this repository sets is the working directory, so the exact commands CI executes cannot be verified from this repository alone.
+- There is no separate service-job file and no other service job. The file's comments (lines 13-17) say that repo-specific gates, if ever added, go in their own jobs listed in `psd-ci`'s `needs:` with `if: always()` on `psd-ci`; there are none today.
+- The required check context is `psd-ci / psd-ci`, the name the file's own comment (lines 9-10) gives for the context the org rulesets require. Keep that naming when editing `psd-ci.yml`: renaming the job or the workflow changes the required check.
 
 Other workflows:
 
-- `security-scan.yml` runs on `pull_request`, pushes to `main`, a weekly schedule (`0 9 * * 1`), and manual dispatch. It calls the org `reusable-security-scan.yml` pinned to `35a8234…` (v1.24.0, line 17) and sets its `runner` input from the `PSD_LINUX_RUNNER` variable, defaulting to `github`. Secret-scanning rules are in [deployment and release](deployment-and-release.md#guardrails).
-- `claude-review.yml` runs on `pull_request` for `opened`, `synchronize`, `ready_for_review`, and `reopened`. It has two jobs that both report the `claude-review` check name. `claude-review` calls the org `reusable-claude-review.yml` pinned to `406c3d2a…` (v1.21.0, line 18), passes the `BEDROCK_API_KEY` secret, and grants `id-token: write` because the reusable's OIDC exchange requires it. `claude-review-dependabot` calls the no-op `reusable-claude-review-skip.yml` pinned to `35a8234…` (v1.24.0, line 29).
-- `openwiki-update.yml` runs on manual dispatch, on pushes to `main`, and weekly (`cron: "0 8 * * 1"`). It calls the org `reusable-openwiki.yml` pinned to `35a8234…` (v1.24.0, line 20) with `base_branch: main` and passes `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY`. The job grants `contents: write` and `pull-requests: write` itself, because the org default token is read-only. It shares an `openwiki` concurrency group with `cancel-in-progress: true`, so superseded runs are cancelled.
-- `dependabot-auto-merge.yml` runs on `pull_request`, but its job runs only when the PR author is `dependabot[bot]`. It calls `reusable-dependabot-auto-merge.yml` pinned to `35a8234…` (v1.24.0, line 15) with `merge_method: squash` and `psd_reusable_pins: true`. Its header comment states the intent: auto-merge only for a Dependabot PR whose every update is a patch to a development dependency, or a patch or minor bump of the shared PSD401 workflows. The eligibility check itself lives in the reusable workflow, which is not in this checkout. Every other PR waits for a person.
-- `.github/dependabot.yml` configures weekly updates for GitHub Actions and for the backend's npm ecosystem, which reads `bun.lock`; minor and patch backend updates are grouped. Dependabot's npm ecosystem is a lockfile reader only; the backend itself must still be installed with bun.
+- `security-scan.yml` runs on `pull_request`, pushes to `main`, a weekly schedule (`0 9 * * 1`), and manual dispatch. It calls the org `reusable-security-scan.yml` pinned to `c911a6a7…` (v1.27.0, line 17) and sets its `runner` input from the `PSD_LINUX_RUNNER` variable, defaulting to `github` (line 18). Secret-scanning rules are in [deployment and release](deployment-and-release.md#guardrails).
+- `claude-review.yml` runs on `pull_request` for `opened`, `synchronize`, `ready_for_review`, and `reopened`. It has two jobs that both report the `claude-review` check name. `claude-review` (skipped for Dependabot actors) calls the org `reusable-claude-review.yml` pinned to `498efc8d…` (v1.25.0, line 18), passes the `BEDROCK_API_KEY` secret, and grants `id-token: write` because the reusable's OIDC exchange requires it. `claude-review-dependabot` calls the no-op `reusable-claude-review-skip.yml` pinned to `c911a6a7…` (v1.27.0, line 29).
+- `openwiki-update.yml` runs on manual dispatch, on pushes to `main`, and weekly (`cron: "0 8 * * 1"`, line 7). It calls the org `reusable-openwiki.yml` pinned to `c911a6a7…` (v1.27.0, line 20) with `base_branch: main` and passes the `BEDROCK_API_KEY` and `PSD_AUTOMATION_APP_PRIVATE_KEY` secrets. The job grants `contents: write` and `pull-requests: write` itself, because the org default token is read-only. It shares an `openwiki` concurrency group with `cancel-in-progress: true` (lines 11-13), so superseded runs are cancelled.
+- `dependabot-auto-merge.yml` runs on `pull_request`, but its job runs only when the PR author is `dependabot[bot]`. It calls `reusable-dependabot-auto-merge.yml` pinned to `c911a6a7…` (v1.27.0, line 15) with `merge_method: squash` and `psd_reusable_pins: true`. Its header comment states the intent: auto-merge only for a Dependabot PR whose every update is a patch to a development dependency, or a patch or minor bump of the shared PSD401 workflows. The eligibility check itself lives in the reusable workflow, which is not in this checkout. Every other PR waits for a person.
+- `.github/dependabot.yml` configures weekly updates for GitHub Actions and for the backend's npm ecosystem, which reads `bun.lock`. The github-actions entry has a 7-day cooldown and excludes the org's own `PSD401/.github/*` reusables from it. Minor and patch backend updates are grouped. Dependabot's npm ecosystem is a lockfile reader only; the backend itself must still be installed with bun.
+
+Pin summary (verified from the `uses:` lines): every org reusable is pinned to a commit SHA with a version comment. `c911a6a7…` (v1.27.0) is used by `psd-ci.yml`, `security-scan.yml`, `openwiki-update.yml`, `dependabot-auto-merge.yml`, and the `claude-review-dependabot` job. `claude-review.yml`'s `claude-review` job is the exception, pinned to `498efc8d…` (v1.25.0).
 
 No license-check workflow exists any more.
 

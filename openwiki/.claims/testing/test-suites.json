@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:f284aeaac77700b4005e3e0f6285d8e54bfe1c178ed7893a90c1cb57f9feaaf7",
+  "pageVersion": "sha256:d1b009de386530aa135bb75f76b1886158272fbc215fd99076e969dbcd30b4e9",
   "claims": [
     {
       "id": "claim_af8547c8b50745c691ef7292dd01cdc1",
-      "statement": "Backend tests run with `bun test` from CloudRunBackend, and the backend suite runs in the psd-ci-cloudrun-backend job of psd-ci-jobs.yml, which is the only service job in that workflow.",
+      "statement": "Backend tests run with `bun test` from CloudRunBackend (the package.json test script), and the CI gate in psd-ci.yml covers CloudRunBackend by calling the org reusable workflow with working-directory set to CloudRunBackend.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/psd-ci-jobs.yml",
-          "version": "repo-file-v1:sha256:c5244262420843a205e0fb232ee260af9f24127547f331a88ca3dc6a9c0252b7"
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:1e53094d5bbd0e991b03ac2c59eac6027f7022f8021aaf96ca7caff21377cfca"
         },
         {
           "resource": "repo://CloudRunBackend/package.json",
@@ -240,11 +240,11 @@
     },
     {
       "id": "claim_6d632729b9a04c2a8e63398b7e195c2e",
-      "statement": "The Swift XCTest suites are not run in CI: the psd-ci-jobs.yml gate runs only on ubuntu-latest through the org reusable workflow, and its TODO records that the macOS app is not covered.",
+      "statement": "The Swift XCTest suites are not run in CI: the only job in psd-ci.yml calls the org reusable with working-directory CloudRunBackend, no workflow runs xcodebuild test, and the TODO in psd-ci.yml records that the macOS app is not covered because the gate needs a macOS runner with Xcode.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/psd-ci-jobs.yml",
-          "version": "repo-file-v1:sha256:c5244262420843a205e0fb232ee260af9f24127547f331a88ca3dc6a9c0252b7"
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:1e53094d5bbd0e991b03ac2c59eac6027f7022f8021aaf96ca7caff21377cfca"
         }
       ]
     },
@@ -384,11 +384,11 @@
     },
     {
       "id": "claim_0e1b791c5ce64909aa93cc29e1283cfd",
-      "statement": "The Apps Script usage-report test scripts/vertex-usage-report/report.test.ts is run only by hand with bun test scripts/vertex-usage-report and is not part of the psd-ci-cloudrun-backend gate.",
+      "statement": "The Apps Script usage-report test scripts/vertex-usage-report/report.test.ts is run only by hand with bun test scripts/vertex-usage-report and is not part of the psd-ci gate, which runs only the CloudRunBackend working directory.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/psd-ci-jobs.yml",
-          "version": "repo-file-v1:sha256:c5244262420843a205e0fb232ee260af9f24127547f331a88ca3dc6a9c0252b7"
+          "resource": "repo://.github/workflows/psd-ci.yml",
+          "version": "repo-file-v1:sha256:1e53094d5bbd0e991b03ac2c59eac6027f7022f8021aaf96ca7caff21377cfca"
         },
         {
           "resource": "repo://scripts/vertex-usage-report/report.test.ts",
@@ -399,6 +399,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:10:37.721Z"
+    "at": "2026-12-21T08:08:32.552Z"
   }
 }
