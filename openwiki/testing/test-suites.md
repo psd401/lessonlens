@@ -5,10 +5,10 @@ description: Map of the backend Bun test files and the macOS XCTest suites in Le
 tags: [testing, bun-test, xctest, cloud-run-backend, lessonlens, ci]
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:10:37.721Z
+    at: 2026-12-21T08:08:32.552Z
 sources:
-  - id: openwiki-source-0df6f5b747e0a9ae30ca1500
-    resource: repo://.github/workflows/psd-ci-jobs.yml
+  - id: openwiki-source-e63bde7e93caef957f70314b
+    resource: repo://.github/workflows/psd-ci.yml
   - id: openwiki-source-898ddad98ddf84056993f000
     resource: repo://CloudRunBackend/package.json
   - id: openwiki-source-e24df4bf2730ec49889d8f82
@@ -89,7 +89,7 @@ sources:
     resource: repo://scripts/vertex-usage-report/report.test.ts
   - id: openwiki-source-0e9ce1f07adad66fb0a62ada
     resource: repo://shared/prompts/builder.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:10:37.721Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:08:32.552Z" }
 ---
 
 # Test suites and what they protect
@@ -110,7 +110,7 @@ cd CloudRunBackend && bun test
 cd CloudRunBackend && bun test tests/auth.test.ts
 ```
 
-The backend suite runs in the `psd-ci-cloudrun-backend` job. `psd-ci-jobs.yml` calls the org reusable workflow with `working-directory: CloudRunBackend`, and the combined `psd-ci` job fails unless that job succeeds. The job is the only service job in the file ([CI jobs workflow](../../.github/workflows/psd-ci-jobs.yml)). Build and CI details are in [Build, test, and CI](../operations/build-test-ci.md).
+The backend suite is covered by the CI gate. `.github/workflows/psd-ci.yml` runs on `pull_request` only. Its single job, `psd-ci`, calls the PSD401 org reusable workflow `reusable-psd-ci.yml`, pinned to a commit SHA with a `# v1.27.0` comment, with `working-directory: CloudRunBackend`. The steps the reusable runs are defined in the PSD401/.github repository and are not in this checkout, so the only input this repository sets is the working directory ([CI workflow](../../.github/workflows/psd-ci.yml)). Build and CI details are in [Build, test, and CI](../operations/build-test-ci.md).
 
 macOS, through `xcodebuild test` with the `LessonLens` scheme on macOS:
 
@@ -304,8 +304,8 @@ The parser attaches no link attribute to any inline input, including `https` URL
 
 ## Which suites CI does not run
 
-- **The Swift suites are not in CI.** No workflow runs `xcodebuild test`. `psd-ci-jobs.yml` says the Swift app is not covered by the gate because the reusable workflow runs on `ubuntu-latest`, and the app needs a macOS runner with Xcode. A TODO in that file records the gap. Run the Swift suites locally before changing the store, media, processing, or parser code.
-- **The Apps Script usage-report test is not in CI.** `scripts/vertex-usage-report/report.test.ts` runs only by hand with `bun test scripts/vertex-usage-report`. The `psd-ci-cloudrun-backend` job runs only `CloudRunBackend`, so a change under `scripts/vertex-usage-report/` can pass CI without these tests running. See [Vertex AI usage report](../operations/vertex-usage-report.md).
+- **The Swift XCTest suites are not in CI.** No workflow in `.github/workflows/` runs `xcodebuild test`. `psd-ci.yml` covers only the Cloud Run backend, and its TODO records that the Swift app is not covered because the gate needs a macOS runner with Xcode. Run the Swift suites locally before changing the store, media, processing, or parser code.
+- **The Apps Script usage-report test is not in CI.** `scripts/vertex-usage-report/report.test.ts` runs only by hand with `bun test scripts/vertex-usage-report`. The `psd-ci` gate runs only the org reusable with `working-directory: CloudRunBackend`, so a change under `scripts/vertex-usage-report/` can pass CI without these tests running. See [Vertex AI usage report](../operations/vertex-usage-report.md).
 
 ## Keeping the map current
 

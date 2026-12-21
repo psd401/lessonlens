@@ -25,7 +25,7 @@ openwiki:
     - cd CloudRunBackend && bun test tests/prompt-wording.test.ts
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:09:23.742Z
+    at: 2026-12-21T08:08:32.552Z
 sources:
   - id: openwiki-source-d7d92599d8053b2c0c4ba2ac
     resource: repo://CloudRunBackend/src/input-limits.ts
@@ -63,12 +63,12 @@ sources:
     resource: repo://shared/prompts/templates/chat.ts
   - id: openwiki-source-96bcfd0a8b69fbfcbb615f27
     resource: repo://shared/prompts/templates/components.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:08:32.552Z" }
 ---
 
 # Shared prompt module
 
-`shared/prompts` is the single place prompt wording and prompt assembly live for the backend. Edit **templates** to change what Gemini is asked; edit **builder.ts** only to change how the pieces are assembled. The module is consumed by the [Cloud Run API](cloud-run-api.md) routes (`routes/analyze.ts`, `analyze-video.ts`, `chat.ts`). A former Cloudflare variant also used it, but that variant is no longer in the repository ([removed](cloudflare-worker.md)).
+`shared/prompts` is the single place prompt wording and prompt assembly live for the backend. Edit **templates** to change what Gemini is asked; edit **builder.ts** only to change how the pieces are assembled. The module is consumed by the [Cloud Run API](cloud-run-api.md) routes (`routes/analyze.ts`, `analyze-video.ts`, `chat.ts`).
 
 ## Hard constraint: import paths and the Dockerfile copy
 

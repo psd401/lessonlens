@@ -29,7 +29,7 @@ openwiki:
     - cd CloudRunBackend && bun test
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-07T08:09:23.742Z
+    at: 2026-12-21T08:08:32.552Z
 sources:
   - id: openwiki-source-8037e2358a2c4f9b2c722a11
     resource: repo://AGENTS.md
@@ -63,14 +63,14 @@ sources:
     resource: repo://CloudRunBackend/tests/index.test.ts
   - id: openwiki-source-1456f4b039efedcce7f858df
     resource: repo://CloudRunBackend/tests/test-env.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-07T08:09:23.742Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:08:32.552Z" }
 ---
 
 # Cloud Run API
 
 A stateless proxy between the macOS app and Google's Gemini models. It authenticates the teacher, throttles requests, builds prompts from [shared prompt templates](shared-prompts.md), forwards them to Gemini on Vertex AI, and reshapes the reply.
 
-The backend **stores no user data**: no transcripts, analysis results or sessions. Its in-process state is the rate-limit `Map` described below plus a cache of the Cloud Run project ID and runtime access token in `gcp-auth.ts`; neither holds user content, and sessions are self-contained signed JWTs. Video handling uses a temporary Cloud Storage object that is handled in [video analysis pipeline](video-analysis-pipeline.md); the privacy invariants are set out in the [architecture overview](../architecture/overview.md). This is the only backend in the repository; the former Cloudflare variant is recorded as removed in [Cloudflare Worker (removed)](cloudflare-worker.md).
+The backend **stores no user data**: no transcripts, analysis results or sessions. Its in-process state is the rate-limit `Map` described below plus a cache of the Cloud Run project ID and runtime access token in `gcp-auth.ts`; neither holds user content, and sessions are self-contained signed JWTs. Video handling uses a temporary Cloud Storage object that is handled in [video analysis pipeline](video-analysis-pipeline.md); the privacy invariants are set out in the [architecture overview](../architecture/overview.md). The Cloud Run service is the only backend; the former Cloudflare variant is no longer in the repository.
 
 **Consult this page when** adding/changing an endpoint, changing sign-in rules, rate limits, model selection, startup checks or environment variables.
 
@@ -180,7 +180,7 @@ The Gemini Developer API (AI Studio, API-key) path was removed in #57 and must n
 ## Change recipes
 
 - **Add a protected endpoint:** create `routes/<name>.ts` exporting a `Hono` router, call `verifySession` first, pick or add a rate-limit key prefix, validate input sizes, build prompts via `shared/prompts`, mount with `app.route(...)` in `src/index.ts`, and add a client call in the Swift service. Add tests next to `tests/video-routes.test.ts` style (fake `globalThis.fetch` standing in for metadata server, Storage and Vertex).
-- **Change a request/response field:** update the route, the prompt/JSON schema in [shared prompts](shared-prompts.md) if the model output changes, and the Swift `Codable` models. No second backend needs mirroring; the former worker is no longer maintained ([Cloudflare Worker (removed)](cloudflare-worker.md)).
+- **Change a request/response field:** update the route, the prompt/JSON schema in [shared prompts](shared-prompts.md) if the model output changes, and the Swift `Codable` models. No second backend needs mirroring, because the Cloud Run service is the only backend.
 - **Change token shape, lifetime or session rules:** change `issueTokens`/`tokenTypeOf` and `verifySession` together, keep the access/refresh type separation, and update `tests/auth.test.ts` (it pins these rules). The Swift `AuthResponse`/`SessionToken` must match the response shape ([auth and config](../app/auth-and-config.md)).
 - **Add or change a startup check:** edit the checks in `src/index.ts`, then add a subprocess test like the existing ones in `tests/index.test.ts` or `tests/auth.test.ts`.
 - **Add an env var:** extend `Env` and the `env` object in `src/index.ts`; if tests import `src/index.ts`, set it in `tests/test-env.ts` (module is evaluated once per `bun test` run).

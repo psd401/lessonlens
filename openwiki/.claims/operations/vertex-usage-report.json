@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "pageVersion": "sha256:3bfc7c95af2b49a97606c45697fa62606d5bec2fc73727030e8b584e2f53f967",
+  "pageVersion": "sha256:8b4b07007cf5810135f2af9ccf8d81cec01539d0586fd7cf7df2ce266b2f064b",
   "claims": [
     {
       "id": "claim_ba67a9c916f640b3803546d5672634f1",
@@ -154,15 +154,15 @@
     },
     {
       "id": "claim_ece8120315c24833bf5cce2b77375251",
-      "statement": "The report's test suite scripts/vertex-usage-report/report.test.ts loads the real Code.gs into a vm sandbox and is run only locally, by hand, with bun test scripts/vertex-usage-report. It is not part of the psd-ci-cloudrun-backend gate: the psd-ci workflow runs only that reusable backend job (working-directory CloudRunBackend), so the Apps Script suite never runs in CI.",
+      "statement": "The report's test suite scripts/vertex-usage-report/report.test.ts loads the real Code.gs into a vm sandbox and is run only locally, by hand, with bun test scripts/vertex-usage-report. It is not part of CI: the only pull-request workflow that runs tests, .github/workflows/psd-ci.yml, has a single job psd-ci that calls the org reusable CI workflow with working-directory CloudRunBackend, so the CI gate covers only the Cloud Run backend and the Apps Script suite never runs in CI.",
       "evidence": [
         {
-          "resource": "repo://.github/workflows/psd-ci-jobs.yml#L1-L42",
-          "version": "repo-lines-v1:sha256:c5244262420843a205e0fb232ee260af9f24127547f331a88ca3dc6a9c0252b7:eyJzZWxlY3RlZExpbmVDb3VudCI6NDIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFmYTQ2YWNhMzU3ZDc2MzI5NTQwNTE2MGQyMWJmMzAyZjI4NTI0OTExZDQ2YjFkZGMzNjhhOGMxYWVhNGY3MTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4MTMzM2RmNjZkNTk1YzYyMjM3NDEyZTdkMTYwN2I1Y2ZiMDExNDdmMGYzYTlkYjdiN2FjNGU3MjljNDNkMjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+          "resource": "repo://.github/workflows/psd-ci.yml#L1-L28",
+          "version": "repo-lines-v1:sha256:1e53094d5bbd0e991b03ac2c59eac6027f7022f8021aaf96ca7caff21377cfca:eyJzZWxlY3RlZExpbmVDb3VudCI6MjgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA2ZTFiMzJmYTA5MDc5YWUyZjAwMDFmZmYwZWNhMjdiNDk4NTk1N2Q0ZWI0ODU3OTI5YjNjZjA1OGZhYWU1NDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjhlM2MzZmUzNTU0M2RmNjg0ZDcxZDRiYWQ1NDI2NzFiZGNkZmU2NDQxYWNmNzhiNDUyNmYyM2QzOGQyZmJmZGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
         },
         {
-          "resource": "repo://scripts/vertex-usage-report/report.test.ts",
-          "version": "repo-file-v1:sha256:a1d7ad93c51b1f56120d3424ce7df5b75dc432486991b997c06c950adbd52101"
+          "resource": "repo://scripts/vertex-usage-report/report.test.ts#L1-L3",
+          "version": "repo-lines-v1:sha256:7ca8fd6e17009e0c4f91acd49d417b4b66ec385f3dd3a948fea0080ac95ef2fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJlZTk4NzJmM2MxZmNmZjM5NTUyZDk3ZDM2YjNkZjBhMmI5Y2RhY2VmMDE1ZGI3MmIyZTM5Yjg1MjM0N2Y2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjRhZGM2ZTljYTE2OGNhNWQyYWEwZWMzYjAyN2I1OTdkZjU0YjVkMTM3ZjlmNzg4NTQzOTAwYjg1NmI2ZTI4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmQzYjdmY2FlYjE1N2Q3NTAxY2I2MDdkZDZhNTRiMWIzMjQ2Njk2NGE1NDJmMGMwNTQzMDY2ODI3NmQ0YzNiMSJ9"
         }
       ]
     },
@@ -193,6 +193,6 @@
   ],
   "verification": {
     "by": "openwiki/0.9.0",
-    "at": "2026-12-14T08:10:37.721Z"
+    "at": "2026-12-21T08:08:32.552Z"
   }
 }

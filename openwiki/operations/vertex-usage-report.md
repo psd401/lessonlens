@@ -24,10 +24,10 @@ openwiki:
     - bun test scripts/vertex-usage-report
 verified:
   - by: openwiki/0.9.0
-    at: 2026-12-14T08:10:37.721Z
+    at: 2026-12-21T08:08:32.552Z
 sources:
-  - id: openwiki-source-0df6f5b747e0a9ae30ca1500
-    resource: repo://.github/workflows/psd-ci-jobs.yml
+  - id: openwiki-source-e63bde7e93caef957f70314b
+    resource: repo://.github/workflows/psd-ci.yml
   - id: openwiki-source-065a385f7d3d5b82b1dcf653
     resource: repo://scripts/setup.sh
   - id: openwiki-source-f12c637b1e6c850b2766b08e
@@ -38,12 +38,12 @@ sources:
     resource: repo://scripts/vertex-usage-report/README.md
   - id: openwiki-source-f683739dc51217d126fec597
     resource: repo://scripts/vertex-usage-report/report.test.ts
-generated: { by: "openwiki/0.9.0", at: "2026-12-14T08:10:37.721Z" }
+generated: { by: "openwiki/0.9.0", at: "2026-12-21T08:08:32.552Z" }
 ---
 
 # Vertex AI usage report (Apps Script)
 
-`scripts/vertex-usage-report/` is a small Google Apps Script (`Code.gs`) that summarizes how much LessonLens uses Gemini on Vertex AI. It is an operator tool: the person who runs it reads project-wide totals, so it can answer "how many requests and tokens, and how many failed" without touching the backend or any teacher data. It is not part of the backend runtime, is not deployed by [setup.sh](deployment-and-release.md#district-bootstrap-scripts) or Cloud Build, and is not run by CI (see [Build, test and CI](build-test-ci.md)).
+`scripts/vertex-usage-report/` is a small Google Apps Script (`Code.gs`) that summarizes how much LessonLens uses Gemini on Vertex AI. It is an operator tool: the person who runs it reads project-wide totals, so it can answer "how many requests and tokens, and how many failed" without touching the backend or any teacher data. It is not part of the backend runtime, is not installed by [setup.sh](deployment-and-release.md#district-bootstrap-scripts) (which does not reference it), is not built or deployed by the backend pipeline, and is not run by CI (see [Build, test and CI](build-test-ci.md)).
 
 **Consult this page when** changing what the usage report counts, adding a window or metric, changing the weekly email or its trigger, or setting up the script for a new Cloud project.
 
@@ -122,7 +122,7 @@ The person running it needs Monitoring Viewer and `serviceusage.services.use` on
 
 `scripts/vertex-usage-report/report.test.ts` loads `Code.gs` into a `vm` sandbox with a `module` object, so the tests run against the real file. Validation: `bun test scripts/vertex-usage-report` from the repository root.
 
-**The suite runs only locally; it is not part of CI.** `report.test.ts` is run by hand with `bun test scripts/vertex-usage-report`. The `psd-ci` gate in `.github/workflows/psd-ci-jobs.yml` runs only the `psd-ci-cloudrun-backend` job (a reusable workflow with `working-directory: CloudRunBackend`), so a change under `scripts/vertex-usage-report/` can pass CI without these tests running. Run the suite locally whenever you change this folder.
+**The suite runs only locally; it is not part of CI.** `report.test.ts` is run by hand with `bun test scripts/vertex-usage-report`. The only pull-request workflow that runs tests is `.github/workflows/psd-ci.yml`: its single job `psd-ci` calls the org reusable CI workflow with `working-directory: CloudRunBackend`, so the CI gate covers only the Cloud Run backend. The workflow's comments state that no repo-specific gate jobs exist. A change under `scripts/vertex-usage-report/` can therefore pass CI without these tests running. Run the suite locally whenever you change this folder.
 
 Behavior matrix, by `describe` block:
 
@@ -140,7 +140,7 @@ Fixture rule: the test file uses 8-digit numbers to avoid the 7-digit student-nu
 
 ## Change recipes
 
-- **Add a metric or window.** Extend `reportWindows` or add a `fetchSeries` call in `buildReport`, then update `summarize` and the renderers. Add a case to `report.test.ts` that fixes the new window boundary or series shape, and keep `formatErrors`' 2xx rule unchanged unless the error definition changes deliberately.
+- **Add a metric or window.** Extend `reportWindows` or add a `fetchSeries` call in `buildReport`, then update `summarize` and the renderers. Add a case to `report.test.ts` that fixes the new window boundary or series shape, and keep the `/^2\d\d$/` error rule in `summarize` unchanged unless the error definition changes deliberately.
 - **Change error classification.** Edit the `/^2\d\d$/` check in `summarize` and the matching test `counts non-2xx codes as errors and sums all points`.
 - **Change the weekly email or schedule.** Edit `sendWeeklyReport`, `reportSubject` or `installWeeklyTrigger`, and update the matching `sendWeeklyReport` and `installWeeklyTrigger` tests. Any new recipient or extra content must be reviewed against the aggregate-only design: the email is the only place this report leaves the operator's editor.
 - **Add another delivery channel.** Not present. It would need the same review of what the recipient may see.
