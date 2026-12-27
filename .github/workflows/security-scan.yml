@@ -14,6 +14,6 @@ jobs:
   security-scan:
     permissions:
       contents: read
-    uses: PSD401/.github/.github/workflows/reusable-security-scan.yml@c911a6a7e23f5a9fa4673576f164b7b6f2149ffd # v1.27.0
+    uses: PSD401/.github/.github/workflows/reusable-security-scan.yml@a594985ffcf81b44a05981798ae692aef4a1de0a # v1.29.2
     with:
       runner: ${{ vars.PSD_LINUX_RUNNER || 'github' }}
